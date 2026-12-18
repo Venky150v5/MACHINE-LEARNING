@@ -1,0 +1,956 @@
+# **3. Real-World Applications of Machine Learning**
+
+Machine Learning is used in almost every major technology-driven industry today. It powers systems that detect fraud, recommend products, recognize images, understand speech, predict demand, and automate complex decisions.
+
+To understand Machine Learning as a developer, you should not only know *where it is used*, but also:
+
+- What real-world problem is being solved?
+- Why is Machine Learning suitable for that problem?
+- What data does the system require?
+- Which learning approach is used?
+- Which algorithms might be suitable?
+- How does the model produce its output?
+- What happens after the model makes a prediction?
+
+We'll examine these applications from a technical and practical perspective.
+
+## **1. Healthcare and Medical Diagnosis**
+
+[South Australia Medical Imaging clinics roll-out Artificial Intelligence for chest X-rays](https://images.openai.com/static-rsc-4/wxIUmxAuOm7jbdNZ6ierlc0IM0-sbYxF5ID5BvTGaOvh3bzLjSgXAwDwbe2a8E2h0KtTbDmWXSBeQGZrl24JjIjPUVlUbB4xo6SYMfpuBFLony72M4Wmipgs7YWf7MD8RUZzgkwH45gL6KhAPR0W6hcUxsqsmD9tlhOK0nUQK6k?purpose=inline)
+
+[A new machine learning model can classify lung cancer slides at the pathologist level](https://images.openai.com/static-rsc-4/fnEdmok5p58VMPCtVpQgwQm7GKPl0DsLtGeDiHJsroDs0XZKo6iMRnxOKTzrv1l7McJLK2T5-VjWF-Hbkqyq37kBO0cGe5EFQptJiqkk9K17-xutli-alkQXDgvx6aRkBtKjscgZWMj8CHu2klSD7XIK8gL41XdniSnaLb4JCRI?purpose=inline)
+
+[Five Ways Predictive Analytics Are Driving Proactive Clinical Care](https://images.openai.com/static-rsc-4/3Ifbxaqo6U8pdOuzYMy2OIY7IEJzWotPrlvlhgPz9v-J1UC0ekqR1vuhut66V9u2JEYJa6zQbASWK70vVi_7u7dPuSB8YdIItiMt6weGRziWXMehi9Dkhs1X5cKyRtSIOZPjSx4KR09ARKiWUomT0eqWwPwqY-aFEUAFtXMvNhw?purpose=inline)
+
+12
+
+### **What problem does Machine Learning solve?**
+
+Healthcare professionals work with enormous amounts of medical information, including:
+
+- X-ray images.
+- MRI scans.
+- CT scans.
+- Blood test results.
+- Patient medical histories.
+- Heart rate measurements.
+- Electronic health records.
+
+Analyzing all this information manually can be time-consuming.
+
+Machine Learning can identify patterns in medical data and help healthcare professionals with diagnosis support, risk assessment, and medical analysis.
+
+### **Application 1: Disease classification from medical images**
+
+Imagine a system that helps identify possible abnormalities in chest X-ray images.
+
+**How it works:**
+
+1. Collect thousands of chest X-ray images.
+2. Obtain appropriate medical annotations from qualified professionals.
+3. Prepare and preprocess the images.
+4. Train an image classification model.
+5. Evaluate its performance on images not used for training.
+6. Provide predictions for new images.
+
+A Convolutional Neural Network (CNN) can learn visual patterns such as shapes, textures, edges, and complex image structures.
+
+For example, the model might output:
+
+- No detected abnormality.
+- Possible pneumonia-related findings.
+
+This is a decision-support output, not a definitive medical diagnosis.
+
+**Learning approach:** Primarily Supervised Learning.
+
+**Algorithms and technologies:**
+
+- Convolutional Neural Networks.
+- ResNet.
+- EfficientNet.
+- PyTorch.
+- TensorFlow.
+
+### **Application 2: Predicting disease risk**
+
+Suppose a healthcare organization wants to estimate whether a patient has an elevated risk of developing a particular condition.
+
+It may use historical information such as:
+
+| Feature        | Example |
+| -------------- | ------- |
+| Age            | 52      |
+| Blood pressure | 145     |
+| Glucose level  | 160     |
+| BMI            | 29      |
+| Family history | Yes     |
+
+The model learns relationships between patient characteristics and clinically established outcomes.
+
+Possible algorithms:
+
+- Logistic Regression.
+- Random Forest.
+- Gradient Boosting.
+
+**Learning approach:** Supervised Learning.
+
+Important: Such predictions require careful validation and clinical oversight. A correlation in historical data does not automatically establish a medical cause.
+
+## **2. Banking and Financial Services**
+
+[Transaction Fraud Prevention: Best Practices](https://images.openai.com/static-rsc-4/qmgABhTA5cLVHbBhCOF7MzxwUNiCt2dHSBBCBWn0TMiyW2qll_NYQcqahnutPvlUxZu3Ryuatu08a-L5S_lWUNKziwdRqFF3lWclRXx-mTPrTtf4Gurq_vQifLSPIaHqgy8O61pB2cYhtDoj8vr4F3Qdrg9vWo-76Mb0vJyfjOk?purpose=inline)
+
+[🏦 From Confusing Loan Approvals to Explainable AI: Building a Credit Default Risk Prediction System with Machine Learning & SHAP | by Gauri Giri | May, 2026 | Medium](https://images.openai.com/static-rsc-4/o0FO-_gwil2L_ksCEFnCr8LcI3BmpAIYd-oQHGum4dwiMxhiYyZqjZHrqXw5SAQnzKxWPpnzL8PMu5G58Zl2kQ-F4jA5QTw4nTieINkgFWLREqbz5V2Z-IV5CKsWdtlMn8__u1eb3AG3bPx8oWsEcncH30m-y27Xxnc3nT4fcVk?purpose=inline)
+
+[Power BI Dashboard for Financial Fraud Analysis | Urvish Parekh posted on the topic | LinkedIn](https://images.openai.com/static-rsc-4/RYhjhaOXZ66lQOQwTS0J8zRIK3YVowsiY4O6f2fl8rVMYxVj4ZKHrDLPArvwQov4_pEnIZ2tIv_ufESNfpxcozjoeqexsowTkWNe2CVM4Su_cnNAjs5J3WMcDHkZPFjzvATgMacUqlR9lnFtihi0edfMMNgklqttjBxFJN-xAZk?purpose=inline)
+
+11
+
+Banks process enormous numbers of financial transactions every day.
+
+Some transactions may be fraudulent, and identifying suspicious activity quickly is important.
+
+### **Application 1: Fraud detection**
+
+Imagine a bank receives these transactions:
+
+| Transaction | Amount  | Location         | Result     |
+| ----------- | ------- | ---------------- | ---------- |
+| A           | ₹500    | Hyderabad        | Legitimate |
+| B           | ₹1,000  | Hyderabad        | Legitimate |
+| C           | ₹90,000 | Unknown location | Fraudulent |
+| D           | ₹700    | Hyderabad        | Legitimate |
+
+A supervised fraud detection model can learn patterns from historical transactions that have been investigated and labeled.
+
+When a new transaction arrives, the model evaluates its characteristics and produces a fraud-risk prediction or score.
+
+### **Internal technical workflow**
+
+**Incoming transaction**
+
+Amount, location, merchant, device, time
+
+**Feature processing**
+
+Convert transaction information into model inputs
+
+**Trained ML model**
+
+Analyze learned fraud patterns
+
+**Risk score / prediction**
+
+Low risk or potentially suspicious
+
+A real production system may combine the model's score with business rules, additional security checks, and human investigation.
+
+**Learning approaches:**
+
+- Supervised Learning for labeled fraud detection.
+- Unsupervised Learning for discovering unusual transaction patterns.
+- Sometimes semi-supervised approaches when labels are limited.
+
+**Algorithms:**
+
+- Logistic Regression.
+- Random Forest.
+- XGBoost.
+- Isolation Forest.
+- Autoencoders.
+
+### **Application 2: Credit risk prediction**
+
+Banks need to estimate the likelihood that a borrower will fail to repay a loan.
+
+Potential inputs include:
+
+- Income.
+- Existing debt.
+- Credit history.
+- Repayment history.
+- Loan amount.
+- Employment information.
+
+A model can estimate the probability of default to support credit-risk assessment.
+
+**Learning approach:** Supervised Learning.
+
+## **3. E-commerce and Recommendation Systems**
+
+[14 customer retention strategies from top brands](https://images.openai.com/static-rsc-4/ZqTljWIW5ux9pphY2tk3-BxONT1UgwObwh7P5-mvLau0mhM54bht65j2YJ6dLlzncU1oJw5c6ZNpVa4FcS-92iWZ-ETGukBySTgGXjIhfXcHH6KueKbDLKimK9XtFlpsXMhoaq04c43PQzmuK7kvjU84z-s7j7NFMQUHzZf1NvA?purpose=inline)
+
+[Top 10 Machine Learning Applications and Examples in 2023](https://images.openai.com/static-rsc-4/06Nwz3luAazGu3aYzzo0Ppvaz7M82Ul9a1ftSQpmv02Me-60MqlIKerB8huPxfp3VnBaJuTZu_og3g7zHMqh2aXj3-zGq1Cx-D-peoYriZQQgo8IAGS2OO7lnvn_IOMWtWeCNKPOvzzrzYTI8kn-NguFm97o3zIiMTcAIMpsOEA?purpose=inline)
+
+[Customer Data Analytics in 2026 📈](https://images.openai.com/static-rsc-4/Na7CEqxyrLMHBB5QFkgBTJ5eCM5mPHSuvaniWFL0RhrmqeqyGQ7CD52011o91wvkDO2naEM0Qd7zGPfYnGIbQuNhgyUj9wIG68sKx3PD1qtO5d6LxnYp7xiRA7JoV3nx38OTKbdBFtvk5ej50TsrFvdbhlFI3iP0_bC9mVY6AmY?purpose=inline)
+
+10
+
+Have you noticed that shopping platforms recommend products based on your browsing and purchasing behavior?
+
+For example:
+
+- You search for a laptop.
+- You view several laptops.
+- You purchase one.
+- The platform starts recommending laptop accessories, laptop bags, and related products.
+
+Machine Learning can help generate these recommendations.
+
+### **Application 1: Product recommendation**
+
+A recommendation system may analyze:
+
+- Products viewed.
+- Products purchased.
+- Product ratings.
+- Search history.
+- Similar customers' behavior.
+- Product characteristics.
+
+One popular technique is **Collaborative Filtering**.
+
+Its basic idea is to use similarities between users or between items to generate recommendations.
+
+For example:
+
+- Customer A purchases products 1, 2, and 3.
+- Customer B purchases products 1 and 2.
+- Customer C purchases products 1, 2, and 3.
+
+The system may identify similarities in their purchasing behavior and recommend product 3 to customer B.
+
+This is a simplified illustration; actual recommendation systems use more sophisticated methods and must handle sparse data and changing preferences.
+
+**Learning approaches:**
+
+- Unsupervised and representation-learning methods for discovering similarities.
+- Supervised Learning for predicting ratings or clicks.
+- Hybrid recommendation systems combining multiple approaches.
+
+### **Application 2: Customer segmentation**
+
+An e-commerce company may want to group customers based on purchasing behavior.
+
+It can use:
+
+- Purchase frequency.
+- Average order value.
+- Total spending.
+- Product preferences.
+- Website engagement.
+
+K-Means Clustering can group similar customers.
+
+**Learning approach:** Unsupervised Learning.
+
+## **4. Transportation and Autonomous Vehicles**
+
+[Visual Perception for Self-Driving Cars! Part 5: Multi-Task Learning | by Shahrullohon Lutfillohonov | Medium](https://images.openai.com/static-rsc-4/aL9F4jIBvdOmTS6415hEH-uleDE4SXFr0NtIAWvJUwyvX-IKLPPdV1uOEBk56gGhA97rAYpDIC1zQn99dJ61aZHq_Cn7cqF4mgyZ0jouXb0MDd6Ui_HPGioD9g4nlSb66gUfZ_eBLfIHaqubnd0A7bXrtHNP5vhavorrvCB6768?purpose=inline)
+
+[Qualcomm и BMW представили систему автономного вождения, которую будут продавать на сторону](https://images.openai.com/static-rsc-4/wTdK12Zpkd7c7exfM_Y1XW_zP7R0MyZDsgRxo1SvxnlhVJlLTal0VN02mH1J1TYxHZhm-K_3Xjc5bkJnzyRCymQLwm59UR74ccUE2mcCTykJhd4hUJgEP2WJLrln8LblQyHoMPdre9UEu9_NwrgSBqN1b2ZlBscHjoj-UJVVsAI?purpose=inline)
+
+[Computer Vision Annotation · Impact Outsourcing](https://images.openai.com/static-rsc-4/q8MNuus2L7_LBqpDN2T8J5b9pUrgURYAvnBAVWPTo4dWvs5m27mXBVqHluYuI5R63vMLPwMinK3mkDOvqjMU_Sz9nK6FpK0t25HRVPRf103ofB8meMcy5IZZMaGVXWtj_6NJoACDWg45znoEohPCsMA3jtjxx4KOZeCX5yqRKzc?purpose=inline)
+
+11
+
+Autonomous vehicles need to interpret their surroundings and make decisions.
+
+They may encounter:
+
+- Pedestrians.
+- Other vehicles.
+- Traffic signals.
+- Road signs.
+- Lane markings.
+- Obstacles.
+
+### **Application 1: Object detection**
+
+A vehicle's cameras capture images of the road.
+
+An object detection model identifies objects and estimates their locations within the image.
+
+For example:
+
+[Convolutional Neural Networks (CNN) in Self-Driving Cars](https://images.openai.com/static-rsc-4/ZG1rgODo7L2eocPvtvTwN7B0yYqL3bakGukZAB4KJXAMnq-POXkIciMrtTtgP8QDsh3bbQrhKTKOuUfIt15ZHcpdPMA4il9HuhlzciUfCkug4chA3zXJg42VR7kg0gpTAZNEqDuJNq5ruhONl1c3QfPAb4FT27C9KejEurjBNGQ?purpose=inline)
+
+[augmentedstartups.com](https://www.augmentedstartups.com/blog/convolutional-neural-networks-cnn-in-self-driving-cars?utm_source=chatgpt.com)
+
+The model might identify:
+
+- Car.
+- Pedestrian.
+- Traffic light.
+- Bicycle.
+- Road sign.
+
+A common family of algorithms used for object detection is YOLO (You Only Look Once).
+
+**Learning approach:** Primarily Supervised Learning.
+
+### **Application 2: Autonomous decision-making**
+
+Identifying objects is not enough.
+
+The vehicle must also decide how to respond to its surroundings.
+
+For example:
+
+- Continue driving.
+- Slow down.
+- Stop.
+- Change lanes.
+
+Reinforcement Learning can be used in simulated driving environments to learn decision-making policies.
+
+**Learning approach:** Reinforcement Learning, often combined with other ML techniques and conventional control systems.
+
+Important distinction: Real autonomous driving systems use multiple technologies, including computer vision, sensor fusion, localization, planning, and control. They are not simply one Reinforcement Learning model.
+
+## **5. Natural Language Processing (NLP)**
+
+[Surendra Giri | Full Stack Developer & ML Engineer](https://images.openai.com/static-rsc-4/Pb1-zMcGu6d9xJJ9M58M-ByC0bp2FjsHXivxvqOhfd7KujToo_9Q1DInsh1FFUCuHhC7Io4Ru2N3yl0twLn10a3MQSeCrHWKM50K_3nXdzAdMNd88z7AMcMRfDd2Jk_cqDsAMI3gBamFO6NKrBslRxAQLFye4vhwCBLCacbIiEE?purpose=inline)
+
+[Virtual Transcription Services for Academics Can Make or](https://images.openai.com/static-rsc-4/2tj50c9w54RbTAAdFaIc32bHtiWJp3LRTLsBZoCdZM6CjLL68xHdcGCNs4re03g_enBzE66vvdB_Svu-QUyKEB6snwJlZ6L_fWlYFG5rEiBSJBelsPcQgkrcWatHlH-WIVIqmAYGSZOd7g-5wyzWRCjsDe42TaeBSlsN0OuAGKQ?purpose=inline)
+
+[MachineTranslation.com Introduces Bilingual Segments Views for Enhanced Editing and Accuracy](https://images.openai.com/static-rsc-4/vReGMSUi54HO6pHzMCb4tCk3WthMJ1T-jZI1ZzZcWbla-2Qsjw-8Gpt76OzZgUacCIIGg3msySe2jJ-vNQri6_tKF98b0nc7FJ7XFa4pYMpQZZ9Ay2ndHH6eEKpzKUwtGWVX9AVBcJhqeaTLBBPUauZcJW5BYgiK8BQnkLVITHU?purpose=inline)
+
+10
+
+Natural Language Processing is a field of AI concerned with enabling computers to process and work with human language.
+
+Machine Learning is one of the major technologies used in NLP.
+
+### **Application 1: Spam detection**
+
+An email system examines the text of incoming emails and predicts whether they are spam.
+
+Possible features include:
+
+- Word frequencies.
+- Suspicious phrases.
+- Message structure.
+- Text representations.
+- Sender-related information.
+
+Algorithms:
+
+- Naive Bayes.
+- Logistic Regression.
+- Support Vector Machines.
+- Transformer-based models.
+
+**Learning approach:** Supervised Learning.
+
+### **Application 2: Sentiment analysis**
+
+Suppose an organization receives thousands of customer reviews.
+
+It wants to identify whether the reviews express:
+
+- Positive sentiment.
+- Negative sentiment.
+- Neutral sentiment.
+
+Example:
+
+| Customer review               | Predicted sentiment |
+| ----------------------------- | ------------------- |
+| Excellent product and service | Positive            |
+| The product stopped working   | Negative            |
+| Delivery happened yesterday   | Neutral             |
+
+A classification model can learn patterns from previously labeled reviews.
+
+**Learning approach:** Supervised Learning.
+
+### **Application 3: Language translation**
+
+Machine Learning models can learn relationships between languages using parallel text data.
+
+Modern neural machine translation systems commonly use Transformer architectures.
+
+Examples include translating English into Hindi, Telugu, or other languages.
+
+**Learning approach:** Primarily self-supervised or supervised training techniques, depending on the system and training stage.
+
+## **6. Agriculture**
+
+[Frontiers | Real-time jute leaf disease classification using an explainable lightweight CNN via a supervised and semi-supervised self-training approach](https://images.openai.com/static-rsc-4/Lo_CKIvgt30bAVYRCJn2FeA6b4caey1ldzUWSQFnJ5HqFmdJfPDbVBFSJoI_SA9F7-Dh33ritrOdBT_DMLYlL32pKljJsuM6H0Yq5nS6MJhURR6-wQf9VAA1AcB-vBJ9rEGwuxQr08pzHPTxdl__AU1E8ujPVhjUH54A1CGao-s?purpose=inline)
+
+[Indian state turns to drones to modernise agriculture - Future Farming](https://images.openai.com/static-rsc-4/URiwHksoQJ_PYTTk6U2mpMnbXMGyZ_GHyB0MPDcJMQ3M3aSWfFw4Neo-zZWm3xkcxbyrYmgP0-XqsWl_MXxbREJXWmg9JxfpN-NlhLE0ZNQAxUmzUxXW2GFbMbwxmWQ2Jgns5gpHq5aMGEgkcpnUKg55l091odJ1pjsN2gc_BAk?purpose=inline)
+
+[AgriSense - Agricultura Inteligente](https://images.openai.com/static-rsc-4/xN--g5E-QARluxdTZQ0hajVHfP_xYxXWYfxK933kivhH_5k6BWwiMqnSNxgc3W9UujEzTCKJMHwXbSVEFUPvTHHCR9oObCOjeVU72HFC9hzd3smIDVzw3FyzMHYPOpKVqtyTPYCe2t4tqRf9X362gXpYzEbK0-ZwQDucCEN0DYY?purpose=inline)
+
+10
+
+Agriculture generates valuable data through:
+
+- Soil sensors.
+- Weather stations.
+- Satellite images.
+- Drone images.
+- Crop photographs.
+- Historical yield records.
+
+Machine Learning can use this data to support agricultural decisions.
+
+### **Application 1: Plant disease detection**
+
+A farmer captures a photograph of a plant leaf.
+
+A trained image classification model analyzes the image and predicts whether it resembles a known plant disease category.
+
+For example:
+
+- Healthy leaf.
+- Early blight.
+- Leaf spot.
+- Rust disease.
+
+**Learning approach:** Supervised Learning.
+
+**Algorithms:** CNN, ResNet, EfficientNet.
+
+### **Application 2: Crop yield prediction**
+
+A model can estimate expected crop yield using:
+
+- Rainfall.
+- Temperature.
+- Soil characteristics.
+- Fertilizer usage.
+- Historical crop yield.
+- Irrigation information.
+
+**Learning approach:** Supervised Learning, usually regression.
+
+### **Application 3: Soil and field pattern discovery**
+
+Clustering can group agricultural regions according to soil properties or environmental measurements.
+
+**Learning approach:** Unsupervised Learning.
+
+## **7. Manufacturing and Industrial Automation**
+
+[Predictive Maintenance (PdM)](https://images.openai.com/static-rsc-4/gmq7j0-79VCOXWEilRdQw_dT2V88FBmf3ii-o5mvF14OYLxIgKX2a0fsLbwxx7TM5vmKotNV-ZvCasviG29bLGrbeWU5uhjLpvAS7SEGtkP9vEzaolIB9iYPbAtSfDUXG9a9u4YakW88nizcmVc1r4CtWKFO4ynyTM8U-kgTHqo?purpose=inline)
+
+[CiRA Core คืออะไร? ซอฟต์แวร์ AI Visual Automation ที่ช่วยยกระดับกระบวนการผลิต | Insight AI Co., Ltd.](https://images.openai.com/static-rsc-4/cAkMMZNnFNNwBvcjsSrYUB8fuqsBwoGqEUa2vAvXYMv6pW0hdT_e6LX1pUsKDORIzb5viiOtpofYFpgdSDxut0oN_e2kT3r93awArSbFi-GGcNqe_FvbRhYTM4h3lM-MH-TLLtvKFAzkccnmyFqxrcOvzrS8WdI-FacqZzF8yiM?purpose=inline)
+
+[AM Automation | Montarz instalacji elektrycznych - profesjonalne usługi  | Szczecin](https://images.openai.com/static-rsc-4/ljbxsphS_IyozaBmcEhby87Oq2_u48HK_rpVQcF-aRU6wyhlCNQjlz4pSsCBblNjrkZbqvqPP7ldpZOnjijn1lWzuwm7xcQOYfo6XzaX8V5_tySRtJlr9J2v6MxnwaFjMrEsdH4U7adaYj3hzL0yA24vgGLBSjxXRX7fyucsLfE?purpose=inline)
+
+12
+
+Manufacturing companies use Machine Learning to improve production efficiency and reduce equipment failures.
+
+### **Application 1: Predictive maintenance**
+
+Machines contain components that gradually wear out.
+
+Unexpected failures can interrupt production and increase costs.
+
+Machine Learning models can analyze sensor readings such as:
+
+- Temperature.
+- Vibration.
+- Pressure.
+- Rotational speed.
+- Operating hours.
+
+The model can estimate the likelihood of equipment failure or identify abnormal operating behavior.
+
+**Learning approaches:**
+
+- Supervised Learning when historical failure labels are available.
+- Unsupervised Learning for anomaly detection.
+
+### **Application 2: Quality inspection**
+
+A manufacturing company may use cameras to inspect products moving along a production line.
+
+A computer vision model identifies:
+
+- Scratches.
+- Cracks.
+- Incorrect dimensions.
+- Surface defects.
+- Missing components.
+
+**Learning approach:** Supervised Learning, often image classification or object detection.
+
+## **8. Entertainment and Media**
+
+[Everything you should Know about Recommendation Engines](https://images.openai.com/static-rsc-4/MUzo_fvfiM5WdOhZGwnSLDu8-324F3ShpZYueHKEc84jcVtH_anJ27hDdaHgzdQ_ao5SsuuvsNmn3BghvnhcVUit0NUnKzsXZD5DZPlhzn8fADsGwBvVUNa1p2d9U837IIaNPPm6g3AmCj3y4lL8fFUyi8wGLlgMaAHf5KZ338U?purpose=inline)
+
+[11 Personalized User Experience Examples That Convert Well](https://images.openai.com/static-rsc-4/_lqgwFZvV6YsMLfMYrtt8Rorz79quwSTRt11eqQZr-yDcOZqra5LwObBd4eqy2tjiKGNVeRaU5aEKy8DRk7Y0thm5OGKYAqFAP5bEVUduSXK8SpYcfBAAPOjbEAhlMWxAAAnbyMIWc5hSER512hDJzkLUJXMQNkaD4OJZEFugzg?purpose=inline)
+
+[YouTube Retires Trending Page | What It Means for You](https://images.openai.com/static-rsc-4/q2cV3IlAa3Ynr4WbKYbw5_O4BlKPtwDxpjvX5qBpmeiFN_w_4Q9xmvnTRYdia6LrM62pXjsnS6N1Xz_qIR8BbCXWz51Add7rw3yYYGGMT3Xik0lYHFJFjFs2u2OIzL3QE4y16ZP7ZDJv4fDj8h_TTStu5rakwakD2VV9TvNz_Y0?purpose=inline)
+
+10
+
+Entertainment platforms use ML to personalize the content shown to users.
+
+### **Application 1: Movie recommendations**
+
+A platform analyzes:
+
+- Watch history.
+- Ratings.
+- Search activity.
+- Movie genres.
+- Viewing duration.
+- Similar users' interests.
+
+It predicts which movies a user may enjoy.
+
+### **Application 2: Music recommendations**
+
+A music platform may analyze:
+
+- Listening history.
+- Skipped tracks.
+- Listening duration.
+- Song characteristics.
+- User preferences.
+
+It uses this information to recommend music.
+
+**Learning approaches:** Collaborative Filtering, content-based methods, supervised ranking, and hybrid systems.
+
+## **9. Cybersecurity**
+
+[Aman Gautam — Developer Portfolio](https://images.openai.com/static-rsc-4/CHONlnZ7J2kjCOYtQToEqMIg_4LfJ66uteUVqfMKA_ioMaNuKC4vxLl-dDJDOGCrIOvd0-kZxqBXPS2i_AV-3srZw-I4CXoh684vdKL6uvkcqTCZBw3hkCZ-bJtxTWV8wgaN3omugPwNtfXA8dBy8M_llAVPVBrg4JSUBCLLiy8?purpose=inline)
+
+[Securing data and preserving privacy in cloud IoT-based technologies an analysis of assessing threats and developing effective safeguard | Artificial Intelligence Review | Springer Nature Link](https://images.openai.com/static-rsc-4/fTICfgYjiUTZfR7t8HxeYapV11iyIYy8oHxS-RCb7YABpsGPtHkGmtNxLkptfgScLw_r2zKYN1g6-eb9i1phpwZ_zb9cO5YTl3BX3UV-UmqTkNFWBnzBV7P2ihtntSv9_UPNYCFUAL00f8WteW7O6eLaGgBU93J_nCXf3JLBKaU?purpose=inline)
+
+[Artificial Intelligence Applications and Self-Learning 6G Networks | Encyclopedia MDPI](https://images.openai.com/static-rsc-4/Y_9Mt6MLEFPRN70STsEGiHM8xIpVEpTJ9MOHCoiKChBAGvxFhCKrqEkEyaxUAmgcfUr7B1kXGEvf0buAnq-YzazeBCUevf29XaxJYdO55xVgnDQbwOZ52XF_SHWQo3H1o9ipvzOXcwLmqO1XMpttLAfC0ZyzKXvRQAnSNwDstTk?purpose=inline)
+
+11
+
+Cybersecurity involves protecting computers, networks, applications, and information from unauthorized access and attacks.
+
+Machine Learning can help identify suspicious behavior by analyzing large volumes of security-related data.
+
+### **Application 1: Intrusion detection**
+
+Imagine a company's network receives millions of requests.
+
+Some requests may be legitimate, while others may indicate an attempted attack.
+
+An ML system can analyze:
+
+- Network traffic volume.
+- Source and destination addresses.
+- Connection duration.
+- Request frequency.
+- Protocol information.
+- Unusual communication patterns.
+
+The model identifies behavior that differs from expected network activity.
+
+**Learning approaches:**
+
+- Supervised Learning: Classifying known attack types.
+- Unsupervised Learning: Discovering previously unseen unusual patterns.
+
+**Algorithms:**
+
+- Random Forest.
+- Support Vector Machines.
+- Isolation Forest.
+- Autoencoders.
+
+### **Application 2: Malware detection**
+
+Malware is malicious software designed to damage systems, steal information, or perform unauthorized activities.
+
+A model can analyze software characteristics such as:
+
+- File metadata.
+- Executable characteristics.
+- API call sequences.
+- Network behavior.
+- System activity.
+
+It can classify files or behaviors as potentially malicious or legitimate.
+
+**Learning approach:** Supervised Learning, with anomaly detection also useful.
+
+## **10. Marketing and Customer Analytics**
+
+[The Value Of RFM Analysis In Ecommerce Customer Segmentation](https://images.openai.com/static-rsc-4/m9Ehl3rhy0TKQG4QIcOUurxkzMwEY7cXu6ou9L0egxzOYE75EycEKRJsvlnXfeROnOjnJ2Rr-vkhHXcQiNGUEin9myozb8peB149c3Qb300JASrv00yx7FDCX-ltJkkLxMrqh_pbLVbpbr2qdRx2XbzWc5eer_M3jPdzZHNERQ8?purpose=inline)
+
+[Telecom Churn Analysis & Prediction Dashboard | M-Stats](https://images.openai.com/static-rsc-4/qk3aQqpKi-Wo8E4XEjO0uQ9TgHtPTNZGd0uGAS6oBGoEnCMdHty_-M87UE_qiewmPlhQqb4s1B7FGpQVO24MnvfASXPLiP1EF8e5RI0bDzeZX6j3RQj17AZB1MvTYSDSrXoklIh17X3R0fIuqy2J_0i-kht8CG5pyJErTr4zGUM?purpose=inline)
+
+[Google Ads Performance Dashboard | Marketing | Bold BI](https://images.openai.com/static-rsc-4/lYppAveVkOKu92OOYua4sHNhFlW3I5kVNEKAb2q4E89nKftrr_UC1D29IqgfR49hfg4523Po5HC33eXq63hMK6LU0Rhp99LRei4GSj4tBfmO-067apDrbPwa9A4CEOxhCVnr6WfSD3t1xWMmNUh3NL8-MdvwKMwkK586pA5KMzE?purpose=inline)
+
+10
+
+Companies use Machine Learning to understand customers, improve marketing campaigns, and predict customer behavior.
+
+### **Application 1: Customer churn prediction**
+
+Customer churn means customers stop using a company's products or services.
+
+For example, a telecom company wants to identify customers who may cancel their subscriptions.
+
+It can analyze:
+
+- Subscription duration.
+- Monthly usage.
+- Customer complaints.
+- Payment history.
+- Service interruptions.
+- Previous cancellation patterns.
+
+The model estimates the likelihood that a customer will leave.
+
+**Learning approach:** Supervised Learning.
+
+**Algorithms:**
+
+- Logistic Regression.
+- Random Forest.
+- XGBoost.
+
+### **Application 2: Advertising optimization**
+
+An advertising platform needs to determine which advertisements are more likely to attract particular users.
+
+It can analyze:
+
+- User interests.
+- Previous clicks.
+- Advertisement characteristics.
+- Browsing behavior.
+- Historical engagement.
+
+Machine Learning can estimate the probability of a click or conversion.
+
+**Learning approach:** Supervised Learning and ranking models.
+
+### **Application 3: Customer segmentation**
+
+Marketing teams can group customers based on spending habits, engagement, and purchasing behavior.
+
+**Learning approach:** Unsupervised Learning.
+
+## **11. Logistics and Supply Chain Management**
+
+[The Next Closet kon de concurrentie niet aan](https://images.openai.com/static-rsc-4/mYL39D7-QHzCGNi1m7_kooqYiCiw-HZqwVuHnHZUU0anWFRL0Jnw5XJiAOgAqXeGBFuIeBtoFtRyCTkCxyiwkpaAXsY0lPBqdcpcxL9EGFwETLOyskJvTUbRExA9ZiAz5ZVudYehc7PodDqmK5ehlg5LGc8t0swKtG3LqKUzrnc?purpose=inline)
+
+[Guía de Optimización de Rutas: Beneficios, Algoritmos + Herramienta Gratis | TrackRoad](https://images.openai.com/static-rsc-4/GhsHhaQQ3vg8s2UUesPmVV3iig9nVfFXve8lvvy_nS0tJOX80EWu9vIjxNRu1QA-k9UAEemsparvHQGewS09YDFPOnuhCgBIeH1w997pCOMjzxy9FRUWVcrDRewsVEW6B0nh_nbatwCh1jBSCzMUDtNQq-T_KetLC2JetSP18po?purpose=inline)
+
+[FedEx Project Power BI analysis | Rahul Kumar Dangi](https://images.openai.com/static-rsc-4/-Btm4lCUHaANIX9gMIz2h2moapJTy5GR1PmWCH-swQQtyJBYOZvapJ4-wODCaCIA280I0CZZ93a8guZ8NrMjIYyCDeUQvHhVzslBM0r_vs8Aa1xmFAZMrOTA4JudXf0jZovc4mIHNChNUsTz-83NQ8L6qthu7pLaYMoVgS_YJ2I?purpose=inline)
+
+12
+
+Logistics companies manage inventory, transportation, warehouses, and deliveries.
+
+Machine Learning helps predict demand and improve operational planning.
+
+### **Application 1: Demand forecasting**
+
+Suppose a retail company wants to estimate how many refrigerators it should stock next month.
+
+It can analyze:
+
+- Historical sales.
+- Seasonal trends.
+- Product prices.
+- Promotions.
+- Holidays.
+- Regional demand.
+
+A forecasting model estimates future demand.
+
+**Learning approach:** Supervised Learning.
+
+**Algorithms:**
+
+- Linear Regression.
+- Random Forest Regression.
+- Gradient Boosting.
+- Time-series forecasting methods.
+
+### **Application 2: Delivery optimization**
+
+A delivery company wants to reduce transportation costs and delivery time.
+
+Machine Learning can estimate travel times and predict traffic conditions.
+
+Optimization algorithms can then use these estimates to choose efficient delivery routes.
+
+**Learning approach:** A combination of supervised prediction, optimization, and sometimes reinforcement learning.
+
+Important distinction: Route optimization is not automatically Machine Learning. Algorithms such as shortest-path algorithms and operations research methods can solve routing problems without learning from data.
+
+## **12. Energy and Smart Grids**
+
+[Reliability](https://images.openai.com/static-rsc-4/gJ6SlDGmkQ5h4WdC_KHILQZ2HjgFkH7JhPXXkNa6G0YNgnKv2Ihv3LNW3RDlU9oJNmuhJd2NCAThPqpz8IPkf1r0yK7gB0bwih4iSTP9elnUZ2o7s3RyCM_bcqH6pZbxsKfPndC5WsDvrARCuc6tpa3VE6zpfIHneCgcMvs2v5Q?purpose=inline)
+
+[智慧能源_无锡九方科技有限公司](https://images.openai.com/static-rsc-4/eEUPY9DXGr27RunXG40v8nQI-aRw5GocF2U2fB6OgT6lMYXg8hoBvT8-pn60cx798KKtzdDe-qsUxgP-68gL90pPshkmVSBY89wXiYo3jMANFKDWdMlsdJsxBvxoL3ghU5gHk5t8hJOFW0BPT2hCawIlta7Ev3NP-nLSAiENUUQ?purpose=inline)
+
+[SAS® Visual Analytics and SAS® Visual Statistics integrate to help business users and data scientists work in tandem - SAS Institute](https://images.openai.com/static-rsc-4/w6n8K3IA-vvD4sxcl7mfsfYV7Zh1uHtBC6cSpyEd7waKABNoOWBxGxfEk1BPLE7gFGzebtg7Y_D3fPB5vEKvJifNxmySKEaUfKCuVC3gJRPdm3pPn5WIxjNzVrZTAGnB2jBxvjgLFvvgASDqFJ1_SIly5WK5olHtj193TJclVIE?purpose=inline)
+
+13
+
+Energy companies use Machine Learning to improve electricity generation, distribution, and consumption.
+
+### **Application 1: Electricity demand prediction**
+
+An electricity provider needs to estimate future electricity consumption.
+
+Potential input data:
+
+- Historical electricity usage.
+- Temperature.
+- Weather conditions.
+- Time of day.
+- Day of the week.
+- Seasonal patterns.
+
+The model predicts future demand, helping the provider plan electricity generation and distribution.
+
+**Learning approach:** Supervised Learning.
+
+### **Application 2: Renewable energy forecasting**
+
+Solar and wind energy generation depend heavily on environmental conditions.
+
+ML models can estimate future energy generation using:
+
+- Solar radiation.
+- Cloud coverage.
+- Wind speed.
+- Temperature.
+- Historical generation measurements.
+
+**Learning approach:** Supervised Learning.
+
+## **13. Computer Vision and Image Recognition**
+
+[\[Matlab\] 객체 탐지 알고리즘 학습을 위한 이미지 데이터 라벨링 #1](https://images.openai.com/static-rsc-4/V2waBZdx_mVNpWTJGbh_RFu7nFEVSleg7noU6EcoDEct-7cOI8Mgk1H7jzBRjxtcB13tLcT9qT59F0dpdnxu9Pq0lHk5_I77McMGxurQpxSJ_Jhp8lrujKLv_7-orBZCQFPXOkZVcFML_IDsbN-ol0rPKWxx-YFrzrMDhZ2IgiQ?purpose=inline)
+
+[An in-depth look into Facial Recognition Technology](https://images.openai.com/static-rsc-4/Abjj4SqR3dW63noFqdMy1eG8Y72y0Vcq4kWieyd_nhDA6Det0FALMFUtlcLlHqh3dxRBhfm1eyz8JsPb3DOUhje1CBV1FmiF-zIBe_UJqvUyGy1LKk9yMSCy0VlfCGJzwSU8ccS8rwlhMFzWMSM99RyNN3DCqe_kBFCa8xxDbZM?purpose=inline)
+
+[【计算机视觉】Pixel逐像素分类&Mask掩码分类理解摘要 - 技术栈](https://images.openai.com/static-rsc-4/hDe2a5foV2d5UZq3jdMDL6VNXtvmjcxzjSk8LPwoeCMO6hZwHlOR_JHFuLjLf-EieVHiuC7KSq4zOrv8gHe-NEsFqbBdjtK3R7Td2thK8SyzEDd3BrFDHZHNzSJZNy4XudTBYpnxXiMaOhlT16mfgCVkIVO6CMrNYGJZaXbEaQU?purpose=inline)
+
+12
+
+Computer Vision is a field of AI that enables computers to process and interpret visual information.
+
+Machine Learning, particularly Deep Learning, plays an important role in modern Computer Vision.
+
+### **Application 1: Image classification**
+
+The system receives an image and predicts its category.
+
+Example:
+
+- Input: Image of a dog.
+- Output: Dog.
+
+Common models:
+
+- CNN.
+- ResNet.
+- EfficientNet.
+- Vision Transformers.
+
+### **Application 2: Object detection**
+
+Object detection identifies objects and their locations within an image.
+
+For example, a traffic monitoring system may identify cars, buses, motorcycles, and pedestrians.
+
+Common algorithms:
+
+- YOLO.
+- Faster R-CNN.
+- SSD.
+
+### **Application 3: Image segmentation**
+
+Image segmentation identifies which pixels belong to particular objects or regions.
+
+For example, a medical imaging system may distinguish an organ from surrounding tissue.
+
+Common models:
+
+- U-Net.
+- Mask R-CNN.
+- DeepLab.
+
+These are different Computer Vision tasks:
+
+| Task           | What it does                              |
+| -------------- | ----------------------------------------- |
+| Classification | Identifies what an image contains.        |
+| Detection      | Identifies objects and their locations.   |
+| Segmentation   | Identifies object regions at pixel level. |
+
+# **14. Summary: Where are the three learning approaches used?**
+
+Now let's connect the real-world applications with the three major Machine Learning approaches.
+
+| Industry/application         | Learning approach commonly used |
+| ---------------------------- | ------------------------------- |
+| House price prediction       | Supervised                      |
+| Spam detection               | Supervised                      |
+| Medical image classification | Supervised                      |
+| Fraud classification         | Supervised                      |
+| Customer segmentation        | Unsupervised                    |
+| Market basket analysis       | Unsupervised                    |
+| Network anomaly detection    | Unsupervised                    |
+| Robot navigation             | Reinforcement                   |
+| Game-playing agents          | Reinforcement                   |
+| Adaptive robotic control     | Reinforcement                   |
+| Demand forecasting           | Supervised                      |
+| Product recommendations      | Hybrid approaches               |
+
+Remember that these are typical choices, not strict rules. A single real-world application can combine several learning approaches.
+
+## **15. How an ML developer approaches a real-world problem**
+
+This is an important distinction between someone who simply knows Machine Learning definitions and someone who can actually develop ML applications.
+
+Let's take fraud detection as an example.
+
+A developer should think through the following stages:
+
+## **ML development lifecycle**
+
+1. **Problem definition**
+
+   What exactly are we trying to detect? What does fraud mean in this business?
+2. **Data acquisition**
+
+   Where will transaction records and verified fraud labels come from?
+3. **Exploratory data analysis**
+
+   What patterns, distributions, missing values, and imbalances exist?
+4. **Feature engineering**
+
+   What useful information can be extracted from transaction records?
+5. **Model selection**
+
+   Which algorithm is appropriate for the problem?
+6. **Training**
+
+   How will the model learn from historical examples?
+7. **Evaluation**
+
+   Does it detect fraud reliably without generating too many false alarms?
+8. **Deployment**
+
+   How will another application send transactions to the model and receive predictions?
+9. **Monitoring**
+
+   How will we detect performance degradation and changing fraud patterns?
+
+A production ML developer must also consider data leakage, privacy, model latency, security, explainability, fairness, and the cost of incorrect predictions.
+
+For example, a fraud detection model that catches most fraudulent transactions but incorrectly blocks thousands of legitimate transactions may not be useful.
+
+This is why choosing an evaluation metric based on the business problem is essential.
+
+# **16. Strong practical exercise – Real-world ML application analysis**
+
+Practical assignment 03
+
+Now let's test whether you can think like a Machine Learning developer.
+
+## **Project: Intelligent Financial Fraud Detection System**
+
+[Building a Fraud Detection Model with H2O AI Cloud | H2O.ai](https://images.openai.com/static-rsc-4/_Oe54wKINR102mbPbdZ_Z7KP3pmTvJNnVax3d18GWfO6IohX4gcJcd_JY4jV3_Nt6WzW-2lw25CKJSbEKk7ChFh8WDIGZKy5dhk500Xd6RbEbhbXp3BX7xnVMZ9NNvaRilASZU8znDOEI6gXMm1fbxu6hYMPgWoZBE-MWEZndvk?purpose=inline)
+
+[h2o.ai](https://h2o.ai/blog/2023/building-a-fraud-detection-model-with-h2o-ai-cloud/?utm_source=chatgpt.com)
+
+Imagine you're working for a financial technology company. The company wants to develop an intelligent system that identifies suspicious financial transactions.
+
+Your responsibility is to design the Machine Learning solution.
+
+### **Part A – Problem analysis**
+
+Answer these questions:
+
+1. What problem is the company trying to solve?
+2. Why is traditional rule-based programming potentially insufficient?
+3. What information should be collected for each transaction?
+4. Which Machine Learning approach would you initially choose?
+5. Why is that approach appropriate?
+
+### **Part B – Technical design**
+
+Design the following:
+
+| Component  | Your responsibility                          |
+| ---------- | -------------------------------------------- |
+| Dataset    | Identify the required transaction records.   |
+| Features   | Select useful transaction attributes.        |
+| Label      | Define what counts as fraud.                 |
+| Algorithm  | Choose an appropriate ML algorithm.          |
+| Training   | Explain how the model learns.                |
+| Prediction | Explain how new transactions are classified. |
+| Evaluation | Decide how to measure model performance.     |
+
+### **Part C – Advanced developer thinking**
+
+Consider these situations:
+
+- Fraudulent transactions are much less common than legitimate transactions.
+- A legitimate transaction is incorrectly classified as fraud.
+- A fraudulent transaction is incorrectly classified as legitimate.
+- Fraud patterns change over time.
+
+Explain how these situations affect model development and evaluation.
+
+### **Part D – Application identification challenge**
+
+Classify these 12 applications according to their primary learning approach.
+
+| No. | Application                  |
+| --- | ---------------------------- |
+| 1   | House price prediction       |
+| 2   | Customer segmentation        |
+| 3   | Robot maze navigation        |
+| 4   | Email spam detection         |
+| 5   | Product grouping             |
+| 6   | Game-playing agent           |
+| 7   | Medical image classification |
+| 8   | Network anomaly detection    |
+| 9   | Adaptive robotic control     |
+| 10  | Sales forecasting            |
+| 11  | Market basket analysis       |
+| 12  | Fraud classification         |
+
+For each, explain why you selected that learning approach.
+
+## **17. What you should remember from this topic**
+
+Machine Learning has applications across almost every industry.
+
+The most important thing is to recognize that **Machine Learning is not limited to making predictions.**
+
+It can also:
+
+- Discover hidden patterns.
+- Identify unusual behavior.
+- Recognize images and objects.
+- Understand language.
+- Recommend products.
+- Forecast future events.
+- Support decision-making.
+- Learn strategies through interaction.
+
+As an ML developer, your job is to understand the problem first and then determine whether Machine Learning is appropriate.
+
+**A good ML developer doesn't start by asking, "Which algorithm should I use?"**
+
+They start by asking, "What problem am I solving, what data do I have, and what should the system learn?"
+
+That mindset is essential.
