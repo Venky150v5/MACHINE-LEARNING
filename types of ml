@@ -1,0 +1,989 @@
+# **2. Types of Machine Learning**
+
+Machine Learning is commonly divided into three major learning approaches:
+
+1. **Supervised Learning**
+2. **Unsupervised Learning**
+3. **Reinforcement Learning**
+
+These three approaches differ mainly in **how a machine receives information, how it learns, and how it improves its performance.**
+
+Before studying each one, understand this fundamental idea:
+
+A Machine Learning algorithm needs some form of experience to learn. However, not every learning algorithm receives experience in the same way.
+
+- In Supervised Learning, the machine learns using examples that contain correct answers.
+- In Unsupervised Learning, the machine learns from data without supplied answers.
+- In Reinforcement Learning, an agent learns through interactions with an environment and feedback in the form of rewards or penalties.
+
+[How Machines Learn — Machine Learning Explained for Developers | by Lajesh Ds | CodeX | Apr, 2026 | Medium](https://images.openai.com/static-rsc-4/kBM81ilQoLmBsKyJj8Q7x-Vs_zOtknyjkUj5sWx2l90hC-4uqy8YBoNCqYD20HAwLQerzSkFl-VUfNZFF65gjvLPnTNzw9B-cM47BP4fFyRLpmz5Yb9qUDeiD1PykHTMU5tNfKAGJKlB_cyaWBCd2laLjgs98PhjyYko_9ynXn8?purpose=inline)
+
+[medium.com](https://medium.com/codex/how-machines-learn-machine-learning-explained-for-developers-37a424062dd5?utm_source=chatgpt.com)
+
+Let's understand each approach from its fundamentals, including its internal working, mathematical representation, practical applications, advantages, and limitations.
+
+# **1. Supervised Learning**
+
+## **1.1 What is Supervised Learning?**
+
+**Supervised Learning is a type of Machine Learning in which a model learns from a labeled dataset, where each training example contains input data along with its corresponding correct output (target or label).**
+
+The algorithm analyzes the relationship between inputs and their known outputs and attempts to learn a function that can predict outputs for new, previously unseen inputs.
+
+The word *supervised* is used because the learning process receives examples with known correct answers.
+
+Think of it as teaching a child using questions and answer keys.
+
+For example:
+
+- You show a child a picture of a cat.
+- You tell the child that the picture represents a cat.
+- You show a picture of a dog.
+- You tell the child that it represents a dog.
+- After seeing enough examples, the child may identify a new cat without being told its name.
+
+Supervised Learning follows a similar concept, except the machine learns mathematical patterns rather than human-style understanding.
+
+## **1.2 Understanding labeled data**
+
+Let's use house price prediction.
+
+Suppose we have the following dataset:
+
+| House area (sq. ft.) | Bedrooms | Actual price |
+| -------------------- | -------- | ------------ |
+| 800                  | 2        | ₹30 lakh     |
+| 1,000                | 2        | ₹38 lakh     |
+| 1,200                | 3        | ₹48 lakh     |
+| 1,500                | 3        | ₹60 lakh     |
+| 1,800                | 4        | ₹75 lakh     |
+
+Notice something important:
+
+Every input has a corresponding actual price.
+
+This makes the dataset a **labeled dataset**.
+
+There are two important components:
+
+**Input features (X):**
+
+The information supplied to the model.
+
+- House area.
+- Number of bedrooms.
+
+**Target variable (y):**
+
+The correct answer the model is expected to learn to predict.
+
+\- House price.
+
+Mathematically:
+
+\\[ X = \begin{bmatrix} 800 & 2\\\ 1000 & 2\\\ 1200 & 3\\\ 1500 & 3\\\ 1800 & 4 \end{bmatrix} \\]
+
+\\[ y = \begin{bmatrix} 30\\\38\\\48\\\60\\\75 \end{bmatrix} \\]
+
+The objective is to learn a function:
+
+\\[ f(X)\approx y \\]
+
+Here:
+
+- \\(X\\) represents input features.
+- \\(f\\) represents the learned model.
+- \\(y\\) represents the target output.
+
+The model attempts to find a mathematical relationship between the input features and the target.
+
+## **1.3 How Supervised Learning works internally**
+
+[AI Machine learning: A practical guide | Sendbird](https://images.openai.com/static-rsc-4/cy-4OBTPOr6o_73Y1kA9Zh2l1IewHJ4Bp2wetVEsQS7-whAKJ0pY_kHKwbeZjky4ctPJGdX1PHbxXrwqs3x5QkXpFCoOyV3OlLwA0rbCDXBWqxBspfogI_P7qn28E5VG0gWKUV4P9BG2yjXc8cFOxhwsy29w187is_8o-d3XfiQ?purpose=inline)
+
+[sendbird.com](https://sendbird.com/blog/ai-machine-learning?utm_source=chatgpt.com)
+
+Let's understand the execution process.
+
+**Step 1: Provide labeled training data**
+
+The model receives examples containing input features and their corresponding correct outputs.
+
+**Step 2: Select a learning algorithm**
+
+We choose an appropriate algorithm depending on the problem.
+
+For example:
+
+- Linear Regression for predicting house prices.
+- Decision Tree for classification or regression.
+- Logistic Regression for classification.
+
+**Step 3: Model makes predictions**
+
+During training, the model uses its current parameters to generate predictions for the training examples.
+
+**Step 4: Calculate prediction error**
+
+The predicted output is compared with the actual output.
+
+For a numerical prediction, suppose:
+
+- Actual price = ₹50 lakh.
+- Predicted price = ₹45 lakh.
+
+The prediction error is:
+
+\\[ Error = Actual - Predicted \\]
+
+\\[ Error = 50-45=5 \\]
+
+The model has an error of ₹5 lakh.
+
+**Step 5: Optimize the model**
+
+A learning algorithm uses an optimization procedure to adjust its parameters to reduce a chosen loss function.
+
+For example, a common regression loss is Mean Squared Error:
+
+\\[ MSE=\frac{1}{n}\sum\_{i=1}^{n}(y_i-\hat y_i)^2 \\]
+
+Where:
+
+- \\(n\\) = Number of examples.
+- \\(y_i\\) = Actual value.
+- \\(\hat y_i\\) = Predicted value.
+
+**Step 6: Repeat the learning process**
+
+Depending on the algorithm, predictions, error calculations, and parameter updates may be repeated until a stopping condition is reached.
+
+**Step 7: Predict new data**
+
+After training, the model can receive a new house's details and estimate its price.
+
+An important distinction: during normal supervised training, the correct labels are available to calculate errors. During actual prediction, the correct answer is usually unknown.
+
+## **1.4 Types of Supervised Learning**
+
+Supervised Learning has two fundamental problem categories.
+
+## **A. Regression**
+
+Regression is used when the target variable is a continuous numerical value.
+
+[ML Series — Linear Regression-Most used Machine Learning Algorithm: In simple Terms | by Shilpa Thota | Medium](https://images.openai.com/static-rsc-4/BN-D36gtsfdUP8HBcRgp6vQuCK4F0yG0e7u5jGOYlXkKMEYo1Ua4du1ikQ_jaUocudut1hGaSoZ7UCCTHxQj7tMhjlN214V5VHXuWxDvbsq_My-9Ia0H1l7f0OIfGrPwYYhsZ3EDD3MbwRgNK-_5071l0e_TSQ0Btr9jc56aALc?purpose=inline)
+
+[shilpathota.medium.com](https://shilpathota.medium.com/ml-series-linear-regression-most-used-machine-learning-algorithm-in-simple-terms-a75a23cc100d?utm_source=chatgpt.com)
+
+Examples:
+
+- House price prediction.
+- Temperature prediction.
+- Sales forecasting.
+- Predicting vehicle resale prices.
+
+Example output: ₹52.5 lakh.
+
+## **B. Classification**
+
+Classification is used when the target variable belongs to one of a set of categories or classes.
+
+[Logistic Regression Implementation From Scratch—A Step By Step Approach | by Ali Naeem Chaudhry | Medium](https://images.openai.com/static-rsc-4/1ZLSuyzjnATAxr9G-rguV5em8CYqEP1xOJDgCQ2Jlsxad_HMGJ_UVQmUN94XJI2CbWmK45Xwy2cPIF8vKJ_LQzwGL-nTI4d13Cp9q7g2rh2oRwbEeC8tmKNM7cEJ2SZQtdM2aXw9CmTCazb6qmV_ruFwEK568csA2flw0OuET3g?purpose=inline)
+
+[medium.com](https://medium.com/%40chaudhryalinaeem/logistic-regression-implementation-from-scratch-a-step-by-step-approach-69e7e3ee866b?utm_source=chatgpt.com)
+
+Examples:
+
+- Spam or not spam.
+- Fraudulent or legitimate transaction.
+- Diseased or healthy classification.
+- Cat or dog image classification.
+
+Example output: Spam.
+
+### **Regression versus Classification**
+
+| Property         | Regression        | Classification              |
+| ---------------- | ----------------- | --------------------------- |
+| Output           | Numerical value   | Category/class              |
+| Target           | Continuous        | Categorical                 |
+| Example          | House price       | Spam detection              |
+| Typical metric   | MAE, MSE, RMSE    | Accuracy, precision, recall |
+| Common algorithm | Linear Regression | Logistic Regression         |
+
+A small but important technical detail: Logistic Regression is named regression, but it is commonly used for classification. Its name comes from the mathematical function it uses.
+
+## **1.5 Common Supervised Learning algorithms**
+
+| Algorithm              | Typical application                |
+| ---------------------- | ---------------------------------- |
+| Linear Regression      | Numerical prediction               |
+| Polynomial Regression  | Nonlinear regression relationships |
+| Logistic Regression    | Classification                     |
+| Decision Tree          | Classification and regression      |
+| Random Forest          | Classification and regression      |
+| Support Vector Machine | Classification and regression      |
+| K-Nearest Neighbors    | Classification and regression      |
+| Naive Bayes            | Classification                     |
+
+We'll understand these algorithms individually when they appear in your syllabus.
+
+## **1.6 Advantages and limitations**
+
+**Advantages**
+
+- Uses known correct answers during training.
+- Performance can be measured against actual labels.
+- Useful for prediction and classification.
+- Many mature algorithms and evaluation methods are available.
+
+**Limitations**
+
+- Requires labeled training data.
+- Labeling large datasets can be expensive and time-consuming.
+- Incorrect labels can mislead the model.
+- Models can perform poorly when new data differs significantly from training data.
+
+# **2. Unsupervised Learning**
+
+## **2.1 What is Unsupervised Learning?**
+
+**Unsupervised Learning is a type of Machine Learning in which an algorithm learns patterns, structures, relationships, or groupings from unlabeled data without being provided with predefined target outputs.**
+
+The important difference from Supervised Learning is that the training dataset does not contain the correct answer that the model is expected to predict.
+
+Imagine that you own an online shopping platform.
+
+You have information about thousands of customers:
+
+- How much they spend.
+- How frequently they purchase.
+- Which products they purchase.
+- How frequently they visit the website.
+
+You want to identify different types of customers.
+
+However, nobody has provided predefined categories such as:
+
+- Budget shoppers.
+- Regular shoppers.
+- Premium shoppers.
+
+Instead of manually assigning categories, you give the data to an Unsupervised Learning algorithm.
+
+The algorithm examines similarities and differences between customers and attempts to identify natural groupings.
+
+This process is called **Clustering**.
+
+[An Exploration of Clustering Algorithms for Customer Segmentation in the UK Retail Market](https://images.openai.com/static-rsc-4/k8WN1lx7T_V0Cxa8s932hFMJsVZEaUObPg-WwLTO5SPia8MVptYHBSk7At1BLhftiah3ZiliuYOJEZoo1AW1cds9GUX13hMVKJ6lPcqV4k7QDz2k51qaCrT1wQc0CGuDgvDTYw_khVi94BsOfPO5Vy_Z2NVxhjNIS3wndxiZDxY?purpose=inline)
+
+[mdpi.com](https://www.mdpi.com/2813-2203/2/4/42?utm_source=chatgpt.com)
+
+Notice that the algorithm was not told which customer belongs to which group. It discovered groupings based on patterns in the supplied data.
+
+## **2.2 Understanding unlabeled data**
+
+Consider this example:
+
+| Customer | Monthly spending | Monthly visits |
+| -------- | ---------------- | -------------- |
+| A        | ₹500             | 2              |
+| B        | ₹600             | 3              |
+| C        | ₹5,000           | 15             |
+| D        | ₹5,500           | 17             |
+| E        | ₹12,000          | 30             |
+| F        | ₹11,500          | 28             |
+
+Unlike our house price example, we do not have a target column specifying the correct customer category.
+
+The data contains only features.
+
+The algorithm may discover three groups:
+
+- Low spending and low visits.
+- Medium spending and medium visits.
+- High spending and high visits.
+
+These groups are discovered from the data rather than supplied as correct answers.
+
+Mathematically, we provide:
+
+\\[ X = \begin{bmatrix} 500 & 2\\\ 600 & 3\\\ 5000 & 15\\\ 5500 & 17\\\ 12000 & 30\\\ 11500 & 28 \end{bmatrix} \\]
+
+There is no corresponding target vector \\(y\\) containing predefined customer groups.
+
+The algorithm attempts to discover meaningful structure from \\(X\\).
+
+## **2.3 How Unsupervised Learning works internally**
+
+[What Is Unsupervised Machine Learning? | Akamai](https://images.openai.com/static-rsc-4/yfPRBL_y1UrWEPXrABP5JaCaMUEb_-m5mCIBBcYqQYmx-7nW4_kvJRDRBLNPZPjv4fKoRDe3jxCQzrtkNTlajUVvt2Af7ByHDFzhrRa0iJyw2AjVjOWOWrD_78yqvzC2hlI5gc-2KJSAEaGvyW0yTab2ivIExRVyz8ktojTYaEQ?purpose=inline)
+
+[akamai.com](https://www.akamai.com/glossary/what-is-unsupervised-machine-learning?utm_source=chatgpt.com)
+
+Let's understand the general process.
+
+**Step 1: Collect unlabeled data**
+
+The system receives data without predefined target labels.
+
+**Step 2: Preprocess the data**
+
+Missing values, duplicates, feature scales, and other data-quality issues are handled as appropriate.
+
+**Step 3: Select an algorithm**
+
+The algorithm depends on the structure we want to discover.
+
+For example:
+
+- K-Means for clustering.
+- Hierarchical Clustering for nested group structures.
+- DBSCAN for density-based clustering.
+- PCA for dimensionality reduction.
+
+**Step 4: Identify patterns**
+
+The algorithm analyzes the data using mathematical measures such as distances, densities, variances, or statistical relationships.
+
+**Step 5: Produce a structure**
+
+The output might be:
+
+- Groups of similar records.
+- Lower-dimensional representations.
+- Associations between items.
+- Unusual or anomalous observations.
+
+**Step 6: Interpret the results**
+
+A human or another system examines whether the discovered patterns are meaningful and useful.
+
+An important point: Unsupervised Learning does not necessarily discover the objectively correct groups. The resulting structure depends on the algorithm, its assumptions, feature selection, and parameters.
+
+## **2.4 Major types of Unsupervised Learning**
+
+Three important categories to understand are:
+
+### **A. Clustering**
+
+Clustering groups similar data points together.
+
+[K-Means Clustering : What I Learned In Unsupervised Learning | by Aniket | Feb, 2026 | Medium](https://images.openai.com/static-rsc-4/3v1W6Q5JchPbzaluk6RuEm1ht_MJhFf2QohPRQCwbhuGGhMY28dTZkN9fwkAgjhqBs2DiVLz0yF9OAjbhRePcy982cQdxZwKNHEOTzRmdQvwh_1yjxiMz4oOtDpIxW1loQ8tKjVHp7Hn57rSy1yauK7QBLDOtOMhnBkHbob-Dpg?purpose=inline)
+
+[medium.com](https://medium.com/%40aniani2521/k-means-clustering-what-i-learned-in-unsupervised-learning-e83bfc3ce4bf?utm_source=chatgpt.com)
+
+Example applications:
+
+- Customer segmentation.
+- Grouping news articles by topic.
+- Grouping similar products.
+- Identifying patterns in biological data.
+
+Common algorithms:
+
+- K-Means.
+- Hierarchical Clustering.
+- DBSCAN.
+
+### **B. Dimensionality Reduction**
+
+Dimensionality Reduction reduces the number of input features while attempting to preserve important information or structure.
+
+Imagine a dataset containing 100 features.
+
+Some features may be redundant or highly correlated.
+
+Dimensionality reduction techniques can represent the data using fewer dimensions, making it easier to analyze or visualize.
+
+[What is Dimensionality Reduction? - AIML.com](https://images.openai.com/static-rsc-4/ESqWstjCJJDKTpsM-ueEHmF2VxRizUFWN6aFSN77FXZLpf8kNhgRx86x5hQq4CSpHxjpezQ2dLHFWQsluF710rxji-ffUJ7ZJG6QooAnjq2Qbur9SuJKGnUR4kpxCJWiSGqwNqR1IPFNMJpdoTEbMGTnlGfaqNLXoQnoGSrD6KY?purpose=inline)
+
+[aiml.com](https://aiml.com/what-is-dimensionality-reduction-2/?utm_source=chatgpt.com)
+
+Common applications:
+
+- Data visualization.
+- Reducing computational complexity.
+- Removing redundant information.
+- Feature representation.
+
+Common techniques:
+
+- PCA (Principal Component Analysis).
+- t-SNE.
+- UMAP.
+
+Technical note: PCA is a linear dimensionality reduction technique. t-SNE and UMAP are nonlinear techniques commonly used for visualization.
+
+### **C. Association Rule Learning**
+
+Association Rule Learning discovers relationships or co-occurrence patterns among items.
+
+Imagine a supermarket analyzing thousands of shopping baskets.
+
+The system may discover that customers who purchase bread frequently also purchase butter.
+
+[Market Basket Analysis using Apriori Algorithm | by Dhaval Bagal | Medium](https://images.openai.com/static-rsc-4/5OblIyyF46IqXw7tV-F9I-74wwe-l_4_mgcpEkt34OxdzZapOa1iPqLbkbIIrTu_ve8qUAF2JWiY3mEQ-Cj0XnfP-iE8DOdByiw-xRrmvsGWI7ng1zzI2Y3-IWLb9eelelIXy0iSuIBj6pNgm6527m_y6XQnjY9GDqzMQ3XZ6PE?purpose=inline)
+
+[medium.com](https://medium.com/%40dhavalbagal99/market-basket-analysis-using-apriori-algorithm-215fb308bd1c?utm_source=chatgpt.com)
+
+A simplified association rule:
+
+\\[ Bread \rightarrow Butter \\]
+
+This means that purchasing bread is associated with purchasing butter in the analyzed dataset.
+
+It does not necessarily mean bread purchases cause butter purchases.
+
+Common algorithms:
+
+- Apriori.
+- FP-Growth.
+
+## **2.5 Advantages and limitations**
+
+**Advantages**
+
+- Does not require predefined labels.
+- Can discover hidden patterns.
+- Useful for exploring large datasets.
+- Helps identify groups, relationships, and unusual data points.
+
+**Limitations**
+
+- Results can be difficult to interpret.
+- There may be no obvious correct answer for comparison.
+- Algorithms can be sensitive to feature selection and parameter choices.
+- Discovered patterns are not necessarily meaningful or causal.
+
+# **3. Reinforcement Learning**
+
+## **3.1 What is Reinforcement Learning?**
+
+**Reinforcement Learning is a type of Machine Learning in which an agent learns how to make decisions by interacting with an environment and receiving rewards or penalties based on its actions.**
+
+Unlike Supervised Learning, the agent is not simply given a dataset containing the correct answer for every situation.
+
+Instead, it tries actions, observes their consequences, and learns a strategy that maximizes its expected cumulative reward over time.
+
+The easiest way to understand this is through a game.
+
+Imagine a robot learning to navigate a maze.
+
+[AI learns to follow predefined norms through a combination of logic and machine learning](https://images.openai.com/static-rsc-4/PwghlMMeI6rISRIStgFEUmHWLJfrikiJAYRLH6V2GzMHpFyM-MPsqRDpx1s44tOIuGuBzsga2_jdngt_moSORYU84sSGfv02KwlqhhGIEpUZuve3YwIse9BbAA_CiIFbliZTDs3oo1h-BLvYi-k9PB0DVe18w_WrLNTl0zfp3h8?purpose=inline)
+
+[techxplore.com](https://techxplore.com/news/2025-09-ai-predefined-norms-combination-logic.html?utm_source=chatgpt.com)
+
+Initially, the robot does not know which direction leads to the destination.
+
+It tries different movements:
+
+- Moving forward.
+- Turning left.
+- Turning right.
+- Moving backward.
+
+The environment responds to its actions.
+
+For example:
+
+- Reaching the destination: +100 reward.
+- Hitting an obstacle: -10 reward.
+- Taking an inefficient route: -1 reward per step.
+
+By interacting repeatedly with the environment, the robot can learn which actions lead to better long-term outcomes.
+
+This is Reinforcement Learning.
+
+## **3.2 Important components of Reinforcement Learning**
+
+Reinforcement Learning has several fundamental components.
+
+**1. Agent**
+
+The learner or decision-maker.
+
+Example: A robot navigating a maze.
+
+**2. Environment**
+
+The world in which the agent operates.
+
+Example: The maze and its obstacles.
+
+**3. State**
+
+The current situation of the agent.
+
+Example: The robot's current position in the maze.
+
+**4. Action**
+
+A decision or movement performed by the agent.
+
+Example: Move left or right.
+
+**5. Reward**
+
+Feedback received from the environment.
+
+Example: +100 for reaching the destination.
+
+**6. Policy**
+
+A strategy that determines which action the agent should take in a particular state.
+
+**7. Value function**
+
+An estimate of how much cumulative future reward can be obtained from a state, or from a state-action pair.
+
+## **3.3 How Reinforcement Learning works internally**
+
+[TD3: Overcoming Overestimation in Deep Reinforcement Learning | by Dong-Keon Kim | Medium](https://images.openai.com/static-rsc-4/eqGc53pZzqhLzZRGrJEMgQCmKxuLyxY1-mmMtK-Hkmxinz9Soel56MPlgZ8G3kgZ9BqXzcuUbn32jfETq8uwfbDSEiADYn6i_UkC30liTbvgJhK081ymMKOphFJK1uqgKUKj4wQ-tJRbIR6nfhh9Z5EFMi6tuFJ-l4n3yGRfYp8?purpose=inline)
+
+[medium.com](https://medium.com/%40kdk199604/td3-overcoming-overestimation-in-deep-reinforcement-learning-c52d1cc9d69a?utm_source=chatgpt.com)
+
+Let's understand the interaction cycle.
+
+**Step 1: Agent observes the environment**
+
+The agent receives information about its current state.
+
+**Step 2: Agent selects an action**
+
+Based on its current policy, the agent chooses an action.
+
+**Step 3: Environment processes the action**
+
+The environment changes according to the action.
+
+**Step 4: Agent receives a reward**
+
+The environment provides feedback about the outcome.
+
+**Step 5: Agent observes the new state**
+
+The agent receives information about the updated environment.
+
+**Step 6: Agent updates its learning**
+
+The learning algorithm uses the experience to improve its decision-making strategy.
+
+This cycle repeats.
+
+The ultimate goal is to learn a policy that maximizes expected cumulative reward.
+
+## **3.4 Understanding cumulative reward**
+
+Suppose a robot follows this path:
+
+| Action            | Reward |
+| ----------------- | ------ |
+| Move forward      | -1     |
+| Turn right        | -1     |
+| Move forward      | -1     |
+| Reach destination | +100   |
+
+The total undiscounted reward is:
+
+\\[ G = -1-1-1+100 \\]
+
+\\[ G=97 \\]
+
+In Reinforcement Learning, future rewards are often discounted.
+
+The discounted return is:
+
+\\[ G_t = R\_{t+1}+\gamma R\_{t+2}+\gamma^2R\_{t+3}+\cdots \\]
+
+Where:
+
+- \\(G_t\\) = Return from the current time step.
+- \\(R\_{t+1}\\) = Next reward.
+- \\(\gamma\\) = Discount factor.
+- \\(0\leq\gamma\leq1\\).
+
+The discount factor controls how much future rewards contribute to the current decision.
+
+For example:
+
+- A discount factor close to 0 emphasizes immediate rewards.
+- A discount factor close to 1 gives more importance to future rewards.
+
+This is one of the foundational mathematical ideas in Reinforcement Learning.
+
+## **3.5 Exploration versus Exploitation**
+
+This is one of the most important challenges in Reinforcement Learning.
+
+Imagine that a robot has discovered a path that gives it a reward of 10.
+
+Should it always follow that path?
+
+Not necessarily. There might be another unexplored path that gives a reward of 100.
+
+This creates two competing behaviors.
+
+**Exploration:** Trying new actions to discover potentially better rewards.
+
+**Exploitation:** Choosing actions that already appear to provide good rewards.
+
+An effective learning strategy needs to balance both.
+
+[The Exploration/Exploitation trade-off · Hugging Face](https://images.openai.com/static-rsc-4/oN5q1N_oKh7H12erAb0QdizagpGa7im6M6vYG2mfavb6SHNk8dAbWqFQi5LV-bjS0TkDUN4RDIKOV-h7Il39RnAArDIRFEdHsGItLW8nAJrcTZN0PKC4u-_ZAF8JpPBtg27qCJZPa9FtqG14kPdlxdy9CxjldoWD1D6Aeh-r7X0?purpose=inline)
+
+[huggingface.co](https://huggingface.co/learn/deep-rl-course/unit1/exp-exp-tradeoff?utm_source=chatgpt.com)
+
+## **3.6 Types of Reinforcement Learning approaches**
+
+Some major approaches include:
+
+| Approach     | Explanation                                                             |
+| ------------ | ----------------------------------------------------------------------- |
+| Value-based  | Learns the expected value of states or state-action pairs.              |
+| Policy-based | Directly learns a policy for selecting actions.                         |
+| Actor-Critic | Combines policy learning with value estimation.                         |
+| Model-based  | Uses or learns a model of environment dynamics for planning.            |
+| Model-free   | Learns without explicitly constructing a model of environment dynamics. |
+
+Common algorithms include:
+
+- Q-Learning.
+- SARSA.
+- Deep Q-Networks (DQN).
+- Policy Gradient.
+- Proximal Policy Optimization (PPO).
+- Actor-Critic methods.
+
+## **3.7 Real-world applications**
+
+[Projects — Atanu Shuvam Roy](https://images.openai.com/static-rsc-4/c-0bwYCT-a77hBbOP15H-cVTisDtD0hYYGARyDGZmbvZvC4AHrHAGLIMe2XwloqMpodA0ngc73KT9kE0PSd5llFCHTRzINJEIbE2qXhUw3iFba6IEd1QAPSYdqQLQf3Ny5ZR5ENvR4vR4J5jUh_x7D95MqCi45YVUen4r1ED4uc?purpose=inline)
+
+**Robotics**
+
+Learning navigation and movement strategies.
+
+**Autonomous systems**
+
+Decision-making in simulated or controlled driving environments.
+
+[Chessnut Evo Review 2026: Full Breakdown | ChessBoardHub](https://images.openai.com/static-rsc-4/YlLnVDeNRYQDHVVveltkjiQVMI0p-xM5H7Orz8NBZrf64XEFYpmrtrr1aF2V-FMOlW3UG54QEm4nqersz29H9o9Js05JeXY2C8eM3qb6L-fiOuzWTgirdgZKA_nrO2hCYlL26FdF6HUZi2Dsqaeyg3SDrakyJSVWip1ytGQvyXM?purpose=inline)
+
+**Game playing**
+
+Learning strategies for games such as chess and Go.
+
+[Smart factories: the next step in industry 4.0 | RSM Australia](https://images.openai.com/static-rsc-4/eK8nahwzEXaHoo_0rWoJdqt9RRUK3t-zo2sVa0NqvC-Se5-8UqcTSGoRiJjXNKCvTm1BlAKPKWVyvt13lNoCjdByobgosuI1k08SuuwMJgz_xmlFvcU3VU57tSyUn96r-l2h_hyA6bAz4VTlAhY6VPRGirXGDCvhpDLiWTiYLKI?purpose=inline)
+
+**Industrial automation**
+
+Learning control strategies for robotic operations.
+
+## **3.8 Advantages and limitations**
+
+**Advantages**
+
+- Learns through interaction and feedback.
+- Suitable for sequential decision-making.
+- Can discover strategies without explicit correct action labels.
+- Can optimize long-term outcomes.
+
+**Limitations**
+
+- Training can require many interactions.
+- Reward design can be difficult.
+- Exploration can be expensive or unsafe in real environments.
+- Training can be computationally intensive.
+- Learning may be unstable or sensitive to parameter choices.
+
+# **4. Comparison of all three types**
+
+Now that we've understood each approach individually, let's compare them from a Machine Learning developer's perspective.
+
+## **4.1 Fundamental differences**
+
+| Property                  | Supervised               | Unsupervised              | Reinforcement              |
+| ------------------------- | ------------------------ | ------------------------- | -------------------------- |
+| Learning input            | Labeled data             | Unlabeled data            | Interaction experience     |
+| Correct answers provided? | Yes                      | No                        | No direct answer labels    |
+| Learning objective        | Predict target           | Discover structure        | Maximize cumulative reward |
+| Feedback                  | Actual labels            | No predefined labels      | Rewards and penalties      |
+| Main operation            | Prediction               | Pattern discovery         | Decision-making            |
+| Output                    | Predicted values/classes | Groups or representations | Learned policy             |
+
+## **4.2 Compare using one common example**
+
+Imagine we want to build intelligent systems for an online shopping business.
+
+Supervised Learning
+
+**Predict the price of a product.**
+
+We provide historical product details along with their actual selling prices. The model learns to predict prices of new products.
+
+Question: What will this product cost?
+
+Unsupervised Learning
+
+**Group customers based on shopping behavior.**
+
+We provide customer purchasing data without predefined customer categories. The algorithm discovers groups of similar customers.
+
+Question: What natural groups exist in this data?
+
+Reinforcement Learning
+
+**Learn a strategy for allocating promotional offers.**
+
+An agent interacts with a simulated shopping environment, takes actions, and receives rewards based on defined business objectives.
+
+Question: Which actions produce the best long-term reward?
+
+## **4.3 Understand the difference in the learning signal**
+
+This is probably the most important technical distinction.
+
+Consider how each approach receives information:
+
+**Supervised Learning**
+
+The training process receives:
+
+\\[ (Input,\ Correct\ Output) \\]
+
+It learns by comparing predictions against known answers.
+
+**Unsupervised Learning**
+
+The algorithm receives:
+
+\\[ (Input) \\]
+
+It attempts to identify patterns or structures without predefined target answers.
+
+**Reinforcement Learning**
+
+The agent receives:
+
+\\[ (State,\ Action,\ Reward,\ Next\ State) \\]
+
+It learns from the consequences of its actions.
+
+These three learning signals are fundamentally different.
+
+# **5. Important technical distinctions**
+
+Before completing this topic, there are a few things you should understand correctly.
+
+### **5.1 Does Unsupervised Learning mean there are no outputs?**
+
+No.
+
+An unsupervised algorithm absolutely produces outputs.
+
+For example, K-Means produces cluster assignments.
+
+The distinction is that the training data does not contain predefined correct target labels.
+
+### **5.2 Does Reinforcement Learning require labeled datasets?**
+
+Not in the same sense as supervised learning.
+
+An RL agent learns through interaction and reward feedback.
+
+However, it still uses information about states, actions, rewards, and environment transitions.
+
+### **5.3 Can the same problem be solved using different learning approaches?**
+
+Yes!
+
+For example, customer segmentation:
+
+- Supervised: Predict customer categories using previously labeled customer data.
+- Unsupervised: Discover customer groups without predefined categories.
+- Reinforcement: Learn sequential promotional strategies using reward feedback.
+
+The learning approach depends on the problem formulation, available information, and objective.
+
+### **5.4 Are these the only types of Machine Learning?**
+
+These are the three major learning paradigms in your current topic.
+
+There are also other important approaches, such as:
+
+- Semi-supervised Learning.
+- Self-supervised Learning.
+- Deep Reinforcement Learning.
+
+We'll keep these as additional terminology rather than expanding into separate lessons now.
+
+# **6. Strong practical exercise – Identify and design ML systems**
+
+Practical assignment 02
+
+This exercise is designed to test whether you can think like an ML developer rather than simply memorize definitions.
+
+## **Part A: Identify the learning approach**
+
+For each scenario, identify whether it uses Supervised, Unsupervised, or Reinforcement Learning.
+
+1\. A bank trains a model using historical transactions labeled as fraudulent or legitimate to identify potentially fraudulent transactions.
+
+2\. A retail company provides customer purchasing records without categories and wants to discover customer groups.
+
+3\. A robot learns to navigate a warehouse by receiving positive rewards for reaching destinations and penalties for collisions.
+
+4\. A company uses historical weather measurements with recorded temperatures to predict tomorrow's temperature.
+
+5\. A music platform groups songs according to similarities in their audio characteristics without predefined genres.
+
+6\. An agent learns to play a video game by repeatedly interacting with it and maximizing its score.
+
+## **Part B: Design three learning systems**
+
+Create a technical design for each of these problems.
+
+**System 1 – House Price Prediction**
+
+Specify:
+
+- What data you need.
+- Which features you will use.
+- What the label will be.
+- What the model should predict.
+- Why Supervised Learning is appropriate.
+
+**System 2 – Customer Segmentation**
+
+Specify:
+
+- What customer data you need.
+- Why labels are unnecessary.
+- What patterns you expect to discover.
+- What the output should look like.
+- Why Unsupervised Learning is appropriate.
+
+**System 3 – Robot Maze Navigation**
+
+Specify:
+
+- Who the agent is.
+- What the environment is.
+- What the possible states and actions are.
+- What rewards and penalties you would define.
+- What the agent should maximize.
+
+## **Part C: Developer challenge**
+
+Write a Python program that demonstrates the three learning approaches conceptually.
+
+Your program should:
+
+1. Create a small labeled house-price dataset.
+2. Train a simple supervised regression model.
+3. Create an unlabeled customer dataset and perform clustering.
+4. Simulate a simple maze environment where an agent receives rewards for reaching a goal.
+
+You can use Scikit-learn for the first two tasks. For the maze, start with a simple Python simulation.
+
+**Expected outcome:** Three independent demonstrations showing how different learning approaches work.
+
+# **7. Test your understanding**
+
+Try these questions without looking at the explanations above.
+
+**Concept assessment**
+
+6/6 answered
+
+**1. A model learns to predict whether a transaction is fraudulent using historical records with correct labels. Which approach?**
+
+Supervised
+
+Unsupervised
+
+Reinforcement
+
+**Correct**
+
+The training data contains known target labels.
+
+**2. An algorithm groups similar customers without being told their categories. Which approach?**
+
+Supervised
+
+Unsupervised
+
+Reinforcement
+
+**Correct**
+
+The algorithm discovers group structures without predefined labels.
+
+**3. A robot learns to navigate by receiving rewards and penalties. Which approach?**
+
+Supervised
+
+Unsupervised
+
+Reinforcement
+
+**Correct**
+
+The agent learns through interaction and reward feedback.
+
+**4. Which learning approach primarily uses labeled training data?**
+
+Reinforcement
+
+Unsupervised
+
+Supervised
+
+**Correct**
+
+Supervised Learning uses input-output examples.
+
+**5. What is the main objective of Reinforcement Learning?**
+
+Memorize labeled data
+
+Maximize expected cumulative reward
+
+Group similar records
+
+**Correct**
+
+An agent learns a policy to maximize expected cumulative reward.
+
+**6. Which statement about Unsupervised Learning is correct?**
+
+It never produces outputs
+
+It requires correct labels
+
+It discovers patterns without predefined target labels
+
+**Correct**
+
+It can produce clusters, representations, and other structures.
+
+# **6/6**
+
+Retry assessment
+
+## **8. Final revision notes**
+
+| Learning approach      | Remember this                                     |
+| ---------------------- | ------------------------------------------------- |
+| Supervised Learning    | Learns from examples with correct answers.        |
+| Unsupervised Learning  | Discovers patterns without predefined answers.    |
+| Reinforcement Learning | Learns through actions, rewards, and interaction. |
+
+**The one-line distinction to remember:**
+
+- Supervised: Learn from answers.
+- Unsupervised: Discover patterns.
+- Reinforcement: Learn from consequences.
+
+Once you understand these distinctions, you have the foundation to understand how different Machine Learning algorithms are designed and why different problems require different learning approaches.
