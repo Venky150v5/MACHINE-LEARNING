@@ -1,0 +1,631 @@
+# **1. What is Machine Learning?**
+
+Let's start from absolute zero. Before understanding algorithms, Python libraries, or mathematical formulas, you need to understand one fundamental question:
+
+**How can a computer learn to perform a task without a programmer explicitly writing every rule required to perform that task?**
+
+That is the central idea behind Machine Learning.
+
+## **1.1 Understanding the concept through a real-world example**
+
+Imagine that you want to develop a program that identifies whether an email is **Spam or Not Spam**.
+
+A traditional programmer might write rules such as:
+
+- If the email contains "You won a lottery", mark it as spam.
+- If the email contains "Claim your prize", mark it as spam.
+- If the email contains suspicious links, mark it as spam.
+
+This approach works for some emails, but consider these situations:
+
+- A spam email uses the phrase "Congratulations, you have been selected".
+- A legitimate email contains the word "prize".
+- A spam email uses completely new words that the programmer has never considered.
+
+Your manually written rules may fail.
+
+Why?
+
+Because the programmer must anticipate the possible patterns and explicitly write rules for them.
+
+Now imagine another approach.
+
+Instead of writing thousands of rules, you provide the computer with thousands of previously received emails, along with their correct classifications:
+
+| Email content                    | Classification |
+| -------------------------------- | -------------- |
+| Win a free iPhone now!           | Spam           |
+| Meeting scheduled for tomorrow   | Not Spam       |
+| Claim your cash reward           | Spam           |
+| Your electricity bill is ready   | Not Spam       |
+| Congratulations! You won a prize | Spam           |
+
+The computer examines these examples, identifies patterns associated with spam emails, and builds a mathematical model.
+
+Later, when you provide a completely new email, the model analyzes its characteristics and predicts whether it is spam.
+
+This is the fundamental idea of Machine Learning.
+
+[What is Machine Learning (ML)? Meaning, Types, Examples and How It Wor](https://images.openai.com/static-rsc-4/HDY2dEB_Ypwm5i2am2gDvrIdNOzY_D2ERaCpdyqp3NqY7gdqXXSMnAWCA1zh_mDL3B2H6O7Zh64q6gOibm2ycvd8IsxyFR6VdLmB9_zKtJAU9U2Jx4KLhUYq5RAE8jN_docexwzosPjHrN9XMP3Rftl3Yuf2fQZ0htU3Thb9EnI?purpose=inline)
+
+[edugators.com](https://www.edugators.com/blog/what-is-machine-learning-ml-meaning-types-examples-and-how-it-works-blg9?utm_source=chatgpt.com)
+
+Notice the difference:
+
+- Traditional programming: Programmer writes the rules.
+- Machine Learning: Programmer provides data and a learning algorithm that discovers useful patterns from the data.
+
+This does not mean that humans are completely removed from the process. Humans still design the learning process, select data, choose algorithms, define objectives, and evaluate results.
+
+## **1.2 Formal definition of Machine Learning**
+
+A commonly used definition was given by **Arthur Samuel in 1959**, who described Machine Learning as a field that gives computers the ability to learn without being explicitly programmed.
+
+A more precise technical definition was given by **Tom Mitchell in 1997**:
+
+> A computer program is said to learn from experience E with respect to some class of tasks T and performance measure P if its performance at tasks in T, as measured by P, improves with experience E.
+
+Let's understand every part of this definition.
+
+There are three important components:
+
+E
+
+**Experience**
+
+The data or examples from which the system learns.
+
+Example: 10,000 previously classified emails.
+
+T
+
+**Task**
+
+The activity the system needs to perform.
+
+Example: Classifying emails as spam or legitimate.
+
+P
+
+**Performance**
+
+The measurement used to determine how well the system performs.
+
+Example: Percentage of correctly classified emails.
+
+The important idea is:
+
+A Machine Learning system improves its performance on a particular task by gaining experience from data.
+
+### **Another example: House price prediction**
+
+Suppose we want to predict the selling price of houses.
+
+- **E (Experience):** Historical house sales data.
+- **T (Task):** Predicting the price of a new house.
+- **P (Performance):** How close the predicted price is to the actual selling price.
+
+If the system learns from more useful examples and its predictions become more accurate on unseen houses, its performance has improved.
+
+This is what learning means in Machine Learning.
+
+## **1.3 What exactly does a machine learn?**
+
+This is one of the most important questions for a beginner.
+
+A computer does not learn in exactly the same way a human learns.
+
+It does not automatically understand the meaning of a house, email, photograph, or customer.
+
+Instead, a Machine Learning algorithm processes data and identifies mathematical relationships or patterns that help it perform a task.
+
+Let's understand this with house price prediction.
+
+Suppose we have the following dataset:
+
+| House area (sq. ft.) | Bedrooms | Price    |
+| -------------------- | -------- | -------- |
+| 800                  | 2        | ₹30 lakh |
+| 1,000                | 2        | ₹38 lakh |
+| 1,200                | 3        | ₹48 lakh |
+| 1,500                | 3        | ₹60 lakh |
+| 1,800                | 4        | ₹75 lakh |
+
+From these examples, the algorithm may identify that larger houses tend to have higher prices.
+
+It attempts to learn a mathematical relationship between:
+
+- Input: House area and number of bedrooms.
+- Output: House price.
+
+A simplified mathematical relationship might look like this:
+
+\\[ Price = w_1(Area)+w_2(Bedrooms)+b \\]
+
+Here:
+
+| Symbol         | Meaning                       |
+| -------------- | ----------------------------- |
+| \\(Area\\)     | House area                    |
+| \\(Bedrooms\\) | Number of bedrooms            |
+| \\(w_1\\)      | Weight assigned to house area |
+| \\(w_2\\)      | Weight assigned to bedrooms   |
+| \\(b\\)        | Bias or intercept             |
+| \\(Price\\)    | Predicted price               |
+
+The algorithm attempts to determine suitable values for the weights and bias using training data.
+
+These values are called **model parameters**.
+
+For example, after learning, the model might discover that house area has a strong relationship with house price.
+
+When a new house is provided, the model uses its learned mathematical relationship to estimate the price.
+
+[Univariate Linear Regression: How Machines Learn to Predict with a Line | by MXCode | Medium](https://images.openai.com/static-rsc-4/EiWylDGE2tIzmDWJNyKCxZR7IXU9yr_cdmLQo9Sz3L8L3hHhpPof3Anee9dWLu0rcgEpXb_TFqkZrecJbR-L529W_IXfF_ZDe1mGE4PbC1Xnt51x05yj77aMjUXLZSF6rPgP9buYfcOjfrO5lUqVisoOomEghjLLnz7hdwjwTk4?purpose=inline)
+
+[medium.com](https://medium.com/%40mxcode/univariate-linear-regression-how-machines-learn-to-predict-with-a-line-40d834c871b0?utm_source=chatgpt.com)
+
+**Important:** The model does not memorize every possible house. Ideally, it learns a relationship that generalizes to houses it has never encountered.
+
+We'll explore this distinction more deeply when studying model training and generalization.
+
+# **2. How does Machine Learning actually work?**
+
+Now let's understand the complete high-level execution process.
+
+A typical Machine Learning workflow contains the following stages:
+
+## **Machine Learning workflow**
+
+**1. Data Collection**
+
+Collect relevant examples from different sources.
+
+**2. Data Preprocessing**
+
+Clean, organize and prepare the data.
+
+**3. Model Selection**
+
+Choose an appropriate learning algorithm.
+
+**4. Model Training**
+
+The algorithm learns patterns and adjusts model parameters.
+
+**5. Model Evaluation**
+
+Measure how well the model performs on unseen data.
+
+**6. Prediction / Deployment**
+
+Use the trained model to make predictions.
+
+Let's understand the purpose of each stage.
+
+### **Stage 1: Data collection**
+
+Data is the foundation of Machine Learning.
+
+A learning algorithm needs examples from which it can identify patterns.
+
+Data can come from:
+
+- Databases.
+- CSV and Excel files.
+- Sensors.
+- Websites and APIs.
+- Images and videos.
+- Transaction records.
+- Text documents.
+
+For example, a house price prediction system may use historical property sales data.
+
+### **Stage 2: Data preprocessing**
+
+Raw data is not always suitable for training.
+
+It may contain:
+
+- Missing values.
+- Duplicate records.
+- Incorrect values.
+- Inconsistent formats.
+- Unnecessary information.
+
+Preprocessing prepares the data so the algorithm can work with it appropriately.
+
+### **Stage 3: Model selection**
+
+A model is a mathematical representation used to make predictions or decisions based on input data.
+
+Different algorithms are suitable for different types of problems.
+
+For example:
+
+- Linear Regression: Predicting continuous numerical values.
+- Decision Trees: Making predictions using a sequence of decisions.
+- K-Nearest Neighbors: Making predictions based on nearby examples.
+- Logistic Regression: Classification problems.
+
+### **Stage 4: Model training**
+
+This is where learning takes place.
+
+The learning algorithm processes training data and determines suitable model parameters.
+
+Depending on the algorithm, this may involve:
+
+- Calculating predictions.
+- Measuring prediction errors.
+- Computing gradients.
+- Updating parameters.
+- Repeating the process.
+
+The objective is to learn a model that performs well on the task.
+
+### **Stage 5: Model evaluation**
+
+A model performing well on training data does not necessarily mean it will perform well on new data.
+
+Therefore, we evaluate it using data that was not used to train it.
+
+This helps determine whether the model has learned useful patterns or simply memorized its training examples.
+
+### **Stage 6: Prediction**
+
+Once the model is trained and evaluated, it can be used to make predictions on new inputs.
+
+For example:
+
+Input:
+
+- Area: 1,300 sq. ft.
+- Bedrooms: 3.
+
+Output:
+
+\- Predicted price: ₹52 lakh.
+
+This is an illustrative prediction, not a result from a trained model.
+
+# **3. Important terminology in Machine Learning**
+
+You must become comfortable with these terms because they appear throughout almost every ML topic.
+
+| Term            | Technical meaning                                                  |
+| --------------- | ------------------------------------------------------------------ |
+| Dataset         | A collection of data used for analysis or learning.                |
+| Data point      | One individual example in a dataset.                               |
+| Feature         | An input variable used by a model.                                 |
+| Label           | The target value associated with an example.                       |
+| Algorithm       | A procedure used to learn from data or solve a problem.            |
+| Model           | The learned mathematical representation.                           |
+| Training        | The process of learning model parameters from data.                |
+| Prediction      | The output generated by a trained model.                           |
+| Parameters      | Values learned by the model during training.                       |
+| Hyperparameters | Configuration values specified to control the learning process.    |
+| Accuracy        | A classification performance metric measuring correct predictions. |
+| Generalization  | The ability to perform well on previously unseen data.             |
+
+### **Understanding features and labels**
+
+Consider this dataset:
+
+| Area  | Bedrooms | Location | Price    |
+| ----- | -------- | -------- | -------- |
+| 800   | 2        | City A   | ₹30 lakh |
+| 1,200 | 3        | City B   | ₹48 lakh |
+| 1,500 | 3        | City A   | ₹60 lakh |
+
+Here:
+
+- Area is a feature.
+- Bedrooms is a feature.
+- Location is a feature.
+- Price is the label.
+
+Features are also commonly represented by the mathematical symbol \\(X\\), and the target or label by \\(y\\).
+
+For a simplified dataset:
+
+\\[ X = \begin{bmatrix} 800 & 2\\\ 1200 & 3\\\ 1500 & 3 \end{bmatrix} \\]
+
+\\[ y = \begin{bmatrix} 30\\\ 48\\\ 60 \end{bmatrix} \\]
+
+Here, each row in \\(X\\) represents one house, and the corresponding row in \\(y\\) contains its actual selling price in lakh rupees.
+
+This representation is important because most Machine Learning libraries expect input features and target values in structured numerical formats.
+
+# **4. Why do we need Machine Learning?**
+
+You might wonder: Why not simply write normal programs for everything?
+
+Traditional programming is extremely useful, but some problems are difficult to solve using manually written rules.
+
+Consider these examples:
+
+[AIを活用したバーチャルSOC アナリスト| IRONSCALES](https://images.openai.com/static-rsc-4/D4Ikfm6y3eKNEsQF_Xb05H4TF9ypXfYxqDGFZByn8xc9ovjyrAFth5ES3GESmoy3klOWxeSFMKJkxI41v_wMgGme5TfOqd0UTpNIKjOhT0sLzBkY3TNnKWXpPl5bMxFyx2MUK85CgCUHdCCIUcacfA5QKU_zZUPpm75SwjLq2Js?purpose=inline)
+
+**Spam detection**
+
+Identifying unwanted emails based on patterns in email content.
+
+[AI Automation HQ — Expert Guides on Workflow & Business Automation](https://images.openai.com/static-rsc-4/ndkkkU-4MYGcokq30nyg4LWtarum5cMZiIZaBgvawRQHqbgUYvNYrQqifloytINUDCxCR4ckhA42ynZSMEKClZGN9HacLQILd7IQgOKvdrHpno0PGAs1AAh0Xn7JwnKrX36dBTlatszR__94A4R08hTpoja41cA5h4eE9j2oBPQ?purpose=inline)
+
+**Fraud detection**
+
+Identifying suspicious financial transactions.
+
+[연세대 의대 용인세브란스병원, AI로 진단 정확도·환자안전 잡다 | 세브란스 뉴스](https://images.openai.com/static-rsc-4/QjyFGAYslOZ5yQFdQXyAuuKPgHxdEE7Qrhtyq5iFbR7AY_uxKH0aIKnrmohM4j-AdX4maV5pE2Hijc05oTTf2lxWkxM9JaV5g7oO7aSelC56_aaGFUTp7fYUiVEfzZuYgo21ExM40OiBqh7txDj4abAKz0CoPh6T55NHtPZCty4?purpose=inline)
+
+**Medical image analysis**
+
+Identifying patterns in medical images to support clinical assessment.
+
+[Product Recommendations - AfterShip Email Features  - Free Shopify App](https://images.openai.com/static-rsc-4/WRE9Wgv_-krJVaQSoZi8SDfbgxYL9V_5miEDp4NmlDb1odOFKM-DSiw6BIm27y5h_-6Zd-0cZVlP-GQZvV6eS_c7ByKn6WrOvWoiyQ7ddINKV_8OismdK2dPq6FNIRLAhrc24l6MNhyPmKHu4Uanw6OohUc5kXHqQOZs4RLB3B8?purpose=inline)
+
+**Recommendation systems**
+
+Suggesting products or content based on user behavior and preferences.
+
+[Security Verification](https://images.openai.com/static-rsc-4/eTyedorNfVfihFJ5llJqit5q8CPeuBAp3fd27u-5vs7S6qcTbG9FDZPnh-iVNoRb6QDhc6aKaFhnf4xG_08v_bfD0Zrfok0theMG0qA4ODqs47Pd7BfbAamLCjalKIVf9mMsSQLHScWEe-lPRJjxrqMOBX4qdPCD7wnBKqibZCE?purpose=inline)
+
+**Weather forecasting**
+
+Predicting weather conditions using historical and current measurements.
+
+These problems involve complicated patterns, large amounts of data, and relationships that can be difficult to express through manually written rules.
+
+Machine Learning provides techniques for learning such patterns from data.
+
+However, Machine Learning is not always the best solution. If a problem has simple, fixed, clearly defined rules, traditional programming may be more efficient and reliable.
+
+# **5. Traditional Programming vs Machine Learning**
+
+This is an important conceptual distinction.
+
+**Traditional programming**
+
+Data
+
+Programmed rules
+
+Output
+
+**Machine Learning**
+
+Training data
+
+Learning algorithm
+
+Trained model
+
+The trained model is subsequently used with new input data to generate predictions.
+
+| Traditional programming                      | Machine Learning                                |
+| -------------------------------------------- | ----------------------------------------------- |
+| Rules are explicitly written by programmers. | Patterns are learned from data.                 |
+| Programmer defines the logic.                | Learning algorithm determines model parameters. |
+| Changes often require modifying rules.       | Models can be retrained using new data.         |
+| Suitable for clearly defined rules.          | Useful for learning complex patterns.           |
+
+One important technical point: Machine Learning algorithms are themselves programmed. The difference is that instead of manually specifying every decision rule, we program a learning procedure that estimates a model from examples.
+
+# **6. A simple Python demonstration**
+
+Let's see a very small example of the difference between manually programmed logic and a learned relationship.
+
+Suppose we want to estimate house prices using house area.
+
+First, consider traditional programming:
+
+```
+def predict_price(area):    if area < 1000:        return 30    elif area < 1500:        return 50    else:        return 70print(predict_price(1200))
+```
+
+Output:
+
+```
+50
+```
+
+The programmer manually defined the conditions.
+
+Now consider a simple Machine Learning model using Scikit-learn:
+
+```
+from sklearn.linear_model import LinearRegression# Training dataX = [[800], [1000], [1200], [1500], [1800]]y = [30, 38, 48, 60, 75]# Create a modelmodel = LinearRegression()# Train the modelmodel.fit(X, y)# Predict for a new houseprediction = model.predict([[1300]])print(prediction)
+```
+
+The model learns a linear relationship between house area and price from the supplied examples.
+
+Here is what the important instructions mean:
+
+- `LinearRegression()` creates a model object.
+- `model.fit(X, y)` estimates the model's parameters from training examples.
+- `model.predict([[1300]])` uses the learned relationship to estimate a new house price.
+
+Notice that we did not manually write conditions for different house areas.
+
+We provided examples, and the algorithm estimated a mathematical relationship.
+
+**Important:** This is only an introductory demonstration. We'll later understand the mathematics and internal implementation of Linear Regression rather than treating `fit()` as a black box.
+
+# **7. Important characteristics of Machine Learning**
+
+Let's establish some fundamental characteristics.
+
+**1. Data dependency**
+
+Machine Learning systems depend on data. Poor-quality, insufficient, or unrepresentative data can result in poor predictions.
+
+**2. Pattern recognition**
+
+Algorithms identify mathematical patterns and relationships in data.
+
+**3. Learning process**
+
+Models estimate parameters using experience from training data.
+
+**4. Prediction capability**
+
+Trained models can generate predictions for new inputs.
+
+**5. Generalization**
+
+A good model should perform well beyond the examples it was trained on.
+
+**6. Continuous improvement is not automatic**
+
+A deployed model does not necessarily improve simply because more time passes. It generally needs an appropriate retraining or updating process using relevant new data.
+
+# **8. What you should be able to explain after this lesson**
+
+Before moving forward, make sure you can explain these concepts in your own words:
+
+- What is Machine Learning?
+- Why was Machine Learning developed?
+- How is it different from traditional programming?
+- What is the difference between an algorithm and a model?
+- What are features and labels?
+- What are training data and predictions?
+- What are E, T, and P in Tom Mitchell's definition?
+- Why is model evaluation necessary?
+- What does generalization mean?
+
+# **9. Strong practical exercise – Build your first ML prediction system**
+
+Practical assignment 01
+
+Let's apply what you've learned to a real-world problem.
+
+## **Problem: Used car price prediction**
+
+[Wisconsin Dealer Group | Mudd Advertising](https://images.openai.com/static-rsc-4/XumYl4UdFWcXyNN9lsLaA5aCe4fE6_Nua08sTSwqdKLaPUtKIr7-xvDWDLwsi9abwryWkck_qUr-SQG2U6xm-swr2u8XpoYQI2fmeF2yvFJveRaEdSHqWwNuZ7Xbn002a4giETcbvPGGxDgxgbPLFyCAXk2H6k-9NJYAjHVzPfU?purpose=inline)
+
+[mudd.com](https://mudd.com/results/case-studies/wisconsin-dealer-group?utm_source=chatgpt.com)
+
+Imagine you're developing a system for a used-car marketplace.
+
+A customer enters details about a car, and the system estimates its selling price.
+
+Your task is to develop a basic Machine Learning solution.
+
+**Requirements**
+
+1. Create or obtain a dataset containing at least 30 used-car records.
+2. Include these features:
+   - Car age.
+   - Kilometers driven.
+   - Number of previous owners.
+   - Fuel type.
+   - Actual selling price.
+3. Identify which columns are features and which column is the label.
+4. Separate input data and target data.
+5. Explain how traditional programming would approach this problem.
+6. Explain how Machine Learning approaches it.
+7. Build a simple prediction model using Scikit-learn.
+8. Give the model a new car's details and obtain a predicted price.
+
+**Expected result:** A working program that accepts car details and produces an estimated selling price.
+
+**Evaluation criteria**
+
+| Criteria                         | Marks   |
+| -------------------------------- | ------- |
+| Understanding the problem        | 10      |
+| Dataset preparation              | 20      |
+| Feature and label identification | 15      |
+| ML implementation                | 25      |
+| Prediction and interpretation    | 20      |
+| Code explanation                 | 10      |
+| **Total**                        | **100** |
+
+Try this exercise independently after studying the relevant prerequisites. I'll review your implementation and help you improve it.
+
+## **10. Test your understanding**
+
+Let's check whether the foundation is clear.
+
+**Machine Learning – Knowledge check**
+
+5/5 answered
+
+**1. What does a Machine Learning algorithm primarily do?**
+
+Memorizes all programming instructions
+
+Learns patterns from data
+
+Automatically creates computer hardware
+
+Replaces all programming languages
+
+**Correct**
+
+A learning algorithm uses data to estimate a model that captures useful patterns.
+
+**2. In house price prediction, what is the label?**
+
+House area
+
+Number of bedrooms
+
+House price
+
+Location
+
+**Correct**
+
+The house price is the target value the model is trained to predict.
+
+**3. What does model.fit(X, y) generally do?**
+
+Deletes the dataset
+
+Trains the model using input features and target values
+
+Displays a graph
+
+Deploys the model
+
+**Correct**
+
+The fit method estimates model parameters using the supplied training data.
+
+**4. What is generalization?**
+
+Memorizing training examples
+
+Performing well on unseen data
+
+Increasing dataset size
+
+Writing more conditions
+
+**Correct**
+
+Generalization is a model's ability to perform well on data it has not encountered during training.
+
+**5. What are E, T and P in Tom Mitchell's definition?**
+
+Experience, Task, Performance
+
+Execution, Training, Prediction
+
+Evaluation, Testing, Parameters
+
+Examples, Technology, Processing
+
+**Correct**
+
+E is experience, T is task, and P is performance measure.
+
+# **5/5 correct**
+
+Try again
+
+**My recommendation:** Don't rush into the next topic. Make sure you understand this foundation, particularly the difference between an algorithm, a model, training, and prediction.
+
+These concepts will appear throughout your entire Machine Learning journey.
