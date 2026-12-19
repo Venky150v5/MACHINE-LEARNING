@@ -1,0 +1,1399 @@
+# **Handling Null Values in Machine Learning — Complete Deep Explanation**
+
+Handling null values is one of the most important parts of **data preprocessing** in Machine Learning.
+
+Real-world datasets are rarely perfect. They may contain missing ages, unknown customer locations, incomplete transaction amounts, unavailable product ratings or missing sensor readings.
+
+Before training a Machine Learning model, we must understand why data is missing, how to identify it, how to handle it and how each decision affects model performance.
+
+Let's learn this from the fundamentals to practical ML developer implementation.
+
+# **1. What are null values?**
+
+A null value represents information that is missing, unavailable, unknown or not recorded in a dataset.
+
+Consider this customer dataset:
+
+| Customer_ID | Name  | Age | Salary | City      |
+| ----------- | ----- | --- | ------ | --------- |
+| 101         | Ravi  | 25  | 30000  | Hyderabad |
+| 102         | Priya | 30  | 45000  | Chennai   |
+| 103         | Arun  | NaN | 35000  | Bangalore |
+| 104         | Kiran | 28  | NaN    | Hyderabad |
+| 105         | Sita  | 35  | 50000  | NaN       |
+
+Observe:
+
+- Customer 103 has no age.
+- Customer 104 has no salary.
+- Customer 105 has no city.
+
+These are missing values.
+
+In Python and data science, missing values can be represented differently:
+
+| Representation | Meaning                              |
+| -------------- | ------------------------------------ |
+| `None`         | Python's null object                 |
+| `np.nan`       | NumPy's floating-point Not-a-Number  |
+| `pd.NA`        | Pandas' missing-value representation |
+| `NaT`          | Missing date/time value in Pandas    |
+
+Example:
+
+```
+import pandas as pdimport numpy as npdata = {    "Name": ["Ravi", "Priya", "Arun", "Kiran"],    "Age": [25, 30, np.nan, 28],    "Salary": [30000, 45000, None, 40000]}df = pd.DataFrame(data)print(df)
+```
+
+Output:
+
+```
+    Name   Age   Salary
+0   Ravi  25.0  30000.0
+1  Priya  30.0  45000.0
+2   Arun   NaN      NaN
+3  Kiran  28.0  40000.0
+```
+
+Notice that Pandas displays both `np.nan` and `None` as `NaN` in these numeric columns.
+
+**Important distinction:** A missing value is not the same as zero, an empty string or a value of `-1`.
+
+For example:
+
+- Salary = 0 means the recorded salary is zero.
+- Salary = NaN means the salary is unknown or unavailable.
+- Salary = -1 may be an invalid value or a special code, depending on the dataset.
+
+Never automatically treat these as equivalent.
+
+# **2. Why do null values occur?**
+
+Before handling missing values, we should understand why they exist.
+
+This matters because the reason for missing data can influence the correct treatment.
+
+## **A. Human error**
+
+Sometimes people forget to enter information.
+
+Example:
+
+A customer registration form asks for:
+
+- Name
+- Age
+- Phone number
+- Email
+
+The customer enters everything except age.
+
+The age becomes missing.
+
+## **B. Sensor or device failure**
+
+In industrial applications, sensors continuously collect data.
+
+For example:
+
+| Time  | Temperature | Pressure |
+| ----- | ----------- | -------- |
+| 10:00 | 30.5        | 100      |
+| 10:01 | 31.0        | 102      |
+| 10:02 | NaN         | 103      |
+| 10:03 | 32.1        | 105      |
+
+The temperature sensor may temporarily fail.
+
+## **C. Data collection problems**
+
+A website or application may fail to collect certain fields because of:
+
+- Network problems.
+- Server failures.
+- API errors.
+- Database synchronization issues.
+
+## **D. Optional fields**
+
+Some information is optional.
+
+For example, a customer may not provide an alternative phone number.
+
+That value may be legitimately missing.
+
+## **E. Data integration problems**
+
+Suppose information comes from two databases.
+
+Database A:
+
+| ID  | Name  |
+| --- | ----- |
+| 101 | Ravi  |
+| 102 | Priya |
+
+Database B:
+
+| ID  | Salary |
+| --- | ------ |
+| 101 | 30000  |
+| 103 | 45000  |
+
+When these databases are merged, some records will have missing information because matching records are unavailable.
+
+## **F. Data privacy**
+
+Users may intentionally refuse to provide sensitive information.
+
+For example, a customer may choose not to disclose income.
+
+The resulting value is missing, but the absence itself may contain information.
+
+# **3. Types of missing data**
+
+This is an important theoretical concept in Machine Learning and statistics.
+
+There are three major categories:
+
+1. MCAR — Missing Completely At Random.
+2. MAR — Missing At Random.
+3. MNAR — Missing Not At Random.
+
+Understanding these categories helps us decide whether deleting or imputing missing values is appropriate.
+
+## **A. MCAR — Missing Completely At Random**
+
+MCAR means the probability of a value being missing is unrelated to both the missing value itself and other observed variables.
+
+Example:
+
+A data-entry system randomly fails to record the age of some customers because of an unexpected technical error.
+
+The missingness does not depend on age, salary, city or any other customer characteristic.
+
+Illustration:
+
+[3 Types of Missing Values - by Avi Chawla](https://images.openai.com/static-rsc-4/-p4QGCoVNaCY3baMiRqnLfFD9YzdLdyGf_EpRj6zbUlDaIKVyOcLfvAFmxFuZZb9_qkDwE_i13hk5gPux-ukb7feVY1U5kBB6cIhaUmhWkKH9FUbmYyovLGxtveUiUAYwVAiWxe5P6KzIu86daMkUJafStlaFbr3XUOxyAITZXU?purpose=inline)
+
+[blog.dailydoseofds.com](https://blog.dailydoseofds.com/p/3-types-of-missing-values?utm_source=chatgpt.com)
+
+**Important:** MCAR is a strict condition. Randomly scattered missing cells do not automatically prove that a dataset is MCAR.
+
+## **B. MAR — Missing At Random**
+
+MAR means the probability that a value is missing depends on other observed variables, but not on the missing value itself after accounting for those observed variables.
+
+Example:
+
+Suppose a salary survey has:
+
+| Age | Job Type | Salary |
+| --- | -------- | ------ |
+| 22  | Student  | NaN    |
+| 25  | Employee | 30000  |
+| 30  | Employee | 45000  |
+| 21  | Student  | NaN    |
+
+Students are more likely to leave salary blank because they may not have employment income.
+
+Missingness is related to the observed `Job Type` variable.
+
+This is an example of a possible MAR mechanism, assuming that after accounting for job type, missingness does not additionally depend on the unobserved salary.
+
+## **C. MNAR — Missing Not At Random**
+
+MNAR means the probability of missingness depends on the missing value itself, even after considering the observed variables.
+
+Example:
+
+People with very high incomes may be less likely to disclose their salary.
+
+Here, the probability of salary being missing may depend directly on the actual salary.
+
+**Comparison**
+
+| Type | Missingness depends on                                              |
+| ---- | ------------------------------------------------------------------- |
+| MCAR | Neither observed nor missing values                                 |
+| MAR  | Other observed variables                                            |
+| MNAR | The missing value itself, potentially even after observed variables |
+
+Why is this important?
+
+Because a simple mean-imputation strategy may produce biased results when data is MAR or MNAR.
+
+For MNAR, the missingness mechanism may need to be explicitly modeled, and conclusions often require additional assumptions or sensitivity analysis.
+
+# **4. Identifying null values using Pandas**
+
+Before handling missing values, we need to identify them.
+
+Pandas provides several functions for this.
+
+Let's create a dataset:
+
+```
+import pandas as pdimport numpy as npdata = {    "Customer_ID": [101, 102, 103, 104, 105, 106],    "Age": [25, 30, np.nan, 35, 28, np.nan],    "Salary": [30000, 45000, 35000, np.nan, 50000, 40000],    "City": [        "Hyderabad",        "Chennai",        None,        "Bangalore",        "Hyderabad",        None    ]}df = pd.DataFrame(data)print(df)
+```
+
+## **A.&#x20;**`isnull()`
+
+Identifies missing values.
+
+```
+print(df.isnull())
+```
+
+Example output:
+
+```
+   Customer_ID    Age  Salary   City
+0        False  False   False  False
+1        False  False   False  False
+2        False   True   False   True
+3        False  False    True  False
+4        False  False   False  False
+5        False   True   False   True
+```
+
+- `True` means missing.
+- `False` means not missing.
+
+`isna()` is an equivalent alias.
+
+```
+df.isna()
+```
+
+## **B.&#x20;**`notnull()`
+
+Identifies values that are not missing.
+
+```
+print(df.notnull())
+```
+
+`notna()` is also an equivalent alias.
+
+## **C. Count missing values in each column**
+
+```
+print(df.isnull().sum())
+```
+
+Expected output:
+
+```
+Customer_ID    0
+Age            2
+Salary         1
+City           2
+```
+
+How does this work?
+
+First:
+
+```
+df.isnull()
+```
+
+creates a Boolean DataFrame.
+
+Then:
+
+```
+.sum()
+```
+
+counts `True` values because Boolean `True` is treated as 1 and `False` as 0 during summation.
+
+## **D. Total number of missing values**
+
+```
+print(df.isnull().sum().sum())
+```
+
+Output:
+
+```
+5
+```
+
+The first `sum()` counts missing values by column.
+
+The second `sum()` adds those column totals.
+
+## **E. Check whether any missing values exist**
+
+```
+print(df.isnull().any())
+```
+
+This returns `True` for columns containing at least one missing value.
+
+To check the entire DataFrame:
+
+```
+print(df.isnull().values.any())
+```
+
+## **F. Count missing values by row**
+
+```
+print(df.isnull().sum(axis=1))
+```
+
+Here:
+
+- `axis=0` means calculate column-wise.
+- `axis=1` means calculate row-wise.
+
+## **G. Find rows containing missing values**
+
+```
+missing_rows = df[df.isnull().any(axis=1)]print(missing_rows)
+```
+
+This returns every row containing at least one missing field.
+
+## **H. Calculate missing-value percentages**
+
+This is particularly important when inspecting real-world datasets.
+
+```
+missing_percentage = (    df.isnull().sum() / len(df)) * 100print(missing_percentage)
+```
+
+For example, if 20 out of 100 records have missing ages:
+
+\\[ \text{Missing Percentage} = \frac{20}{100}\times100=20\\% \\]
+
+You can combine the results:
+
+```
+missing_report = pd.DataFrame({    "Missing_Count": df.isnull().sum(),    "Missing_Percentage": (        df.isnull().sum() / len(df)    ) * 100})print(missing_report)
+```
+
+This gives you a useful data-quality report.
+
+# **5. Handling null values: the main strategies**
+
+There are two broad approaches:
+
+## **Missing-value handling**
+
+**Dataset contains missing values**
+
+**Deletion**
+
+Remove incomplete rows or columns.
+
+**Imputation**
+
+Replace missing values with estimated or selected values.
+
+Let's understand each strategy.
+
+# **6. Method 1: Removing missing values**
+
+Sometimes the best solution is to remove records or columns containing missing values.
+
+Pandas provides:
+
+```
+dropna()
+```
+
+## **A. Remove rows containing any null value**
+
+```
+clean_df = df.dropna()print(clean_df)
+```
+
+By default, any row containing at least one missing value is removed.
+
+For our example, only rows with complete data remain.
+
+**When should we use it?**
+
+- When only a small percentage of records is missing.
+- When missingness is reasonably understood.
+- When removing those records will not introduce significant bias.
+- When sufficient data remains for training.
+
+**Disadvantage:** You may lose valuable information.
+
+Imagine a dataset with 100,000 records, but 30,000 rows have at least one missing value. Dropping all these rows may remove too much useful information.
+
+## **B. Remove columns containing missing values**
+
+```
+clean_df = df.dropna(axis=1)print(clean_df)
+```
+
+Here:
+
+- `axis=0`: remove rows.
+- `axis=1`: remove columns.
+
+This removes any column containing at least one missing value.
+
+**When should we use it?**
+
+Suppose a column contains 95% missing values and is not important for the task.
+
+Removing it might be reasonable.
+
+However, do not automatically remove a column just because it contains many missing values. It may be highly predictive, or its missingness may itself be informative.
+
+## **C. Remove rows based on specific columns**
+
+```
+clean_df = df.dropna(    subset=["Age", "Salary"])
+```
+
+This removes rows where `Age` or `Salary` is missing.
+
+Other columns do not determine whether a row is removed.
+
+## **D. Remove rows only when all values are missing**
+
+```
+clean_df = df.dropna(    how="all")
+```
+
+This removes a row only if every column in that row is missing.
+
+Compare:
+
+```
+df.dropna(how="any")
+```
+
+Removes a row if at least one selected value is missing.
+
+```
+df.dropna(how="all")
+```
+
+Removes a row only if all selected values are missing.
+
+## **E. Set a threshold for retaining rows**
+
+```
+clean_df = df.dropna(    thresh=3)
+```
+
+This retains rows with at least three non-missing values.
+
+For example, if a row has five columns, at least three must contain valid values.
+
+# **7. Method 2: Mean imputation**
+
+Imputation means filling missing values using a replacement value.
+
+Mean imputation replaces missing numerical values with the arithmetic mean of the available values.
+
+Suppose we have:
+
+```
+Age = [20, 25, 30, NaN, 35]
+```
+
+Calculate the mean:
+
+\\[ Mean=\frac{20+25+30+35}{4} \\]
+
+\\[ Mean=27.5 \\]
+
+Replace the missing age with 27.5.
+
+Result:
+
+```
+[20, 25, 30, 27.5, 35]
+```
+
+### **Implementation using Pandas**
+
+```
+mean_age = df["Age"].mean()df["Age"] = df["Age"].fillna(mean_age)print(df)
+```
+
+### **How does&#x20;**`fillna()`**&#x20;work?**
+
+```
+df["Age"].fillna(mean_age)
+```
+
+Returns a Series in which missing values are replaced with the supplied mean.
+
+We assign the result back to the column:
+
+```
+df["Age"] = ...
+```
+
+### **When should we use mean imputation?**
+
+- For numerical features.
+- When the distribution is reasonably symmetric.
+- When there are no extreme outliers that distort the mean.
+- As a simple baseline strategy.
+
+### **Disadvantages**
+
+Mean imputation can:
+
+1. Reduce variance.
+2. Make the distribution less realistic.
+3. Weaken relationships between features.
+4. Introduce bias when missingness is not suitable for this method.
+
+Consider:
+
+```
+Salary = [20000, 25000, 30000, 35000, 500000]
+```
+
+The mean is heavily affected by the very large salary.
+
+This is why mean imputation is not always suitable for skewed numerical data.
+
+# **8. Method 3: Median imputation**
+
+Median imputation replaces missing numerical values with the median.
+
+The median is the middle value after sorting the observations.
+
+Example:
+
+```
+Age = [20, 25, 30, NaN, 100]
+```
+
+Available values:
+
+```
+[20, 25, 30, 100]
+```
+
+Median:
+
+\\[ Median=\frac{25+30}{2}=27.5 \\]
+
+Replace the missing value with 27.5.
+
+### **Implementation**
+
+```
+median_age = df["Age"].median()df["Age"] = df["Age"].fillna(median_age)
+```
+
+### **Why is median often preferred over mean?**
+
+Consider:
+
+```
+Salary = [20000, 25000, 30000, 35000, 500000]
+```
+
+Mean:
+
+\\[ Mean=122000 \\]
+
+Median:
+
+\\[ Median=30000 \\]
+
+The extreme salary affects the mean substantially, but the median is much less sensitive to that outlier.
+
+### **When should we use median imputation?**
+
+- Numerical data containing outliers.
+- Skewed distributions.
+- Income, salary, property prices and transaction amounts.
+
+**Important:** Median is more resistant to outliers, but it is not automatically the best strategy for every dataset.
+
+# **9. Method 4: Mode imputation**
+
+Mode is the most frequently occurring value in a dataset.
+
+Mode imputation is commonly used for categorical features.
+
+Example:
+
+```
+City = [
+    "Hyderabad",
+    "Chennai",
+    "Hyderabad",
+    NaN,
+    "Bangalore",
+    "Hyderabad"
+]
+```
+
+Frequency:
+
+| City      | Count |
+| --------- | ----- |
+| Hyderabad | 3     |
+| Chennai   | 1     |
+| Bangalore | 1     |
+
+Mode = Hyderabad.
+
+Replace the missing value with Hyderabad.
+
+### **Implementation**
+
+```
+mode_city = df["City"].mode()[0]df["City"] = df["City"].fillna(mode_city)
+```
+
+Why `[0]`?
+
+Because `mode()` returns a Pandas Series. It can return multiple values when there is a tie, so `[0]` selects the first returned mode.
+
+### **When should we use mode imputation?**
+
+- Categorical features.
+- City, product category, employment type and similar fields.
+- When the most frequent category is a reasonable replacement.
+
+### **Disadvantages**
+
+Mode imputation can overrepresent the most common category and distort the original category distribution.
+
+# **10. Method 5: Constant-value imputation**
+
+Sometimes we replace missing values with a fixed value.
+
+For numerical data:
+
+```
+df["Age"] = df["Age"].fillna(0)
+```
+
+For categorical data:
+
+```
+df["City"] = df["City"].fillna("Unknown")
+```
+
+Examples:
+
+| Missing feature      | Replacement                                 |
+| -------------------- | ------------------------------------------- |
+| City                 | Unknown                                     |
+| Product category     | Not specified                               |
+| Optional description | Not provided                                |
+| Sensor reading       | A domain-approved sentinel or leave missing |
+
+### **Why can constant imputation be useful?**
+
+Imagine a customer deliberately refuses to provide their income.
+
+Replacing the missing value with a median loses the distinction between:
+
+- A person whose actual income is near the median.
+- A person who did not disclose income.
+
+Using `"Unknown"` or adding a missingness indicator may preserve that distinction.
+
+**Warning:** Replacing a numerical missing value with zero can create a false numerical observation. Only do this when zero has a meaningful interpretation or when the model and preprocessing strategy explicitly treat it as a sentinel.
+
+# **11. Method 6: Forward fill and backward fill**
+
+These methods are particularly useful for ordered data, such as time-series datasets.
+
+Imagine a temperature sensor records:
+
+| Time  | Temperature |
+| ----- | ----------- |
+| 10:00 | 25          |
+| 10:01 | 26          |
+| 10:02 | NaN         |
+| 10:03 | NaN         |
+| 10:04 | 29          |
+
+## **A. Forward fill**
+
+Forward fill replaces a missing value with the previous available value.
+
+```
+df["Temperature"] = df["Temperature"].ffill()
+```
+
+Result:
+
+| Time  | Temperature |
+| ----- | ----------- |
+| 10:00 | 25          |
+| 10:01 | 26          |
+| 10:02 | 26          |
+| 10:03 | 26          |
+| 10:04 | 29          |
+
+It carries the last known observation forward.
+
+## **B. Backward fill**
+
+Backward fill replaces a missing value with the next available value.
+
+```
+df["Temperature"] = df["Temperature"].bfill()
+```
+
+Result:
+
+| Time  | Temperature |
+| ----- | ----------- |
+| 10:00 | 25          |
+| 10:01 | 26          |
+| 10:02 | 29          |
+| 10:03 | 29          |
+| 10:04 | 29          |
+
+### **When should we use these?**
+
+- Sensor readings.
+- Daily stock-related measurements.
+- Time-series records.
+- Sequential operational data.
+
+### **Important limitation**
+
+Forward fill and backward fill assume that nearby observations provide useful information.
+
+Backward filling can introduce future information into past records. This is especially dangerous in forecasting.
+
+For a time-series prediction task, make sure the filling method respects the prediction time and does not use information unavailable at that time.
+
+# **12. Method 7: Interpolation**
+
+Interpolation estimates missing numerical values based on neighboring observations.
+
+Consider:
+
+| Day | Temperature |
+| --- | ----------- |
+| 1   | 20          |
+| 2   | 22          |
+| 3   | NaN         |
+| 4   | 26          |
+| 5   | 28          |
+
+A simple linear interpolation estimates the missing value between 22 and 26.
+
+\\[ Missing\ Value=\frac{22+26}{2}=24 \\]
+
+Result:
+
+| Day | Temperature |
+| --- | ----------- |
+| 1   | 20          |
+| 2   | 22          |
+| 3   | 24          |
+| 4   | 26          |
+| 5   | 28          |
+
+### **Implementation**
+
+```
+df["Temperature"] = df["Temperature"].interpolate(    method="linear")
+```
+
+### **How linear interpolation works**
+
+For two known points:
+
+\\[ (x_1,y_1), (x_2,y_2) \\]
+
+The estimated value at \\(x\\) is:
+
+\\[ y=y_1+ \frac{x-x_1}{x_2-x_1} (y_2-y_1) \\]
+
+This estimates the value along a straight line between the known points.
+
+### **Other interpolation approaches**
+
+Pandas supports methods such as:
+
+- `linear`
+- `time`
+- `index`
+- `polynomial`
+- `spline`
+
+Some methods require additional parameters or appropriate index types.
+
+Interpolation is useful when the data has a meaningful order and the values are expected to change smoothly.
+
+It may not be suitable for arbitrary categorical data or highly irregular signals.
+
+# **13. Handling missing values using Scikit-learn**
+
+Pandas is useful for basic data cleaning.
+
+However, in Machine Learning projects, we often need a repeatable preprocessing process that is fitted using training data and applied consistently to new data.
+
+Scikit-learn provides:
+
+```
+SimpleImputer
+```
+
+It replaces missing values using a selected strategy.
+
+Import:
+
+```
+from sklearn.impute import SimpleImputer
+```
+
+## **A. Mean imputation**
+
+```
+import numpy as npfrom sklearn.impute import SimpleImputerdata = np.array([    [20],    [25],    [30],    [np.nan],    [35]])imputer = SimpleImputer(    strategy="mean")result = imputer.fit_transform(data)print(result)
+```
+
+Expected output:
+
+```
+[[20.]
+ [25.]
+ [30.]
+ [27.5]
+ [35.]]
+```
+
+Understand the three important concepts.
+
+`SimpleImputer()`
+
+Creates an imputer object and defines its replacement strategy.
+
+`fit()`
+
+Calculates the required statistics from the available training values.
+
+For mean imputation, it calculates the mean.
+
+`transform()`
+
+Uses the learned statistic to replace missing values.
+
+`fit_transform()`
+
+Performs both operations together.
+
+## **B. Median imputation**
+
+```
+imputer = SimpleImputer(    strategy="median")result = imputer.fit_transform(data)
+```
+
+## **C. Most-frequent imputation**
+
+```
+imputer = SimpleImputer(    strategy="most_frequent")
+```
+
+Useful for categorical data.
+
+## **D. Constant imputation**
+
+```
+imputer = SimpleImputer(    strategy="constant",    fill_value=0)
+```
+
+For categorical data:
+
+```
+imputer = SimpleImputer(    strategy="constant",    fill_value="Unknown")
+```
+
+## **Comparison of strategies**
+
+| Strategy        | What it replaces missing values with |
+| --------------- | ------------------------------------ |
+| `mean`          | Column mean                          |
+| `median`        | Column median                        |
+| `most_frequent` | Most frequent value                  |
+| `constant`      | A specified fixed value              |
+
+# **14. KNN imputation**
+
+KNN stands for **K-Nearest Neighbors**.
+
+KNN imputation estimates missing values using similar records.
+
+Unlike mean imputation, it considers relationships between multiple features.
+
+### **Example**
+
+Imagine the following customer data:
+
+| Customer | Age | Monthly Spending |
+| -------- | --- | ---------------- |
+| A        | 25  | 3000             |
+| B        | 26  | 3200             |
+| C        | 27  | 3100             |
+| D        | 60  | NaN              |
+
+Suppose another record has a missing spending value but an age close to 25.
+
+KNN imputation can look for records that are similar based on their available features and use their values to estimate the missing spending.
+
+### **How does it work?**
+
+1. Select the record containing missing information.
+2. Calculate distances between this record and other records using available features.
+3. Identify the nearest K records.
+4. Use their values to estimate the missing value.
+5. Repeat for the relevant missing entries.
+
+For numerical features, a common distance measure is Euclidean distance:
+
+\\[ d(A,B)= \sqrt{ \sum\_{i=1}^{n}(A_i-B_i)^2 } \\]
+
+Here:
+
+- \\(A\\) and \\(B\\) are two observations.
+- \\(n\\) is the number of features.
+- \\(d\\) is the distance between observations.
+
+### **Implementation**
+
+```
+import numpy as npfrom sklearn.impute import KNNImputerdata = np.array([    [25, 3000],    [26, 3200],    [27, 3100],    [28, np.nan],    [60, 8000]])imputer = KNNImputer(    n_neighbors=2)result = imputer.fit_transform(data)print(result)
+```
+
+### **Important parameters**
+
+- `n_neighbors`: number of neighboring observations.
+- `weights`: how neighbors contribute to the estimate.
+- `metric`: distance metric used.
+
+For example:
+
+```
+imputer = KNNImputer(    n_neighbors=3,    weights="distance")
+```
+
+With distance weighting, closer neighbors contribute more strongly.
+
+### **Advantages**
+
+- Considers relationships between features.
+- Can produce more context-sensitive estimates than a simple mean.
+- Useful when similar records provide meaningful information.
+
+### **Disadvantages**
+
+- More computationally expensive than simple imputation.
+- Sensitive to feature scaling.
+- Performance depends on the choice of K and distance measure.
+- Poorly chosen features can produce misleading neighbors.
+
+**Important developer point:** Features with large numerical scales can dominate distance calculations. Consider suitable scaling when using KNN imputation, and ensure the scaling process itself is fitted only on training data.
+
+# **15. Iterative imputation**
+
+Another advanced approach is Iterative Imputation.
+
+Instead of filling each missing value using only one column's statistics, it models relationships between features.
+
+Imagine a dataset:
+
+| Age | Salary | Experience |
+| --- | ------ | ---------- |
+| 25  | 30000  | 2          |
+| 30  | NaN    | 5          |
+| 35  | 50000  | 10         |
+| 40  | 60000  | NaN        |
+
+Salary may be related to age and experience.
+
+Iterative imputation uses predictive models to estimate missing values based on other features.
+
+### **How does it work?**
+
+A simplified explanation:
+
+1. Initially fill missing values using simple estimates.
+2. Select a feature that has missing values.
+3. Use other features to predict its missing values.
+4. Update the estimates.
+5. Repeat the process across features.
+6. Stop after the configured number of iterations or when the estimates stabilize.
+
+### **Implementation**
+
+```
+import numpy as npfrom sklearn.experimental import enable_iterative_imputerfrom sklearn.impute import IterativeImputerdata = np.array([    [25, 30000, 2],    [30, np.nan, 5],    [35, 50000, 10],    [40, 60000, np.nan]])imputer = IterativeImputer(    max_iter=10,    random_state=42)result = imputer.fit_transform(data)print(result)
+```
+
+The `enable_iterative_imputer` import is required in Scikit-learn versions where this estimator is experimental.
+
+### **Advantages**
+
+- Considers relationships between columns.
+- Can produce more realistic estimates when features are related.
+- Useful for complex numerical datasets.
+
+### **Disadvantages**
+
+- More computationally expensive.
+- Depends on the prediction model used internally.
+- May produce poor estimates if the feature relationships are unsuitable.
+- More difficult to explain than mean or median imputation.
+
+# **16. Missing-value indicators**
+
+Sometimes the fact that a value is missing is itself useful information.
+
+Consider a loan application dataset.
+
+Two applicants have the same estimated income, but one applicant did not provide their employment history.
+
+The absence of employment history may be relevant to the risk assessment.
+
+We can create an additional feature that records whether the original value was missing.
+
+Example:
+
+```
+import pandas as pdimport numpy as npdf = pd.DataFrame({    "Age": [25, 30, np.nan, 40, np.nan]})df["Age_was_missing"] = (    df["Age"].isnull().astype(int))print(df)
+```
+
+Output:
+
+| Age | Age_was_missing |
+| --- | --------------- |
+| 25  | 0               |
+| 30  | 0               |
+| NaN | 1               |
+| 40  | 0               |
+| NaN | 1               |
+
+Now impute the age:
+
+```
+df["Age"] = df["Age"].fillna(    df["Age"].median())
+```
+
+The dataset now contains both:
+
+- An imputed age.
+- An indicator of whether the original age was missing.
+
+Scikit-learn also supports adding missingness indicators through `SimpleImputer(add_indicator=True)`.
+
+```
+imputer = SimpleImputer(    strategy="median",    add_indicator=True)
+```
+
+**Important:** Missingness indicators can be predictive, but they may also capture collection-system behavior or historical bias. Check whether they are appropriate and whether their patterns are likely to remain stable.
+
+# **17. Comparing missing-value handling methods**
+
+| Method               | Best suited for                         | Main limitation                               |
+| -------------------- | --------------------------------------- | --------------------------------------------- |
+| Row deletion         | Small amounts of missing data           | Loses observations                            |
+| Column deletion      | Unimportant, highly incomplete columns  | Loses features                                |
+| Mean                 | Symmetric numerical distributions       | Sensitive to outliers                         |
+| Median               | Skewed numerical data                   | Reduces variability                           |
+| Mode                 | Categorical data                        | Overrepresents common categories              |
+| Constant             | Meaningful missing category or sentinel | May distort numerical meaning                 |
+| Forward fill         | Ordered/time-series data                | Can propagate stale values                    |
+| Backward fill        | Suitable ordered data                   | Can introduce future information              |
+| Interpolation        | Smooth sequential numerical data        | Depends on continuity assumptions             |
+| KNN imputation       | Related numerical features              | Computationally expensive                     |
+| Iterative imputation | Complex feature relationships           | Model-dependent and computationally expensive |
+
+# **18. A very important Machine Learning concept: Data leakage**
+
+This is one of the most important things to understand when handling null values.
+
+**Data leakage** happens when information that would not legitimately be available during model training or prediction influences the model-building process.
+
+Consider a dataset containing:
+
+```
+Age = [20, 25, 30, NaN, 40, 50]
+```
+
+Suppose you split the dataset into:
+
+- Training data.
+- Testing data.
+
+Incorrect approach:
+
+1. Calculate the mean using the entire dataset.
+2. Fill all missing values.
+3. Split the dataset.
+
+Why is this potentially wrong?
+
+Because the test dataset has influenced the imputation statistic used during model training.
+
+The model-development process has gained information from the test data.
+
+### **Correct approach**
+
+1. Split the data.
+2. Calculate the imputation statistic using only training data.
+3. Fill missing training values using that statistic.
+4. Fill missing testing values using the same training statistic.
+
+Example:
+
+```
+import pandas as pdfrom sklearn.model_selection import train_test_splitfrom sklearn.impute import SimpleImputerdf = pd.DataFrame({    "Age": [20, 25, 30, None, 40, 50],    "Salary": [20000, 25000, 30000, 35000, None, 50000],    "Purchased": [0, 0, 1, 0, 1, 1]})X = df[["Age", "Salary"]]y = df["Purchased"]X_train, X_test, y_train, y_test = train_test_split(    X,    y,    test_size=0.2,    random_state=42)imputer = SimpleImputer(    strategy="median")# Learn medians from training dataX_train_imputed = imputer.fit_transform(X_train)# Apply those same medians to test dataX_test_imputed = imputer.transform(X_test)print(X_train_imputed)print(X_test_imputed)
+```
+
+Notice the difference:
+
+```
+imputer.fit_transform(X_train)
+```
+
+Learns statistics and transforms training data.
+
+```
+imputer.transform(X_test)
+```
+
+Only applies the learned statistics.
+
+Never call `fit_transform()` independently on the test dataset.
+
+This same principle applies to scaling, encoding, feature selection and other learned preprocessing operations.
+
+# **19. Building a complete preprocessing pipeline**
+
+In real Machine Learning development, numerical and categorical features often need different missing-value strategies.
+
+For example:
+
+| Feature         | Data type   | Strategy                  |
+| --------------- | ----------- | ------------------------- |
+| Age             | Numerical   | Median                    |
+| Salary          | Numerical   | Median                    |
+| City            | Categorical | Most frequent             |
+| Employment_Type | Categorical | Constant or most frequent |
+
+Scikit-learn provides `ColumnTransformer` and `Pipeline` to combine these operations.
+
+### **Complete example**
+
+```
+import pandas as pdfrom sklearn.model_selection import train_test_splitfrom sklearn.impute import SimpleImputerfrom sklearn.preprocessing import OneHotEncoderfrom sklearn.compose import ColumnTransformerfrom sklearn.pipeline import Pipelinefrom sklearn.ensemble import RandomForestClassifier# Datasetdf = pd.DataFrame({    "Age": [25, 30, None, 35, 28, 45, 32, None],    "Salary": [        30000, 45000, 35000, None,        50000, 60000, 40000, 55000    ],    "City": [        "Hyderabad", "Chennai", "Bangalore",        "Hyderabad", None, "Chennai",        "Bangalore", "Hyderabad"    ],    "Purchased": [0, 1, 0, 1, 1, 1, 0, 1]})# Features and targetX = df.drop(columns=["Purchased"])y = df["Purchased"]# Split dataX_train, X_test, y_train, y_test = train_test_split(    X,    y,    test_size=0.25,    random_state=42,    stratify=y)# Identify feature typesnumerical_features = ["Age", "Salary"]categorical_features = ["City"]# Numerical preprocessingnumerical_pipeline = Pipeline([    ("imputer", SimpleImputer(strategy="median"))])# Categorical preprocessingcategorical_pipeline = Pipeline([    (        "imputer",        SimpleImputer(strategy="most_frequent")    ),    (        "encoder",        OneHotEncoder(handle_unknown="ignore")    )])# Combine preprocessingpreprocessor = ColumnTransformer([
+```
+
+### **Understand the architecture**
+
+**Original dataset**
+
+**ColumnTransformer**
+
+**Numerical**
+
+Median imputation
+
+**Categorical**
+
+Mode imputation + one-hot encoding
+
+**Random Forest classifier**
+
+**Prediction**
+
+The pipeline ensures that preprocessing is learned from training data and applied consistently during prediction.
+
+The example demonstrates the structure; because the dataset is deliberately tiny, its accuracy is not a meaningful estimate of real-world performance.
+
+# **20. How to decide which method to use**
+
+As an ML developer, don't simply select mean or median because it is easy.
+
+Follow this decision process:
+
+**Step 1: Identify the missing percentage.**
+
+```
+(df.isnull().mean() * 100).sort_values(    ascending=False)
+```
+
+**Step 2: Identify the feature type.**
+
+- Numerical?
+- Categorical?
+- Date/time?
+- Sequential or time-series?
+
+**Step 3: Understand why values are missing.**
+
+- Random technical failure?
+- Optional field?
+- Collection problem?
+- Missingness related to another feature?
+- Missingness related to the actual value?
+
+**Step 4: Examine the distribution.**
+
+For numerical features:
+
+```
+print(df["Age"].describe())
+```
+
+For categorical features:
+
+```
+print(df["City"].value_counts(dropna=False))
+```
+
+**Step 5: Select an appropriate strategy.**
+
+- Numerical and symmetric: consider mean.
+- Numerical and skewed: consider median.
+- Categorical: consider mode or an explicit unknown category.
+- Sequential: consider forward fill or interpolation, respecting time.
+- Complex feature relationships: consider KNN or iterative imputation.
+
+**Step 6: Fit preprocessing on training data only.**
+
+Use Scikit-learn pipelines whenever practical.
+
+**Step 7: Evaluate the result.**
+
+Compare model performance and data distributions before and after preprocessing.
+
+Remember that a statistically convenient replacement is not necessarily a scientifically correct replacement.
+
+# **21. Practical developer tips**
+
+1. Never start filling missing values without first inspecting their distribution.
+2. Don't replace every null value with zero.
+3. Don't remove entire columns without checking their importance.
+4. Check missing-value percentages.
+5. Separate numerical and categorical preprocessing.
+6. Use missingness indicators when the absence itself may be informative.
+7. Avoid test-data leakage.
+8. Preserve the same preprocessing logic between training and production.
+9. Evaluate multiple imputation strategies when the choice materially affects model performance.
+10. Keep a record of the original missingness patterns for debugging and auditing.
+
+# **22. Practical assignment: Real-world customer data cleaning and missing-value analysis**
+
+ML developer challenge
+
+## **Problem statement**
+
+An e-commerce company has collected customer information to predict whether a customer will purchase a product.
+
+However, the dataset contains missing values in age, salary, city and purchase history.
+
+Your task is to inspect the dataset, identify missing-value patterns, implement different imputation methods and build a reliable preprocessing pipeline.
+
+### **Dataset**
+
+```
+import pandas as pdimport numpy as npdata = {    "Customer_ID": [        101, 102, 103, 104, 105,        106, 107, 108, 109, 110,        111, 112, 113, 114, 115    ],    "Age": [        25, 30, np.nan, 35, 28,        45, 32, np.nan, 40, 29,        38, 50, 26, np.nan, 34    ],    "Salary": [        30000, 45000, 35000, np.nan, 50000,        60000, np.nan, 40000, 55000, 32000,        48000, 70000, np.nan, 52000, 39000    ],    "City": [        "Hyderabad", "Chennai", "Bangalore",        "Hyderabad", None, "Chennai",        "Bangalore", "Hyderabad", None,        "Chennai", "Hyderabad", "Bangalore",        None, "Chennai", "Hyderabad"    ],    "Purchases": [        3, 5, 2, 6, np.nan,        8, 4, 3, 7, np.nan,        5, 9, 2, 6, 4    ],    "Purchased": [        1, 1, 0, 1, 0,        1, 0, 0, 1, 0,        1, 1, 0, 1, 0    ]}df = pd.DataFrame(data)print(df)
+```
+
+## **Tasks**
+
+**Part A — Data inspection**
+
+1. Identify missing values in every column.
+2. Calculate total missing values.
+3. Calculate missing percentages.
+4. Find rows containing missing values.
+5. Identify which columns contain the most missing data.
+
+**Part B — Implement different methods**
+
+1. Remove rows containing missing values.
+2. Perform mean imputation on Age.
+3. Perform median imputation on Salary.
+4. Perform mode imputation on City.
+5. Perform constant-value imputation on a copy of the dataset.
+6. Compare the outputs.
+
+**Part C — Advanced imputation**
+
+1. Implement `KNNImputer`.
+2. Implement `IterativeImputer`.
+3. Compare their outputs with median imputation.
+4. Explain why their estimated values differ.
+
+**Part D — Missingness analysis**
+
+1. Create missingness indicator columns.
+2. Analyze whether missingness is associated with other observed variables.
+3. Explain possible MCAR, MAR and MNAR scenarios.
+4. Identify the risks of simply dropping missing records.
+
+**Part E — Machine Learning integration**
+
+1. Separate features and target.
+2. Split training and testing data.
+3. Create numerical and categorical pipelines.
+4. Apply imputation without data leakage.
+5. Train a Random Forest classifier.
+6. Evaluate the model using suitable classification metrics.
+
+**Part F — Developer analysis**
+
+Compare the model results using:
+
+- Row deletion.
+- Mean/median/mode imputation.
+- KNN imputation.
+
+Explain which approach you would select and why.
+
+### **Evaluation criteria**
+
+| Component                    | Marks   |
+| ---------------------------- | ------- |
+| Missing-value identification | 15      |
+| Missing percentage analysis  | 10      |
+| Deletion techniques          | 10      |
+| Basic imputation             | 15      |
+| Advanced imputation          | 15      |
+| Missingness analysis         | 10      |
+| ML pipeline                  | 15      |
+| Evaluation and reasoning     | 10      |
+| **Total**                    | **100** |
+
+## **23. Final revision**
+
+The most important concepts to remember:
+
+- **Null values:** Missing or unavailable information.
+- **MCAR:** Missingness unrelated to observed and missing values.
+- **MAR:** Missingness related to other observed variables.
+- **MNAR:** Missingness related to the missing value itself.
+- **Deletion:** Removing incomplete records or features.
+- **Imputation:** Replacing missing values.
+- **Mean:** Average numerical value.
+- **Median:** Middle numerical value.
+- **Mode:** Most frequent value.
+- **KNN Imputer:** Uses similar observations.
+- **Iterative Imputer:** Uses predictive relationships between features.
+- **Missingness indicator:** Records whether a value was originally missing.
+- **Data leakage:** Prevents trustworthy model evaluation when information from the test set influences training.
+
+**The most important developer principle:** Missing-value handling is not just about making a dataset complete. It is about preserving useful information, avoiding bias, preventing data leakage and ensuring that the model behaves reliably on unseen data.
+
+When you finish the practical assignment, share your implementation and I can review it like an ML code reviewer, including mistakes, statistical reasoning and improvements.
