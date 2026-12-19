@@ -1,0 +1,1310 @@
+# **NumPy for Machine Learning**
+
+NumPy is one of the most important Python libraries for Machine Learning. It provides the foundation for working with numerical data, performing mathematical operations, and representing the data that ML algorithms learn from.
+
+Before an ML model can learn from data, that data must be represented in a form the computer can process efficiently. NumPy makes this possible through its central data structure: the **multidimensional array (**`ndarray`**)**.
+
+We'll learn NumPy from the ground up, with a focus on understanding how it works and why ML developers use it.
+
+## **1. What is NumPy?**
+
+**NumPy (Numerical Python)** is an open-source Python library used for numerical computing.
+
+It provides:
+
+- Efficient storage of numerical data.
+- Fast mathematical operations.
+- Multidimensional arrays.
+- Linear algebra operations.
+- Statistical calculations.
+- Random number generation.
+- Tools for manipulating numerical datasets.
+
+For example, imagine you have the marks of five students:
+
+```
+marks = [75, 80, 65, 90, 85]
+```
+
+You want to calculate the average, add five bonus marks to everyone, and find the highest mark.
+
+Python can do these operations using loops and built-in functions. NumPy makes numerical operations more convenient and efficient, particularly when working with large datasets.
+
+## **2. Why do we need NumPy?**
+
+Let's compare ordinary Python lists with NumPy arrays.
+
+**Using a Python list:**
+
+```
+numbers = [10, 20, 30, 40]result = []for number in numbers:    result.append(number * 2)print(result)
+```
+
+Output:
+
+```
+[20, 40, 60, 80]
+```
+
+**Using NumPy:**
+
+```
+import numpy as npnumbers = np.array([10, 20, 30, 40])result = numbers * 2print(result)
+```
+
+Output:
+
+```
+[20 40 60 80]
+```
+
+Notice the difference: NumPy allows us to multiply every element by two using a single operation.
+
+This is called **vectorized computation**.
+
+### **What is vectorization?**
+
+Vectorization means performing an operation on an entire array or collection of values without explicitly writing a Python loop for each element.
+
+For example:
+
+```
+a = np.array([1, 2, 3, 4])b = np.array([10, 20, 30, 40])print(a + b)
+```
+
+Output:
+
+```
+[11 22 33 44]
+```
+
+NumPy performs element-wise addition.
+
+This is useful in ML because datasets frequently contain thousands, millions, or even billions of numerical values.
+
+**Important internal detail:** NumPy's numerical operations are implemented using optimized compiled code, primarily C and other low-level routines. This avoids much of the overhead associated with executing individual Python-level loops.
+
+Vectorization is not automatically faster for every possible operation, but it is generally highly beneficial for large numerical computations.
+
+## **3. Installing and importing NumPy**
+
+Install NumPy using:
+
+```
+pip install numpy
+```
+
+Import it:
+
+```
+import numpy as np
+```
+
+Here:
+
+- `import` loads the library into the Python program.
+- `numpy` is the library name.
+- `as np` gives it the conventional short name `np`.
+
+For example:
+
+```
+import numpy as npprint(np.__version__)
+```
+
+This displays your installed NumPy version.
+
+## **4. NumPy arrays — the most important concept**
+
+An array is a collection of elements stored in an organized structure.
+
+NumPy's main array object is called `ndarray`, meaning *N-dimensional array*.
+
+N represents the number of dimensions.
+
+[Arrays](https://images.openai.com/static-rsc-4/lu2tyRuNiCEF2_5FcM1P6LAehaoxgiXXYfMwVlezSqV3i9mombnX347mU6dmFmf2NF4_AW5Q2d7REoKy0yd8VxItuzu9i7QiU5oxQWdsdZ_uM5qVrCHPdx6JE_QIYuqH2pEctJvYctpDfRZZX6tac_6sgHC0z--3CGv8HyQvPi0?purpose=inline)
+
+**1D array**
+
+A single sequence of values.
+
+```
+a = np.array([10, 20, 30])
+```
+
+[Introduction To 2D Arrays](https://images.openai.com/static-rsc-4/r5tXp-H8qqqjVXxanfUkD5h6WbQFqFREbpYnvj6k6Oqu4EqQN2faIBtS8Dr2ix0qdBA9aAAO48zW2Tr7S6ae1XgV6zX-vK1tOAJJG14_RW3QG3p8MM2YmFUFPww4wDm9w2bB73y6EJ3fx9DMEvyrcOCPiP6HkoXOERH1xluEhXs?purpose=inline)
+
+**2D array**
+
+Rows and columns, like a table.
+
+```
+a = np.array([[1, 2], [3, 4]])
+```
+
+[Assignment-1, I got confused about "Exercise 1 - zero_pad function" - Convolutional Neural Networks - DeepLearning.AI](https://images.openai.com/static-rsc-4/DbNGj7diACuexeg3--XM_8pZBVrfIYtgS8p5Iewmt10lnQTSjy6RI84vjcoCpWsBOcvW8r-J2why30lqwT2yRfH-Yj4DFYZGFBnE26iQQlienyIrC0_I4GXovoiRALC_tXdlJlva4Qz35fS1ZovNNqkN8QJVJ3LefGwleAxofks?purpose=inline)
+
+**3D array**
+
+Multiple 2D arrays arranged as layers.
+
+```
+a = np.array([    [[1, 2], [3, 4]],    [[5, 6], [7, 8]]])
+```
+
+### **Creating arrays**
+
+**A.&#x20;**`np.array()`**&#x20;— create an array from a Python list**
+
+```
+import numpy as npa = np.array([10, 20, 30, 40])print(a)print(type(a))
+```
+
+Output:
+
+```
+[10 20 30 40]
+<class 'numpy.ndarray'>
+```
+
+**B.&#x20;**`np.zeros()`**&#x20;— create an array filled with zeros**
+
+```
+a = np.zeros(5)print(a)
+```
+
+Output:
+
+```
+[0. 0. 0. 0. 0.]
+```
+
+**C.&#x20;**`np.ones()`**&#x20;— create an array filled with ones**
+
+```
+a = np.ones(4)print(a)
+```
+
+Output:
+
+```
+[1. 1. 1. 1.]
+```
+
+**D.&#x20;**`np.arange()`**&#x20;— generate a sequence**
+
+```
+a = np.arange(1, 10)print(a)
+```
+
+Output:
+
+```
+[1 2 3 4 5 6 7 8 9]
+```
+
+The ending value is excluded.
+
+You can also specify a step:
+
+```
+a = np.arange(2, 11, 2)print(a)
+```
+
+Output:
+
+```
+[ 2  4  6  8 10]
+```
+
+**E.&#x20;**`np.linspace()`**&#x20;— generate evenly spaced values**
+
+```
+a = np.linspace(0, 10, 5)print(a)
+```
+
+Output:
+
+```
+[ 0.   2.5  5.   7.5 10. ]
+```
+
+Here:
+
+- Starting value = 0.
+- Ending value = 10.
+- Number of values = 5.
+
+Unlike `arange`, `linspace` normally includes the ending value.
+
+## **5. Understanding dimensions, shape, size and data type**
+
+These four properties are extremely important when preparing data for ML models.
+
+Consider:
+
+```
+import numpy as npa = np.array([    [10, 20, 30],    [40, 50, 60]])print(a.ndim)print(a.shape)print(a.size)print(a.dtype)
+```
+
+Output:
+
+```
+2
+(2, 3)
+6
+int64
+```
+
+Let's understand each property.
+
+| Property | Meaning                                 | Result   |
+| -------- | --------------------------------------- | -------- |
+| `ndim`   | Number of dimensions                    | 2        |
+| `shape`  | Number of elements along each dimension | `(2, 3)` |
+| `size`   | Total number of elements                | 6        |
+| `dtype`  | Data type of elements                   | `int64`  |
+
+### **What does shape&#x20;**`(2, 3)`**&#x20;mean?**
+
+It means:
+
+- 2 rows.
+- 3 columns.
+- 6 total elements.
+
+Mathematically:
+
+\\[ \text{Total elements}=2\times3=6 \\]
+
+### **What is&#x20;**`dtype`**?**
+
+`dtype` specifies the type of values stored in an array.
+
+Examples:
+
+```
+a = np.array([1, 2, 3])b = np.array([1.5, 2.5, 3.5])c = np.array([True, False, True])print(a.dtype)print(b.dtype)print(c.dtype)
+```
+
+Common NumPy data types include:
+
+| Data type | Meaning               |
+| --------- | --------------------- |
+| `int32`   | 32-bit integer        |
+| `int64`   | 64-bit integer        |
+| `float32` | 32-bit floating-point |
+| `float64` | 64-bit floating-point |
+| `bool`    | True or False         |
+
+You can explicitly specify the data type:
+
+```
+a = np.array([1, 2, 3], dtype=np.float32)print(a)print(a.dtype)
+```
+
+Output:
+
+```
+[1. 2. 3.]
+float32
+```
+
+**ML connection:** `float32` is commonly used in deep learning because it often provides a useful balance between numerical precision and memory consumption. Some systems also use `float16`, `bfloat16`, or `float64`, depending on the task and hardware.
+
+## **6. Accessing array elements — indexing**
+
+Indexing means accessing a particular element using its position.
+
+NumPy uses **zero-based indexing**, meaning the first element has index `0`.
+
+```
+import numpy as npa = np.array([10, 20, 30, 40, 50])print(a[0])print(a[2])print(a[-1])
+```
+
+Output:
+
+```
+10
+30
+50
+```
+
+- `a[0]` accesses the first element.
+- `a[2]` accesses the third element.
+- `a[-1]` accesses the last element.
+
+### **Indexing in a 2D array**
+
+```
+a = np.array([    [10, 20, 30],    [40, 50, 60]])print(a[0, 0])print(a[0, 2])print(a[1, 1])
+```
+
+Output:
+
+```
+10
+30
+50
+```
+
+The general syntax is:
+
+```
+array[row_index, column_index]
+```
+
+For example, `a[1, 2]` means the second row and third column.
+
+## **7. Slicing arrays**
+
+Slicing means extracting a portion of an array.
+
+Syntax:
+
+```
+array[start:stop:step]
+```
+
+- `start`: index where extraction begins.
+- `stop`: index where extraction ends, excluded.
+- `step`: interval between selected elements.
+
+Example:
+
+```
+a = np.array([10, 20, 30, 40, 50, 60])print(a[1:4])print(a[:3])print(a[2:])print(a[::2])
+```
+
+Output:
+
+```
+[20 30 40]
+[10 20 30]
+[30 40 50 60]
+[10 30 50]
+```
+
+### **Slicing a 2D array**
+
+```
+a = np.array([    [10, 20, 30],    [40, 50, 60],    [70, 80, 90]])print(a[0:2, 1:3])
+```
+
+Output:
+
+```
+[[20 30]
+ [50 60]]
+```
+
+Explanation:
+
+- `0:2` selects rows at indices 0 and 1.
+- `1:3` selects columns at indices 1 and 2.
+
+This is useful when extracting specific rows, columns, or sections of a dataset.
+
+For example, if a dataset contains 1,000 customer records and 5 features, you can select only the first two features using:
+
+```
+features = dataset[:, 0:2]
+```
+
+Here, `:` means select all rows.
+
+## **8. Reshaping arrays**
+
+Reshaping means changing the dimensions of an array without changing its underlying sequence of elements.
+
+The `reshape()` method is used for this.
+
+```
+a = np.array([1, 2, 3, 4, 5, 6])b = a.reshape(2, 3)print(b)
+```
+
+Output:
+
+```
+[[1 2 3]
+ [4 5 6]]
+```
+
+The original array has 6 elements. The new array has 2 rows and 3 columns.
+
+The total number of elements must remain the same:
+
+\\[ 6 = 2 \times 3 \\]
+
+This is invalid:
+
+```
+a.reshape(4, 2)
+```
+
+Because 8 positions are required, but the original array has only 6 elements.
+
+### **Using&#x20;**`-1`**&#x20;in reshape**
+
+NumPy can automatically calculate one dimension.
+
+```
+a = np.array([1, 2, 3, 4, 5, 6])print(a.reshape(2, -1))
+```
+
+Output:
+
+```
+[[1 2 3]
+ [4 5 6]]
+```
+
+Here, NumPy determines that the second dimension must be 3.
+
+### **Flattening an array**
+
+Flattening means converting a multidimensional array into a one-dimensional array.
+
+```
+a = np.array([    [1, 2, 3],    [4, 5, 6]])print(a.flatten())
+```
+
+Output:
+
+```
+[1 2 3 4 5 6]
+```
+
+Another related method is `ravel()`, which also returns a flattened array when possible.
+
+**ML connection:** Reshaping is essential when preparing data for algorithms that expect particular input dimensions. For example, an image represented by a 2D pixel array might need to be flattened into a 1D feature vector for a particular model.
+
+## **9. Mathematical operations on NumPy arrays**
+
+NumPy supports mathematical operations directly on arrays.
+
+Consider:
+
+```
+a = np.array([10, 20, 30])b = np.array([2, 4, 5])print(a + b)print(a - b)print(a * b)print(a / b)
+```
+
+Output:
+
+```
+[12 24 35]
+[ 8 16 25]
+[20 80 150]
+[5. 5. 6.]
+```
+
+These are element-wise operations.
+
+That means NumPy performs the operation between corresponding elements.
+
+For example:
+
+\\[ [10,20,30]+[2,4,5] \\]
+
+\\[ =[10+2,20+4,30+5] \\]
+
+\\[ =[12,24,35] \\]
+
+### **Other mathematical functions**
+
+```
+a = np.array([1, 4, 9, 16])print(np.sqrt(a))print(np.square(a))print(np.exp(a))print(np.log(a))
+```
+
+NumPy provides many more mathematical functions, including:
+
+- `np.sin()` — sine.
+- `np.cos()` — cosine.
+- `np.abs()` — absolute value.
+- `np.round()` — rounding.
+- `np.power()` — exponentiation.
+
+These functions are often called **universal functions**, or *ufuncs*. They operate element by element and are generally implemented using optimized compiled code.
+
+## **10. Aggregate functions — sum, mean, minimum and maximum**
+
+Aggregate functions summarize multiple values into one or more results.
+
+Consider:
+
+```
+marks = np.array([70, 80, 90, 60, 100])print(np.sum(marks))print(np.mean(marks))print(np.min(marks))print(np.max(marks))print(np.std(marks))print(np.var(marks))
+```
+
+These functions calculate:
+
+| Function    | Purpose            |
+| ----------- | ------------------ |
+| `np.sum()`  | Sum of values      |
+| `np.mean()` | Average            |
+| `np.min()`  | Minimum value      |
+| `np.max()`  | Maximum value      |
+| `np.std()`  | Standard deviation |
+| `np.var()`  | Variance           |
+
+### **Understanding mean mathematically**
+
+Suppose:
+
+\\[ X=[70,80,90,60,100] \\]
+
+Mean is calculated as:
+
+\\[ \mu=\frac{\sum X_i}{n} \\]
+
+\\[ \mu=\frac{70+80+90+60+100}{5} \\]
+
+\\[ \mu=80 \\]
+
+The average mark is 80.
+
+### **Axis in aggregate operations**
+
+This is particularly important for multidimensional arrays.
+
+```
+a = np.array([    [10, 20, 30],    [40, 50, 60]])print(np.sum(a, axis=0))print(np.sum(a, axis=1))
+```
+
+Output:
+
+```
+[50 70 90]
+[ 60 150]
+```
+
+Understand the difference:
+
+- `axis=0`: operate down the rows, producing one result per column.
+- `axis=1`: operate across the columns, producing one result per row.
+
+**Visual understanding of axis**
+
+Starting matrix
+
+\\[ \begin{bmatrix}10&20&30\\\40&50&60\end{bmatrix} \\]
+
+`axis=0`**&#x20;— column-wise sum**
+
+\\[ \begin{bmatrix}10+40&20+50&30+60\end{bmatrix} \\]
+
+\\[ \begin{bmatrix}50&70&90\end{bmatrix} \\]
+
+`axis=1`**&#x20;— row-wise sum**
+
+\\[ \begin{bmatrix}10+20+30\\\40+50+60\end{bmatrix} \\]
+
+\\[ \begin{bmatrix}60\\\150\end{bmatrix} \\]
+
+**ML connection:** Suppose each row represents a customer and each column represents a feature such as age, income, and spending. You can calculate the average of each feature using:
+
+```
+np.mean(dataset, axis=0)
+```
+
+This is useful for understanding and preprocessing datasets.
+
+## **11. Filtering arrays using conditions**
+
+NumPy supports conditional selection, also known as **Boolean indexing**.
+
+Example:
+
+```
+marks = np.array([35, 80, 45, 90, 25, 75])result = marks[marks >= 50]print(result)
+```
+
+Output:
+
+```
+[80 90 75]
+```
+
+How does this work?
+
+First:
+
+```
+marks >= 50
+```
+
+Produces a Boolean array:
+
+```
+[False True False True False True]
+```
+
+Then:
+
+```
+marks[marks >= 50]
+```
+
+Selects only the elements whose corresponding condition is `True`.
+
+You can combine conditions:
+
+```
+marks = np.array([35, 80, 45, 90, 25, 75])result = marks[(marks >= 50) & (marks <= 80)]print(result)
+```
+
+Output:
+
+```
+[80 75]
+```
+
+Use:
+
+- `&` for element-wise AND.
+- `|` for element-wise OR.
+- `~` for element-wise NOT.
+
+Use parentheses around each condition.
+
+**ML connection:** Filtering is useful for selecting records, identifying outliers for investigation, and isolating observations that satisfy certain conditions.
+
+## **12. Broadcasting — an important NumPy concept**
+
+Broadcasting is a mechanism that allows NumPy to perform operations on arrays of different shapes when their dimensions are compatible.
+
+Consider:
+
+```
+a = np.array([10, 20, 30])print(a + 5)
+```
+
+Output:
+
+```
+[15 25 35]
+```
+
+Here, NumPy effectively applies the scalar `5` to every element.
+
+Now consider a 2D array:
+
+```
+a = np.array([    [10, 20, 30],    [40, 50, 60]])b = np.array([1, 2, 3])print(a + b)
+```
+
+Output:
+
+```
+[[11 22 33]
+ [41 52 63]]
+```
+
+NumPy adds `b` to each row of `a`.
+
+### **Broadcasting rules**
+
+Two array shapes are compatible if, when compared from the rightmost dimension:
+
+1. Their dimensions are equal, or
+2. One of the dimensions is `1`.
+
+Missing dimensions are treated as if they were `1`.
+
+For example:
+
+| Shape A  | Shape B  | Compatible? |
+| -------- | -------- | ----------- |
+| `(2, 3)` | `(3,)`   | Yes         |
+| `(2, 3)` | `(2, 1)` | Yes         |
+| `(2, 3)` | `(2,)`   | No          |
+| `(4, 3)` | `(1, 3)` | Yes         |
+
+Broadcasting does not necessarily create a full physical copy of the smaller array. NumPy can use a more efficient representation of the repeated values.
+
+**ML connection:** Broadcasting is frequently used in feature scaling, normalization, adding bias terms, and numerical calculations inside ML algorithms.
+
+## **13. Matrix operations and linear algebra**
+
+This is where NumPy becomes especially important for Machine Learning.
+
+Many ML algorithms rely on matrix and vector calculations.
+
+A vector is a one-dimensional arrangement of numbers. A matrix is a two-dimensional arrangement of numbers.
+
+For example:
+
+\\[ A= \begin{bmatrix} 1&2\\\ 3&4 \end{bmatrix} \\]
+
+\\[ B= \begin{bmatrix} 5&6\\\ 7&8 \end{bmatrix} \\]
+
+### **A. Matrix addition**
+
+```
+A = np.array([[1, 2], [3, 4]])B = np.array([[5, 6], [7, 8]])print(A + B)
+```
+
+Output:
+
+```
+[[ 6  8]
+ [10 12]]
+```
+
+### **B. Matrix multiplication**
+
+Matrix multiplication is different from element-wise multiplication.
+
+```
+A = np.array([[1, 2], [3, 4]])B = np.array([[5, 6], [7, 8]])print(A @ B)
+```
+
+Output:
+
+```
+[[19 22]
+ [43 50]]
+```
+
+The `@` operator performs matrix multiplication.
+
+Mathematically:
+
+\\[ AB= \begin{bmatrix} 1(5)+2(7)&1(6)+2(8)\\\ 3(5)+4(7)&3(6)+4(8) \end{bmatrix} \\]
+
+\\[ = \begin{bmatrix} 19&22\\\ 43&50 \end{bmatrix} \\]
+
+You can also use:
+
+```
+np.matmul(A, B)
+```
+
+or:
+
+```
+np.dot(A, B)
+```
+
+For 2D matrices, these perform matrix multiplication. For higher-dimensional arrays, `dot` and `matmul` have different semantics, so prefer `@` or `np.matmul()` when you specifically mean batched matrix multiplication.
+
+### **C. Transpose of a matrix**
+
+Transpose means converting rows into columns and columns into rows.
+
+```
+A = np.array([    [1, 2, 3],    [4, 5, 6]])print(A.T)
+```
+
+Output:
+
+```
+[[1 4]
+ [2 5]
+ [3 6]]
+```
+
+### **D. Matrix inverse**
+
+The inverse of a square matrix \\(A\\), if it exists, is written as \\(A^{-1}\\).
+
+It satisfies:
+
+\\[ AA^{-1}=I \\]
+
+where \\(I\\) is the identity matrix.
+
+```
+A = np.array([    [1, 2],    [3, 4]])inverse = np.linalg.inv(A)print(inverse)
+```
+
+### **E. Other linear algebra functions**
+
+| Function            | Purpose                            |
+| ------------------- | ---------------------------------- |
+| `np.linalg.inv()`   | Matrix inverse                     |
+| `np.linalg.det()`   | Determinant                        |
+| `np.linalg.eig()`   | Eigenvalues and eigenvectors       |
+| `np.linalg.norm()`  | Vector or matrix norm              |
+| `np.linalg.solve()` | Solve a system of linear equations |
+
+You should understand that not every matrix has an inverse. For numerical ML work, solving a system with `np.linalg.solve()` is often preferable to explicitly calculating an inverse.
+
+## **14. Random number generation**
+
+Random numbers are important in Machine Learning.
+
+They are used for:
+
+- Initializing model parameters.
+- Randomly selecting training examples.
+- Shuffling datasets.
+- Creating synthetic datasets.
+- Simulating experiments.
+
+NumPy provides a random number generation system.
+
+Recommended modern approach:
+
+```
+import numpy as nprng = np.random.default_rng(seed=42)a = rng.random(5)print(a)
+```
+
+This produces five random floating-point values between 0 and 1.
+
+### **Random integers**
+
+```
+rng = np.random.default_rng(42)a = rng.integers(1, 100, size=5)print(a)
+```
+
+This generates five integers from 1 up to, but excluding, 100.
+
+### **Random normal distribution**
+
+```
+rng = np.random.default_rng(42)a = rng.normal(loc=0, scale=1, size=5)print(a)
+```
+
+Here:
+
+- `loc=0`: mean of the distribution.
+- `scale=1`: standard deviation.
+- `size=5`: number of generated values.
+
+### **What is a random seed?**
+
+A seed makes random number generation reproducible.
+
+```
+rng1 = np.random.default_rng(42)rng2 = np.random.default_rng(42)print(rng1.random(3))print(rng2.random(3))
+```
+
+Both generators produce the same sequence because they use the same seed.
+
+This is important when debugging and comparing ML experiments.
+
+## **15. Copying versus viewing arrays**
+
+This is an important implementation detail because changing an array unexpectedly can cause bugs.
+
+### **A. View**
+
+A view is a new array object that shares the underlying data with the original array.
+
+```
+a = np.array([10, 20, 30, 40])b = a.view()b[0] = 100print(a)print(b)
+```
+
+Output:
+
+```
+[100  20  30  40]
+[100  20  30  40]
+```
+
+Changing `b` also changed `a` because they share the same underlying data.
+
+### **B. Copy**
+
+A copy creates independent array data.
+
+```
+a = np.array([10, 20, 30, 40])b = a.copy()b[0] = 100print(a)print(b)
+```
+
+Output:
+
+```
+[10 20 30 40]
+[100  20  30  40]
+```
+
+Changing `b` does not affect `a`.
+
+**Developer lesson:** When modifying training data, be conscious of whether you are operating on a view or an independent copy. Otherwise, you may accidentally modify the original dataset.
+
+## **16. How NumPy is used in Machine Learning**
+
+Now let's connect the concepts to an actual ML calculation.
+
+Suppose you want to predict house prices based on house area.
+
+Imagine these training examples:
+
+| House area (sq. ft.) | Price (lakhs) |
+| -------------------- | ------------- |
+| 500                  | 25            |
+| 800                  | 40            |
+| 1000                 | 50            |
+| 1200                 | 60            |
+
+We can represent the input data and target values using NumPy.
+
+```
+import numpy as np# Input feature: house areaX = np.array([    [500],    [800],    [1000],    [1200]])# Target: house pricey = np.array([25, 40, 50, 60])print(X.shape)print(y.shape)
+```
+
+Output:
+
+```
+(4, 1)
+(4,)
+```
+
+Notice that:
+
+- `X` is a 2D array containing four observations and one feature.
+- `y` is a 1D array containing four target values.
+
+### **Understanding the prediction formula**
+
+A simple linear regression model can be represented as:
+
+\\[ \hat y = Xw+b \\]
+
+Where:
+
+- \\(X\\) = input feature.
+- \\(w\\) = model weight.
+- \\(b\\) = bias.
+- \\(\hat y\\) = predicted price.
+
+Suppose:
+
+\\[ w=0.05,\qquad b=0 \\]
+
+For a house of 800 square feet:
+
+\\[ \hat y=800(0.05)+0 \\]
+
+\\[ \hat y=40 \\]
+
+The predicted price is 40 lakhs.
+
+Using NumPy:
+
+```
+X = np.array([    [500],    [800],    [1000],    [1200]])w = 0.05b = 0predictions = X * w + bprint(predictions)
+```
+
+Output:
+
+```
+[[25.]
+ [40.]
+ [50.]
+ [60.]]
+```
+
+NumPy performs the calculation for every observation without a Python loop.
+
+This is a simplified mathematical demonstration, not a trained model: we manually selected `w` and `b`. In actual training, an algorithm adjusts model parameters using data and an optimization procedure.
+
+### **Why is NumPy so important in ML?**
+
+| ML operation             | How NumPy helps                         |
+| ------------------------ | --------------------------------------- |
+| Representing datasets    | Multidimensional arrays                 |
+| Feature preprocessing    | Slicing, filtering and broadcasting     |
+| Normalization            | Mean and standard deviation             |
+| Model calculations       | Vector and matrix operations            |
+| Parameter initialization | Random number generation                |
+| Evaluating predictions   | Statistical and mathematical operations |
+
+Many ML and scientific Python libraries use NumPy arrays directly or interoperate with them.
+
+Examples include:
+
+- Pandas — tabular data manipulation.
+- Scikit-learn — traditional ML algorithms.
+- SciPy — scientific and mathematical computation.
+- Matplotlib — data visualization.
+
+One important distinction: NumPy is not itself a Machine Learning algorithm or framework. It is a numerical computing library that supplies fundamental data structures and operations used by many ML tools.
+
+## **17. How NumPy arrays work internally**
+
+As an ML developer, you should understand more than just NumPy functions. You should know how an array is represented in memory.
+
+A NumPy array generally consists of:
+
+1. **Data buffer:** The memory containing the actual element values.
+2. **Data type (**`dtype`**):** Describes how each element is represented.
+3. **Shape:** Describes the dimensions of the array.
+4. **Strides:** Describes how many bytes to move in memory to reach the next element along each dimension.
+
+Consider:
+
+```
+a = np.array([10, 20, 30, 40], dtype=np.int32)print(a.dtype)print(a.shape)print(a.strides)print(a.nbytes)
+```
+
+On a typical system, the output is:
+
+```
+int32
+(4,)
+(4,)
+16
+```
+
+Why?
+
+- Each element occupies 4 bytes because it is `int32`.
+- There are 4 elements.
+- Total memory for the element data is \\(4 \times 4 = 16\\) bytes.
+- The stride is 4 bytes because moving to the next element requires moving 4 bytes.
+
+For a two-dimensional array:
+
+```
+a = np.array([    [10, 20, 30],    [40, 50, 60]], dtype=np.int32)print(a.shape)print(a.strides)
+```
+
+Typically:
+
+```
+(2, 3)
+(12, 4)
+```
+
+The stride `(12, 4)` means:
+
+- Move 12 bytes to reach the next row.
+- Move 4 bytes to reach the next column.
+
+This example assumes the usual C-contiguous memory layout.
+
+### **Why does this matter?**
+
+Understanding memory layout helps when:
+
+- Working with large datasets.
+- Debugging unexpected array modifications.
+- Optimizing numerical operations.
+- Understanding views and copies.
+- Passing data between NumPy and other numerical libraries.
+
+You don't need to manually manage NumPy's memory in ordinary development, but understanding these concepts helps you write more efficient code.
+
+## **18. Important NumPy functions — revision table**
+
+| Function / property       | Purpose                                           |
+| ------------------------- | ------------------------------------------------- |
+| `np.array()`              | Create an array                                   |
+| `np.zeros()`              | Create an array of zeros                          |
+| `np.ones()`               | Create an array of ones                           |
+| `np.arange()`             | Generate a sequence                               |
+| `np.linspace()`           | Generate evenly spaced values                     |
+| `np.reshape()`            | Change array shape                                |
+| `np.concatenate()`        | Join arrays                                       |
+| `np.vstack()`             | Stack arrays vertically                           |
+| `np.hstack()`             | Stack arrays horizontally                         |
+| `np.mean()`               | Calculate average                                 |
+| `np.median()`             | Calculate median                                  |
+| `np.std()`                | Calculate standard deviation                      |
+| `np.sum()`                | Calculate sum                                     |
+| `np.max()`                | Find maximum                                      |
+| `np.min()`                | Find minimum                                      |
+| `np.sort()`               | Sort elements                                     |
+| `np.unique()`             | Find unique values                                |
+| `np.where()`              | Select values based on a condition                |
+| `np.random.default_rng()` | Create a random generator                         |
+| `np.dot()`                | Dot product / matrix multiplication for 2D inputs |
+| `np.matmul()`             | Matrix multiplication                             |
+| `np.transpose()`          | Transpose an array                                |
+| `np.linalg.norm()`        | Calculate a norm                                  |
+
+# **Practical Assignment: NumPy-Based Data Analysis System**
+
+
+
+Industry-oriented exercise
+
+Assignment 04
+
+
+
+## **Problem statement**
+
+A retail company has collected sales information from its stores. The company wants to analyze its sales performance using NumPy before using the data in a Machine Learning system.
+
+Your task is to develop a numerical data analysis program using NumPy.
+
+### **Dataset**
+
+Use the following dataset:
+
+```
+import numpy as npsales = np.array([    [1200, 1500, 1800, 1600],    [2000, 2200, 2100, 2500],    [900, 1100, 1000, 1300],    [3000, 2800, 3200, 3500],    [1500, 1700, 1600, 1900]])
+```
+
+Interpretation:
+
+- Each row represents a store.
+- Each column represents a month.
+- Each value represents sales in thousands of rupees.
+- There are 5 stores and 4 months of sales data.
+
+## **Your implementation requirements**
+
+### **Task 1: Explore the dataset**
+
+Display:
+
+- The complete dataset.
+- Number of dimensions.
+- Shape.
+- Total number of elements.
+- Data type.
+
+### **Task 2: Statistical analysis**
+
+Calculate:
+
+- Total sales across all stores and months.
+- Average sales.
+- Highest sales.
+- Lowest sales.
+- Standard deviation.
+
+### **Task 3: Store-wise analysis**
+
+Calculate:
+
+- Total sales for each store.
+- Average sales for each store.
+- Identify the store with the highest total sales.
+
+### **Task 4: Month-wise analysis**
+
+Calculate:
+
+- Total sales for each month.
+- Average sales for each month.
+- Identify the month with the highest total sales.
+
+### **Task 5: Filtering**
+
+Find:
+
+- All sales values greater than 2,000.
+- All sales values between 1,500 and 2,500, inclusive.
+
+### **Task 6: Reshaping and matrix operations**
+
+- Convert the dataset into a one-dimensional array.
+- Reshape it into a 4 × 5 array.
+- Calculate the transpose of the original dataset.
+
+### **Task 7: Developer challenge**
+
+Assume the company wants to increase every sales value by 10%.
+
+Use NumPy broadcasting to calculate the updated sales dataset.
+
+Also calculate the difference between the original and updated datasets.
+
+## **Expected output**
+
+Your program should produce meaningful results for each of the seven tasks. You should be able to explain how each result was obtained, not simply print the output.
+
+## **Evaluation criteria**
+
+| Skill                         | Marks   |
+| ----------------------------- | ------- |
+| Array creation and inspection | 10      |
+| Statistical calculations      | 15      |
+| Axis-based operations         | 20      |
+| Filtering                     | 15      |
+| Reshaping and transpose       | 15      |
+| Broadcasting                  | 15      |
+| Code clarity and explanation  | 10      |
+| **Total**                     | **100** |
+
+## **Knowledge-check quiz**
+
+Try answering these without running Python.
+
+**NumPy assessment**
+
+6 / 6 answered
+
+**1. Which NumPy object represents an N-dimensional array?**
+
+list
+
+ndarray
+
+tuple
+
+dictionary
+
+Correct — NumPy's central array object is ndarray.
+
+**2. What is the shape of an array containing 3 rows and 4 columns?**
+
+(4, 3)
+
+(12,)
+
+(3, 4)
+
+(3,)
+
+Correct — Shape is expressed as (rows, columns) for a 2D array.
+
+**3. What does np.mean(a, axis=0) calculate for a 2D array?**
+
+Mean of each row
+
+Mean of each column
+
+Mean of all elements separately
+
+Maximum of each column
+
+Incorrect — axis=0 reduces the row dimension, leaving one result per column.
+
+**4. Which operation performs matrix multiplication?**
+
+A \* B
+
+A + B
+
+A @ B
+
+A - B
+
+Correct — The @ operator performs matrix multiplication.
+
+**5. What is broadcasting?**
+
+Sorting an array
+
+Combining compatible differently shaped arrays in operations
+
+Deleting duplicate elements
+
+Converting an array into a list
+
+Correct — Broadcasting allows operations between compatible shapes without explicitly repeating data.
+
+**6. What happens when you modify a basic view of an array?**
+
+The original can also change
+
+The original is always protected
+
+The array is deleted
+
+The data type changes
+
+Correct — A view shares underlying data with its source array.
+
+# **5 / 6 correct**
+
+Try again
+
+**Your target:** Complete the practical assignment yourself first. Once you share your code, I can review it like an ML developer's code review—checking correctness, array shapes, efficiency, and whether you understand the calculations.
