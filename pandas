@@ -1,0 +1,1320 @@
+# **Pandas for Machine Learning**
+
+Pandas is one of the most important Python libraries for Machine Learning because real-world data rarely comes in a perfectly organized numerical format.
+
+Imagine a company has a dataset containing 10,000 customers:
+
+| Customer | Age | Salary | City      | Purchased |
+| -------- | --- | ------ | --------- | --------- |
+| Ravi     | 25  | 30000  | Hyderabad | Yes       |
+| Priya    | 30  | 45000  | Chennai   | No        |
+| Arun     | 28  | 40000  | Bangalore | Yes       |
+| Sneha    | 35  | 60000  | Hyderabad | Yes       |
+
+Before building an ML model, you need to:
+
+- Read this dataset.
+- Understand its structure.
+- Identify missing values.
+- Remove duplicate records.
+- Select useful columns.
+- Filter records.
+- Convert categorical values into numerical representations when needed.
+- Prepare the data for model training.
+
+**Pandas provides tools to perform these operations efficiently.**
+
+We will understand Pandas from the fundamentals to its role in an ML data preparation workflow.
+
+# **1. What is Pandas?**
+
+**Pandas is an open-source Python library used for data manipulation, data analysis, and data preprocessing.**
+
+It provides two primary data structures:
+
+1. `Series` — one-dimensional labeled data.
+2. `DataFrame` — two-dimensional tabular data with rows and columns.
+
+Pandas is built on top of NumPy and integrates with many other Python data science libraries.
+
+```
+import pandas as pdprint(pd.__version__)
+```
+
+Here:
+
+- `pandas` is the library.
+- `pd` is its conventional alias.
+- `__version__` displays the installed version.
+
+Install it using:
+
+```
+pip install pandas
+```
+
+## **Why do we need Pandas?**
+
+NumPy is excellent for numerical calculations, but real-world datasets often contain different types of information together.
+
+For example:
+
+- Customer name — text.
+- Age — integer.
+- Salary — decimal.
+- City — text.
+- Purchase status — categorical value.
+
+Pandas makes it convenient to work with these mixed data types in a structured table.
+
+| NumPy                                 | Pandas                                                            |
+| ------------------------------------- | ----------------------------------------------------------------- |
+| Mainly numerical computing            | Data manipulation and analysis                                    |
+| Uses `ndarray`                        | Uses `Series` and `DataFrame`                                     |
+| Array-oriented                        | Label-oriented and table-oriented                                 |
+| Excellent for mathematical operations | Excellent for cleaning, selecting, joining and analyzing datasets |
+
+# **2. Understanding Pandas data structures**
+
+## **A. Series**
+
+A Series is a one-dimensional labeled data structure.
+
+Think of it as a single column in an Excel spreadsheet.
+
+Example:
+
+```
+import pandas as pdages = pd.Series([22, 25, 30, 35, 40])print(ages)
+```
+
+Output:
+
+```
+0    22
+1    25
+2    30
+3    35
+4    40
+dtype: int64
+```
+
+Notice that Pandas automatically creates an index.
+
+| Index | Value |
+| ----- | ----- |
+| 0     | 22    |
+| 1     | 25    |
+| 2     | 30    |
+| 3     | 35    |
+| 4     | 40    |
+
+The index identifies each element.
+
+### **Creating a Series with custom indexes**
+
+```
+ages = pd.Series(    [22, 25, 30],    index=["Ravi", "Priya", "Arun"])print(ages)
+```
+
+Output:
+
+```
+Ravi     22
+Priya    25
+Arun     30
+dtype: int64
+```
+
+Accessing values:
+
+```
+print(ages["Ravi"])print(ages["Priya"])
+```
+
+Output:
+
+```
+22
+25
+```
+
+A Series can also be created from a dictionary:
+
+```
+data = {    "Ravi": 22,    "Priya": 25,    "Arun": 30}ages = pd.Series(data)print(ages)
+```
+
+**Important:** A Series contains values and an associated index. The index can be numeric, textual, dates, or other labels.
+
+## **B. DataFrame**
+
+A DataFrame is a two-dimensional tabular data structure containing rows and columns.
+
+Think of it as an Excel sheet or a database table.
+
+Let's create a DataFrame.
+
+```
+import pandas as pddata = {    "Name": ["Ravi", "Priya", "Arun", "Sneha"],    "Age": [25, 30, 28, 35],    "Salary": [30000, 45000, 40000, 60000],    "City": ["Hyderabad", "Chennai", "Bangalore", "Hyderabad"]}df = pd.DataFrame(data)print(df)
+```
+
+Output:
+
+```
+    Name  Age  Salary       City
+0   Ravi   25   30000  Hyderabad
+1  Priya   30   45000    Chennai
+2   Arun   28   40000  Bangalore
+3  Sneha   35   60000  Hyderabad
+```
+
+Here:
+
+- Each row represents one person.
+- Each column represents one attribute.
+- The index identifies each row.
+- The column names identify the features.
+
+**Understanding a DataFrame**
+
+INDEX
+
+**0**
+
+**1**
+
+**2**
+
+**3**
+
+COLUMNS
+
+**Name**
+
+Ravi
+
+**Age**
+
+25
+
+**Salary**
+
+30000
+
+**City**
+
+Hyderabad
+
+Each column is a Series; the complete table is a DataFrame.
+
+A DataFrame can contain multiple data types in different columns.
+
+# **3. Creating DataFrames**
+
+There are several ways to create a DataFrame.
+
+### **A. From a dictionary**
+
+```
+data = {    "Product": ["Laptop", "Mobile", "Tablet"],    "Price": [50000, 20000, 15000],    "Quantity": [5, 10, 8]}df = pd.DataFrame(data)print(df)
+```
+
+### **B. From a list of lists**
+
+```
+data = [    ["Ravi", 25, 30000],    ["Priya", 30, 45000],    ["Arun", 28, 40000]]df = pd.DataFrame(    data,    columns=["Name", "Age", "Salary"])print(df)
+```
+
+### **C. From a list of dictionaries**
+
+```
+data = [    {"Name": "Ravi", "Age": 25},    {"Name": "Priya", "Age": 30},    {"Name": "Arun", "Age": 28}]df = pd.DataFrame(data)print(df)
+```
+
+### **D. From a NumPy array**
+
+```
+import numpy as npimport pandas as pdarr = np.array([    [25, 30000],    [30, 45000],    [28, 40000]])df = pd.DataFrame(    arr,    columns=["Age", "Salary"])print(df)
+```
+
+This demonstrates the relationship between NumPy and Pandas.
+
+# **4. Reading datasets using Pandas**
+
+In real-world ML development, datasets are often stored in external files.
+
+Pandas provides functions to load them into DataFrames.
+
+## **A. Reading CSV files**
+
+CSV means Comma-Separated Values.
+
+Example `employees.csv`:
+
+```
+Name,Age,Salary,City
+Ravi,25,30000,Hyderabad
+Priya,30,45000,Chennai
+Arun,28,40000,Bangalore
+Sneha,35,60000,Hyderabad
+```
+
+Read the file:
+
+```
+df = pd.read_csv("employees.csv")print(df)
+```
+
+Pandas automatically:
+
+- Reads the CSV file.
+- Identifies the column headers.
+- Separates rows and columns.
+- Infers suitable data types where possible.
+- Creates a DataFrame.
+
+## **B. Reading Excel files**
+
+```
+df = pd.read_excel("employees.xlsx")print(df)
+```
+
+For Excel support, you may need:
+
+```
+pip install openpyxl
+```
+
+## **C. Reading JSON files**
+
+```
+df = pd.read_json("employees.json")print(df)
+```
+
+JSON is commonly used when exchanging structured data between applications and APIs.
+
+## **D. Reading SQL data**
+
+Pandas can also work with SQL databases.
+
+For example:
+
+```
+import sqlite3import pandas as pdconnection = sqlite3.connect("company.db")df = pd.read_sql(    "SELECT * FROM employees",    connection)print(df)
+```
+
+The exact database connection method depends on the database and its driver.
+
+### **Important file-reading functions**
+
+| Function            | Purpose                |
+| ------------------- | ---------------------- |
+| `pd.read_csv()`     | Read CSV               |
+| `pd.read_excel()`   | Read Excel             |
+| `pd.read_json()`    | Read JSON              |
+| `pd.read_sql()`     | Read SQL query results |
+| `pd.read_html()`    | Read HTML tables       |
+| `pd.read_parquet()` | Read Parquet           |
+
+# **5. Exploring and understanding a dataset**
+
+Once a dataset is loaded, the first job of an ML developer is to understand it.
+
+Let's use:
+
+```
+import pandas as pddf = pd.DataFrame({    "Name": ["Ravi", "Priya", "Arun", "Sneha"],    "Age": [25, 30, 28, 35],    "Salary": [30000, 45000, 40000, 60000],    "City": ["Hyderabad", "Chennai", "Bangalore", "Hyderabad"]})
+```
+
+### **A.&#x20;**`head()`
+
+Displays the first five rows by default.
+
+```
+print(df.head())
+```
+
+To display the first two:
+
+```
+print(df.head(2))
+```
+
+### **B.&#x20;**`tail()`
+
+Displays the last five rows by default.
+
+```
+print(df.tail())
+```
+
+### **C.&#x20;**`shape`
+
+Returns the number of rows and columns.
+
+```
+print(df.shape)
+```
+
+Output:
+
+```
+(4, 4)
+```
+
+Meaning:
+
+- 4 rows.
+- 4 columns.
+
+### **D.&#x20;**`columns`
+
+Displays column names.
+
+```
+print(df.columns)
+```
+
+### **E.&#x20;**`index`
+
+Displays the row index.
+
+```
+print(df.index)
+```
+
+### **F.&#x20;**`dtypes`
+
+Displays the data type of each column.
+
+```
+print(df.dtypes)
+```
+
+Example output:
+
+```
+Name      object
+Age        int64
+Salary     int64
+City      object
+```
+
+`object` commonly represents strings or mixed Python objects in a column. Pandas also has dedicated string and categorical data types.
+
+### **G.&#x20;**`info()`
+
+One of the most useful dataset-inspection methods.
+
+```
+df.info()
+```
+
+It displays:
+
+- Number of rows.
+- Number of columns.
+- Column names.
+- Non-null counts.
+- Data types.
+- Memory usage.
+
+### **H.&#x20;**`describe()`
+
+Generates descriptive statistics for numerical columns by default.
+
+```
+print(df.describe())
+```
+
+It includes:
+
+| Statistic | Meaning                      |
+| --------- | ---------------------------- |
+| count     | Number of non-missing values |
+| mean      | Average                      |
+| std       | Standard deviation           |
+| min       | Minimum                      |
+| 25%       | First quartile               |
+| 50%       | Median                       |
+| 75%       | Third quartile               |
+| max       | Maximum                      |
+
+To include categorical columns too:
+
+```
+print(df.describe(include="all"))
+```
+
+**ML developer practice:** When you receive an unfamiliar dataset, start with `head()`, `shape`, `info()`, `dtypes`, and `describe()`. This initial examination is part of Exploratory Data Analysis (EDA).
+
+# **6. Selecting rows and columns**
+
+Selecting the correct features and observations is fundamental to ML preprocessing.
+
+## **A. Selecting one column**
+
+```
+print(df["Name"])
+```
+
+This returns a Series.
+
+## **B. Selecting multiple columns**
+
+```
+print(df[["Name", "Salary"]])
+```
+
+This returns a DataFrame.
+
+Notice the double square brackets:
+
+- Outer brackets perform DataFrame column selection.
+- Inner brackets contain a list of column names.
+
+## **C. Using&#x20;**`loc[]`
+
+`loc` selects data using labels.
+
+```
+print(df.loc[0])
+```
+
+Select a particular row:
+
+```
+print(df.loc[1])
+```
+
+Select specific rows and columns:
+
+```
+print(df.loc[0:2, ["Name", "Salary"]])
+```
+
+Important: `loc` label-based slicing includes the ending label when it exists.
+
+## **D. Using&#x20;**`iloc[]`
+
+`iloc` selects data using integer positions.
+
+```
+print(df.iloc[0])
+```
+
+Select the first two rows:
+
+```
+print(df.iloc[0:2])
+```
+
+Select rows 0 and 1, and columns 0 and 2:
+
+```
+print(df.iloc[0:2, [0, 2]])
+```
+
+### **Difference between&#x20;**`loc`**&#x20;and&#x20;**`iloc`
+
+| `loc`                         | `iloc`                             |
+| ----------------------------- | ---------------------------------- |
+| Label-based selection         | Position-based selection           |
+| Uses row/column labels        | Uses integer positions             |
+| Label slices include endpoint | Positional slices exclude endpoint |
+
+This distinction is important when working with datasets whose indexes are not consecutive numbers.
+
+# **7. Filtering data using conditions**
+
+Filtering means selecting rows that satisfy specific conditions.
+
+Consider:
+
+```
+df = pd.DataFrame({    "Name": ["Ravi", "Priya", "Arun", "Sneha"],    "Age": [25, 30, 28, 35],    "Salary": [30000, 45000, 40000, 60000]})
+```
+
+### **A. Employees whose salary is greater than 40,000**
+
+```
+result = df[df["Salary"] > 40000]print(result)
+```
+
+### **B. Employees whose age is greater than 25**
+
+```
+result = df[df["Age"] > 25]print(result)
+```
+
+### **C. Combining conditions**
+
+Find employees whose age is greater than 25 and salary is greater than 40,000:
+
+```
+result = df[    (df["Age"] > 25) &    (df["Salary"] > 40000)]print(result)
+```
+
+Use:
+
+- `&` for AND.
+- `|` for OR.
+- `~` for NOT.
+
+Always put each condition inside parentheses.
+
+### **D. Using&#x20;**`isin()`
+
+Find employees from selected cities:
+
+```
+result = df[df["City"].isin(["Hyderabad", "Chennai"])]
+```
+
+### **E. Using&#x20;**`between()`
+
+```
+result = df[df["Salary"].between(30000, 50000)]
+```
+
+By default, the boundary values are included.
+
+**ML connection:** Filtering helps you inspect specific customer segments, select records for analysis, and investigate unusual data values.
+
+# **8. Adding, modifying and deleting columns**
+
+Data preprocessing often requires creating new features or modifying existing ones.
+
+## **A. Adding a column**
+
+```
+df["Bonus"] = [3000, 4500, 4000, 6000]print(df)
+```
+
+## **B. Creating a calculated column**
+
+Calculate annual salary from monthly salary:
+
+```
+df["Annual_Salary"] = df["Salary"] * 12print(df)
+```
+
+This is an example of **feature engineering**: creating a new useful variable from existing information.
+
+## **C. Modifying a column**
+
+```
+df["Salary"] = df["Salary"] + 5000
+```
+
+## **D. Deleting a column**
+
+```
+df.drop(columns=["Bonus"], inplace=True)
+```
+
+The `inplace=True` argument modifies the DataFrame itself.
+
+Without `inplace=True`, `drop()` returns a new DataFrame, so you must assign the result if you want to keep it:
+
+```
+df = df.drop(columns=["Bonus"])
+```
+
+## **E. Deleting rows**
+
+```
+df.drop(index=0, inplace=True)
+```
+
+This removes the row whose index label is `0`.
+
+# **9. Handling missing values**
+
+Critical ML preprocessing skill
+
+Real-world datasets frequently contain missing information.
+
+For example:
+
+| Name  | Age | Salary |
+| ----- | --- | ------ |
+| Ravi  | 25  | 30000  |
+| Priya | NaN | 45000  |
+| Arun  | 28  | NaN    |
+| Sneha | 35  | 60000  |
+
+`NaN` means Not a Number. In Pandas, it commonly represents a missing numerical value.
+
+Missing values can create problems during data analysis and model training.
+
+Pandas provides methods to identify and handle them.
+
+## **A. Detect missing values**
+
+```
+print(df.isnull())
+```
+
+This returns `True` wherever a value is missing.
+
+## **B. Count missing values in each column**
+
+```
+print(df.isnull().sum())
+```
+
+Example:
+
+```
+Name      0
+Age       1
+Salary    1
+```
+
+## **C. Remove missing values**
+
+```
+df.dropna(inplace=True)
+```
+
+This removes rows containing at least one missing value.
+
+You can also remove columns with missing values:
+
+```
+df.dropna(axis=1)
+```
+
+Be careful: deleting rows or columns may discard valuable information or introduce bias.
+
+## **D. Fill missing values**
+
+Fill missing ages with the average age:
+
+```
+df["Age"] = df["Age"].fillna(df["Age"].mean())
+```
+
+Fill missing salaries with the median salary:
+
+```
+df["Salary"] = df["Salary"].fillna(df["Salary"].median())
+```
+
+Other options include:
+
+```
+df["Age"] = df["Age"].fillna(0)
+```
+
+But zero is not automatically an appropriate replacement. The choice depends on what the missing value means.
+
+### **Mean vs median imputation**
+
+- Mean: useful when values are reasonably distributed without extreme outliers.
+- Median: often more robust when a numerical column contains extreme values.
+- Mode: frequently used for categorical values.
+
+Example:
+
+```
+df["City"] = df["City"].fillna(df["City"].mode()[0])
+```
+
+### **Important ML developer warning**
+
+When training an ML model, calculate imputation values using the training data only. Then apply those same values to validation, test, and future production data.
+
+Otherwise, information from the test set may leak into the training process. This is called **data leakage**.
+
+In production ML workflows, imputation is often performed using Scikit-learn's `SimpleImputer` inside a preprocessing pipeline.
+
+# **10. Handling duplicate records**
+
+Duplicate records are repeated rows in a dataset.
+
+Example:
+
+| Name  | Age | Salary |
+| ----- | --- | ------ |
+| Ravi  | 25  | 30000  |
+| Priya | 30  | 45000  |
+| Ravi  | 25  | 30000  |
+
+The first and third records are duplicates.
+
+### **A. Identify duplicates**
+
+```
+print(df.duplicated())
+```
+
+### **B. Count duplicates**
+
+```
+print(df.duplicated().sum())
+```
+
+### **C. Remove duplicates**
+
+```
+df.drop_duplicates(inplace=True)
+```
+
+### **D. Check duplicates based on selected columns**
+
+```
+df.duplicated(subset=["Name", "Age"])
+```
+
+This checks duplicates using only the specified columns.
+
+**Real-world importance:** Duplicate transaction records, repeated customer entries, or duplicated sensor readings can distort statistical analysis and model training.
+
+However, not every repeated row is necessarily incorrect. Two genuinely separate transactions can have identical values, so understand the dataset before removing records.
+
+# **11. Sorting data**
+
+Sorting organizes records according to one or more columns.
+
+### **A. Sort by salary in ascending order**
+
+```
+df.sort_values(by="Salary")
+```
+
+### **B. Sort by salary in descending order**
+
+```
+df.sort_values(by="Salary", ascending=False)
+```
+
+### **C. Sort by multiple columns**
+
+```
+df.sort_values(    by=["City", "Salary"],    ascending=[True, False])
+```
+
+This sorts by city first and salary in descending order within each city.
+
+### **D. Sort by index**
+
+```
+df.sort_index()
+```
+
+Sorting is useful for ranking customers, identifying the highest-selling products, and examining the largest or smallest values.
+
+# **12. Grouping and aggregation —&#x20;**`groupby()`
+
+This is one of the most important Pandas operations for data analysis.
+
+Suppose you have sales records:
+
+```
+df = pd.DataFrame({    "City": ["Hyderabad", "Chennai", "Hyderabad", "Chennai", "Bangalore"],    "Sales": [10000, 15000, 20000, 18000, 12000]})
+```
+
+You want to calculate the total sales for each city.
+
+```
+result = df.groupby("City")["Sales"].sum()print(result)
+```
+
+Output:
+
+```
+City
+Bangalore    12000
+Chennai      33000
+Hyderabad    30000
+```
+
+### **How does&#x20;**`groupby()`**&#x20;work internally?**
+
+It follows three conceptual stages:
+
+**1. Split**
+
+Divide records into groups based on a column.
+
+**2. Apply**
+
+Perform an operation such as sum, mean, count or maximum on each group.
+
+**3. Combine**
+
+Collect the group results into a final Series or DataFrame.
+
+This is known as the **split-apply-combine** approach.
+
+### **Other aggregation operations**
+
+```
+df.groupby("City")["Sales"].mean()df.groupby("City")["Sales"].max()df.groupby("City")["Sales"].min()df.groupby("City")["Sales"].count()
+```
+
+You can calculate multiple statistics together:
+
+```
+df.groupby("City")["Sales"].agg(    ["sum", "mean", "max", "min", "count"])
+```
+
+**ML connection:** Grouping helps you understand data distributions across categories, such as average spending by customer segment or average transaction value by region.
+
+# **13. Combining DataFrames — merge, join and concatenate**
+
+Sometimes information is stored in multiple tables.
+
+For example, one table contains customer information, and another contains purchase information.
+
+### **Customer table**
+
+```
+customers = pd.DataFrame({    "Customer_ID": [1, 2, 3],    "Name": ["Ravi", "Priya", "Arun"]})
+```
+
+### **Purchase table**
+
+```
+purchases = pd.DataFrame({    "Customer_ID": [1, 2, 3],    "Amount": [5000, 7000, 3000]})
+```
+
+### **A.&#x20;**`merge()`
+
+Merge combines DataFrames using matching keys.
+
+```
+result = pd.merge(    customers,    purchases,    on="Customer_ID")print(result)
+```
+
+Output:
+
+```
+   Customer_ID   Name  Amount
+0            1   Ravi    5000
+1            2  Priya    7000
+2            3   Arun    3000
+```
+
+### **Types of joins**
+
+| Join  | Meaning                                     |
+| ----- | ------------------------------------------- |
+| Inner | Only matching keys                          |
+| Left  | All left records and matching right records |
+| Right | All right records and matching left records |
+| Outer | All records from both tables                |
+
+Example:
+
+```
+pd.merge(customers, purchases, on="Customer_ID", how="left")
+```
+
+### **B.&#x20;**`concat()`
+
+Concatenation combines DataFrames along rows or columns.
+
+```
+df1 = pd.DataFrame({    "Name": ["Ravi", "Priya"]})df2 = pd.DataFrame({    "Name": ["Arun", "Sneha"]})result = pd.concat([df1, df2], ignore_index=True)print(result)
+```
+
+Output:
+
+```
+    Name
+0   Ravi
+1  Priya
+2   Arun
+3  Sneha
+```
+
+### **Difference between merge and concat**
+
+- `merge()` combines data based on matching keys or columns.
+- `concat()` stacks or places DataFrames alongside each other along an axis.
+
+# **14. Applying functions using&#x20;**`apply()`
+
+Sometimes you need to perform custom operations on a Series or DataFrame.
+
+Pandas provides `apply()` for this.
+
+Example:
+
+```
+df = pd.DataFrame({    "Name": ["Ravi", "Priya", "Arun"],    "Salary": [30000, 45000, 40000]})df["Updated_Salary"] = df["Salary"].apply(    lambda x: x * 1.10)print(df)
+```
+
+This increases salary by 10%.
+
+You can also apply functions row-wise:
+
+```
+def calculate_total(row):    return row["Salary"] + 5000df["Total"] = df.apply(calculate_total, axis=1)
+```
+
+Here:
+
+- `axis=0` applies a function to each column.
+- `axis=1` applies a function to each row.
+
+**Performance note:** `apply()` is useful for custom logic, but it is not always the fastest option. Prefer vectorized Pandas or NumPy operations when possible.
+
+For example:
+
+```
+df["Updated_Salary"] = df["Salary"] * 1.10
+```
+
+is usually simpler and more efficient than using a lambda through `apply()` for this calculation.
+
+# **15. Handling data types and converting values**
+
+ML algorithms require appropriate numerical representations for their inputs.
+
+Sometimes a column is read as text even though it should contain numbers.
+
+Example:
+
+```
+df = pd.DataFrame({    "Age": ["25", "30", "35"],    "Salary": ["30000", "45000", "60000"]})
+```
+
+Check data types:
+
+```
+print(df.dtypes)
+```
+
+Convert columns:
+
+```
+df["Age"] = df["Age"].astype(int)df["Salary"] = df["Salary"].astype(float)
+```
+
+### **Using&#x20;**`pd.to_numeric()`
+
+This is useful when data may contain invalid numerical values.
+
+```
+df["Salary"] = pd.to_numeric(    df["Salary"],    errors="coerce")
+```
+
+`errors="coerce"` converts invalid values to missing values (`NaN`).
+
+You can then investigate and handle those missing values.
+
+### **Working with dates**
+
+```
+df = pd.DataFrame({    "Date": ["2026-01-10", "2026-02-15", "2026-03-20"]})df["Date"] = pd.to_datetime(df["Date"])print(df.dtypes)
+```
+
+Once converted, you can extract date information:
+
+```
+df["Year"] = df["Date"].dt.yeardf["Month"] = df["Date"].dt.monthdf["Day"] = df["Date"].dt.day
+```
+
+Date information can be useful when developing forecasting models and analyzing seasonal patterns.
+
+# **16. Exporting datasets**
+
+After cleaning and transforming a dataset, you may need to save the result.
+
+### **A. Save as CSV**
+
+```
+df.to_csv("cleaned_data.csv", index=False)
+```
+
+`index=False` prevents Pandas from writing the DataFrame index as an additional column.
+
+### **B. Save as Excel**
+
+```
+df.to_excel("cleaned_data.xlsx", index=False)
+```
+
+### **C. Save as JSON**
+
+```
+df.to_json("cleaned_data.json", orient="records")
+```
+
+Exporting allows the processed data to be reused by other applications or ML workflows.
+
+# **17. Complete Pandas workflow in Machine Learning**
+
+Let's connect the concepts into one practical data preprocessing example.
+
+Suppose you receive a customer dataset:
+
+```
+import pandas as pddata = {    "Age": [25, 30, 28, 35, None, 40],    "Salary": [30000, 45000, 40000, 60000, 50000, 70000],    "City": [        "Hyderabad",        "Chennai",        "Bangalore",        "Hyderabad",        "Chennai",        "Bangalore"    ],    "Purchased": ["Yes", "No", "Yes", "Yes", "No", "Yes"]}df = pd.DataFrame(data)
+```
+
+### **Step 1: Inspect the dataset**
+
+```
+print(df.head())print(df.shape)print(df.info())print(df.describe())
+```
+
+### **Step 2: Check missing values**
+
+```
+print(df.isnull().sum())
+```
+
+### **Step 3: Fill missing ages**
+
+```
+df["Age"] = df["Age"].fillna(df["Age"].median())
+```
+
+### **Step 4: Check duplicate records**
+
+```
+print(df.duplicated().sum())
+```
+
+### **Step 5: Create a new feature**
+
+```
+df["Salary_Category"] = df["Salary"].apply(    lambda x: "High" if x >= 50000 else "Low")
+```
+
+### **Step 6: Filter records**
+
+```
+high_salary = df[df["Salary"] >= 50000]
+```
+
+### **Step 7: Group data**
+
+```
+city_analysis = df.groupby("City")["Salary"].mean()print(city_analysis)
+```
+
+### **Step 8: Separate features and target**
+
+```
+X = df[["Age", "Salary", "City"]]y = df["Purchased"]
+```
+
+Here:
+
+- `X` represents the input features.
+- `y` represents the target that the ML model will learn to predict.
+
+**Important:** This is not yet a complete model-ready dataset. `City` is categorical text and must be encoded into numerical features for most traditional ML estimators. The target also needs an appropriate representation depending on the estimator. Feature preprocessing should be fitted using training data only, ideally through an ML pipeline.
+
+# **18. Pandas methods — quick revision**
+
+| Method              | Purpose                  |
+| ------------------- | ------------------------ |
+| `pd.Series()`       | Create a Series          |
+| `pd.DataFrame()`    | Create a DataFrame       |
+| `pd.read_csv()`     | Read CSV                 |
+| `pd.read_excel()`   | Read Excel               |
+| `head()`            | First rows               |
+| `tail()`            | Last rows                |
+| `info()`            | Dataset structure        |
+| `describe()`        | Statistical summary      |
+| `shape`             | Rows and columns         |
+| `columns`           | Column names             |
+| `dtypes`            | Data types               |
+| `loc[]`             | Label-based selection    |
+| `iloc[]`            | Position-based selection |
+| `isnull()`          | Detect missing values    |
+| `dropna()`          | Remove missing records   |
+| `fillna()`          | Fill missing values      |
+| `duplicated()`      | Detect duplicates        |
+| `drop_duplicates()` | Remove duplicates        |
+| `sort_values()`     | Sort by values           |
+| `groupby()`         | Group records            |
+| `merge()`           | Combine based on keys    |
+| `concat()`          | Concatenate DataFrames   |
+| `apply()`           | Apply custom functions   |
+| `astype()`          | Convert data types       |
+| `to_csv()`          | Export CSV               |
+
+# **Practical Assignment 05: Retail Customer Data Analysis and Preprocessing**
+
+ML developer exercise
+
+## **Problem statement**
+
+An e-commerce company wants to understand its customers and prepare its dataset for a future purchase-prediction model.
+
+You are given a dataset containing customer details and shopping behavior. Your task is to build a complete data analysis and preprocessing program using Pandas.
+
+### **Dataset**
+
+```
+import pandas as pddata = {    "Customer_ID": [101, 102, 103, 104, 105, 106, 107, 108, 108],    "Age": [25, 30, None, 35, 28, 45, 32, None, None],    "Salary": [30000, 45000, 50000, None, 40000, 70000, 55000, 60000, 60000],    "City": [        "Hyderabad", "Chennai", "Bangalore",        "Hyderabad", "Chennai", "Bangalore",        "Hyderabad", None, None    ],    "Purchases": [2, 5, 3, 8, 4, 10, 6, 7, 7],    "Purchased": ["Yes", "No", "Yes", "Yes", "No", "Yes", "Yes", "No", "No"]}df = pd.DataFrame(data)
+```
+
+## **Your tasks**
+
+**Task 1 — Dataset exploration**
+
+- Display the first five records.
+- Display the shape, columns, data types and memory information.
+- Generate statistical summaries.
+- Identify missing values.
+
+**Task 2 — Data cleaning**
+
+- Identify duplicate records.
+- Investigate the duplicate Customer ID.
+- Remove genuine duplicate records, explaining your decision.
+- Fill missing ages using an appropriate strategy.
+- Handle missing salary and city values.
+
+**Task 3 — Data analysis**
+
+- Calculate average salary.
+- Find the customer with the highest number of purchases.
+- Calculate the number of customers in each city.
+- Calculate average salary by city.
+- Find customers whose purchases exceed five.
+
+**Task 4 — Feature engineering**\
+Create:
+
+- `Annual_Salary` from monthly salary.
+- `Purchase_Category` based on purchase count.
+- `Age_Group` based on age.
+
+Explain why these new features might be useful for an ML model.
+
+**Task 5 — Data selection**
+
+- Separate the input features from the target.
+- Select only the columns needed for purchase prediction.
+- Explain which columns you would exclude and why.
+
+**Task 6 — Export**\
+Save your cleaned dataset as `cleaned_customers.csv`.
+
+**Task 7 — Developer challenge**
+
+Suppose a new dataset arrives next month with a different set of customers.
+
+Design your preprocessing steps so that the same cleaning and feature-engineering rules can be applied consistently without manually rewriting every operation.
+
+## **Evaluation criteria**
+
+| Skill                        | Marks   |
+| ---------------------------- | ------- |
+| Dataset inspection           | 10      |
+| Missing-value handling       | 15      |
+| Duplicate investigation      | 15      |
+| Filtering and aggregation    | 20      |
+| Feature engineering          | 15      |
+| ML feature/target separation | 10      |
+| Export and reproducibility   | 15      |
+| **Total**                    | **100** |
+
+# **Knowledge-check quiz**
+
+**Pandas assessment**
+
+7 / 7 answered
+
+**1. Which Pandas structure represents two-dimensional tabular data?**
+
+Series
+
+DataFrame
+
+ndarray only
+
+Tuple
+
+Correct — A DataFrame stores data in rows and columns.
+
+**2. What does df.info() help you inspect?**
+
+Only the first row
+
+Column types, non-null counts and memory information
+
+Only missing values
+
+Only numerical averages
+
+Correct — info() gives a structural overview of the DataFrame.
+
+**3. Which method identifies missing values?**
+
+duplicated()
+
+isnull()
+
+sort_values()
+
+groupby()
+
+Correct — isnull() marks missing entries as True.
+
+**4. What is the difference between loc and iloc?**
+
+No difference
+
+loc uses labels; iloc uses integer positions
+
+loc sorts rows; iloc deletes rows
+
+loc works only with strings
+
+Correct — loc is label-based, while iloc is position-based.
+
+**5. What are the three conceptual stages of groupby?**
+
+Read, write, delete
+
+Split, apply, combine
+
+Sort, merge, export
+
+Train, test, predict
+
+Correct — groupby follows the split-apply-combine approach.
+
+**6. Which method combines DataFrames using a matching key?**
+
+concat()
+
+merge()
+
+head()
+
+fillna()
+
+Correct — merge() joins tables based on common keys or specified columns.
+
+**7. Why should imputation values be learned from training data only?**
+
+To make the file smaller
+
+To prevent data leakage
+
+To remove all categorical columns
+
+To increase the number of rows
+
+Correct — Using test-set information during preprocessing can leak information into model development.
+
+# **7 / 7 correct**
+
+Retry assessment
+
+**Developer-level goal:** Don't just memorize Pandas methods. Be able to receive an unfamiliar dataset, inspect it, identify quality problems, clean it, analyze it, engineer useful features, and prepare it safely for ML training.
+
+When you finish the assignment, share your code and I'll review its correctness, data-cleaning decisions, and ML readiness.
