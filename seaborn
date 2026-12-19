@@ -1,0 +1,938 @@
+# **Seaborn – Complete Guide for Machine Learning**
+
+## **1. What is Seaborn?**
+
+**Seaborn** is a Python data visualization library used to create attractive, informative, and statistically meaningful graphs.
+
+It is built on top of **Matplotlib** and works particularly well with **Pandas DataFrames**.
+
+In Machine Learning, Seaborn is mainly used during **Exploratory Data Analysis (EDA)** to understand datasets before training a model.
+
+For example, imagine you have an e-commerce dataset containing:
+
+- Customer age
+- Monthly spending
+- Number of purchases
+- Customer location
+- Whether the customer purchased a product
+
+Before building an ML model, you may want to understand:
+
+- Does customer age influence spending?
+- Which city has the highest average spending?
+- Are there unusual spending values?
+- Is there a relationship between purchases and spending?
+- Which numerical features are strongly correlated?
+
+Seaborn helps answer these questions visually.
+
+[seaborn.objects.Plot.add — seaborn 0.13.2 documentation](https://images.openai.com/static-rsc-4/nm5nxdpsYCPU9iqdR5FleyCQLrRQCaL4frTpSwgX2rl2LnYYkYl_xQ8cNICTSFU31lI615Y-JNSIxP-ot5XRWXgaiKqY8cDDxxTtkj2uLFlQuyCIy_4qfQ3FAq4Og-OV59zbLhgr54d0pwu7bst97uPYo4NGt2ZnmOLRmcEmtAs?purpose=inline)
+
+[Unlocking Insights with Heatmaps: Correlation Analysis in Data Visualization | CodeSignal Learn](https://images.openai.com/static-rsc-4/q0mvOAQi1Hem7apER-f48ubF9xOql85hXw1ssxAY02G9ADTpaFRFhIcLqFAe6qxvU8u4YZRnibc56bWup_SL4w9we6TD4VTMVt7AAzUwdKsa_REVscaLd9HlKm7mc-PTqTnOxtmdLYOyWT9MlWYOhNaOqp-nXl8ljHWEmVPWGEw?purpose=inline)
+
+[Python by Examples: Visualizing Data with Box Plots in Seaborn | by MB20261 | Medium](https://images.openai.com/static-rsc-4/1oxDr42Am2286MBzVR_GwT99o_DqX7wmlfEJ3wQmLuhIJIvoE_d5h6wTiDiVEu9xwzYetr4GRebacubopDTcbB08UL76G1G2YpGRJbrH_lXFCfxmFxsO89O4k5XkrJwZ5ay3TZZ1XwixhwC3cWAL9dt_cgH5uqqRvNtU4Zi1-g0?purpose=inline)
+
+9
+
+## **2. Why do we need Seaborn when Matplotlib already exists?**
+
+Matplotlib is a general-purpose visualization library. It provides detailed control over almost every visual element.
+
+Seaborn provides a higher-level interface, especially for statistical visualization.
+
+| Feature            | Matplotlib                         | Seaborn                   |
+| ------------------ | ---------------------------------- | ------------------------- |
+| Main purpose       | General visualization              | Statistical visualization |
+| Syntax             | Often more detailed                | Often simpler             |
+| Pandas integration | Supported                          | Very convenient           |
+| Statistical plots  | Usually require more configuration | Built-in functions        |
+| Heatmaps           | Can be created manually            | Built-in `heatmap()`      |
+| Distribution plots | Available with configuration       | Built-in functions        |
+| Styling            | Highly customizable                | Attractive defaults       |
+
+**Important:** Seaborn does not replace Matplotlib. Seaborn uses Matplotlib internally, and you can combine both libraries in the same program.
+
+## **3. Installing and importing Seaborn**
+
+Install Seaborn using:
+
+```
+pip install seaborn
+```
+
+Install the supporting libraries if needed:
+
+```
+pip install pandas numpy matplotlib
+```
+
+Import the libraries:
+
+```
+import seaborn as snsimport matplotlib.pyplot as pltimport pandas as pdimport numpy as np
+```
+
+Here:
+
+- `seaborn` is imported using the conventional alias `sns`.
+- `matplotlib.pyplot` is imported as `plt`.
+- `pandas` is imported as `pd`.
+- `numpy` is imported as `np`.
+
+Check the installed version:
+
+```
+print(sns.__version__)
+```
+
+## **4. Understanding Seaborn's dataset system**
+
+Seaborn provides some sample datasets for learning and experimentation.
+
+For example:
+
+```
+import seaborn as snsdf = sns.load_dataset("tips")print(df.head())
+```
+
+The `tips` dataset contains information about restaurant bills and tips.
+
+Some columns include:
+
+| Column     | Meaning                          |
+| ---------- | -------------------------------- |
+| total_bill | Total restaurant bill            |
+| tip        | Tip amount                       |
+| sex        | Customer sex category            |
+| smoker     | Whether the customer is a smoker |
+| day        | Day of the week                  |
+| time       | Lunch or dinner                  |
+| size       | Number of people                 |
+
+Other sample datasets include:
+
+- `iris` – flower measurements and species.
+- `titanic` – passenger information and survival.
+- `penguins` – penguin measurements and species.
+- `flights` – monthly passenger numbers.
+- `diamonds` – diamond characteristics and prices.
+
+You can inspect available sample datasets with:
+
+```
+print(sns.get_dataset_names())
+```
+
+*Note:* Loading Seaborn's sample datasets may require an internet connection, depending on whether the dataset is already cached.
+
+## **5. Creating your first Seaborn visualization**
+
+Let's create a scatter plot using the `tips` dataset.
+
+```
+import seaborn as snsimport matplotlib.pyplot as pltdf = sns.load_dataset("tips")sns.scatterplot(    data=df,    x="total_bill",    y="tip")plt.title("Total Bill vs Tip")plt.xlabel("Total Bill")plt.ylabel("Tip Amount")plt.show()
+```
+
+[Seabornを用いた散布図（scatterplot）の作り方](https://images.openai.com/static-rsc-4/6w4he6WTkfGOefbCHPMwCYL3QT8zgz_n_xnQLJIqdEXTkvkNwg81I8dbYsKFkFAEF5C9q_HNvIyayHOgmuxyX2SymXs-rKz-GmvFqybjel58YtRfBwdB0uFSv7qnsBa0AUhRDeOqvkasRAUuVc4xDrga4sQeFPRFXwCpruZiUK0?purpose=inline)
+
+[blog.bug-fix.org](https://blog.bug-fix.org/blog/f57e5cb1f4?utm_source=chatgpt.com)
+
+### **Understanding the code**
+
+`sns.scatterplot()`
+
+Creates a scatter plot.
+
+`data=df`
+
+Specifies the DataFrame containing the data.
+
+`x="total_bill"`
+
+Uses the `total_bill` column for the horizontal axis.
+
+`y="tip"`
+
+Uses the `tip` column for the vertical axis.
+
+`plt.title()`
+
+Adds the graph title.
+
+`plt.show()`
+
+Displays the visualization.
+
+### **What can we understand?**
+
+Each dot represents one restaurant bill.
+
+If dots generally move upward as we move toward the right, it suggests that larger bills tend to be associated with larger tips.
+
+This is useful in ML because visualizing relationships can help us decide which features may be useful for prediction.
+
+## **6. Important Seaborn plots**
+
+Let's study the most useful Seaborn functions individually.
+
+### **A. Scatter Plot –&#x20;**`sns.scatterplot()`
+
+A scatter plot displays the relationship between two numerical variables.
+
+Example:
+
+```
+sns.scatterplot(    data=df,    x="total_bill",    y="tip")plt.show()
+```
+
+[A Beginner’s Guide to Data Visualization with Seaborn in Python | by Dr. Soumen Atta, Ph.D. | Medium](https://images.openai.com/static-rsc-4/vJE2B7kP-XYs0Smi-_9IGWahWSSQwT99lOKSHhNbU8UOCfJYe2wk9zgWNaNTG2Uw2UqFZXl2xCZeZqZ-kvigjyNPjB6VFMXXAKXGpI1YY7FqYhYsuJOI6-IrQGy8eXmNxYvlgmczzw44-IGRHmW2snktn4KGL7guWdlYghlFcAU?purpose=inline)
+
+[soumenatta.medium.com](https://soumenatta.medium.com/a-beginners-guide-to-data-visualization-with-seaborn-in-python-6d676ae57495?utm_source=chatgpt.com)
+
+**When is it useful in ML?**
+
+- Understanding relationships between features.
+- Identifying unusual observations.
+- Exploring possible relationships between input features and a numerical target.
+- Identifying whether a relationship looks linear or nonlinear.
+
+### **B. Line Plot –&#x20;**`sns.lineplot()`
+
+A line plot displays trends or changes across an ordered variable.
+
+Example:
+
+```
+flights = sns.load_dataset("flights")sns.lineplot(    data=flights,    x="year",    y="passengers")plt.title("Passenger Trend Over Years")plt.show()
+```
+
+[ng’ara - plotting in Python with Seaborn: Line plot](https://images.openai.com/static-rsc-4/dAh1qt457EBgwJYS3qO1dWrIp5_AUhL_0wuvlqeHSYCriNzDHayYHg0SToHK9wvQ0VQQwYqba6P0nUgGxvdU4OWnc3BgzTqrAlNisFKfQ9GwB0wbNBlhGbrnjHAREteqoaKeKlJ_vEDlVKnmLsNBnpCPbyiGzluF8ng3iL1SaJs?purpose=inline)
+
+[lugoga.github.io](https://lugoga.github.io/semba-quarto/posts/seaborn_lineplot/?utm_source=chatgpt.com)
+
+**When is it useful in ML?**
+
+- Time-series data analysis.
+- Understanding trends.
+- Visualizing model training loss over epochs.
+- Comparing actual and predicted values over time.
+
+### **C. Bar Plot –&#x20;**`sns.barplot()`
+
+A bar plot compares a numerical value across categories. By default, Seaborn estimates the mean for each category and can display uncertainty intervals.
+
+Example:
+
+```
+sns.barplot(    data=df,    x="day",    y="total_bill")plt.title("Average Bill by Day")plt.show()
+```
+
+[Seaborn: Visualizing Restaurant Tips with Seaborn in Python](https://images.openai.com/static-rsc-4/4CVI-vEPozbBL1WJQ13ylx-Rodykfk3g_cHLvyYfzZDpR2J_pb2V71UrT0-4BGlG-Ir85YuFYPjvTz9yR0hrfEt2QmDhqc7xqcy4My94oXb0kVOGfHhsL7w5sHLheXB-q5-7b5u42-KnglU-_vC8aa4GXE0g_xqLJ9MOZN0fJSU?purpose=inline)
+
+[ashokcharan.com](https://www.ashokcharan.com/Marketing-Analytics/~sma-seaborn-visualization-in-python.php?utm_source=chatgpt.com)
+
+**Important:** A Seaborn bar plot is not simply a display of every individual row. It performs an aggregation, which is mean by default.
+
+For example, if Friday has bills of ₹100, ₹200 and ₹300, the displayed mean is ₹200.
+
+**When is it useful in ML?**
+
+- Comparing average values across categories.
+- Comparing customer groups.
+- Understanding differences between classes.
+- Exploring target distributions by category.
+
+### **D. Count Plot –&#x20;**`sns.countplot()`
+
+A count plot counts how many observations belong to each category.
+
+Example:
+
+```
+sns.countplot(    data=df,    x="day")plt.title("Number of Records by Day")plt.show()
+```
+
+[Exploring Data Visualization in Python: A Comprehensive Guide | by Abhishek Jain | Medium](https://images.openai.com/static-rsc-4/ACu3hAftRuWeUpA5wlKfqr_-mmYyPoMqsxvxUFwYWzPe2dgwmVRz5lukYy6zECoqAMb-ztpEgfilocc_Rb75LvNcekQfUjsvGnrDeK1DT5mXE2o-GfRoiF8iPhUgB4kehnHeY6NjyHdAws8gcRALLlSi-bPeUYT7WDMBLncK4zQ?purpose=inline)
+
+[medium.com](https://medium.com/%40abhishekjainindore24/exploring-data-visualization-in-python-a-comprehensive-guide-a7842369001b?utm_source=chatgpt.com)
+
+Difference:
+
+- `barplot()` calculates a numerical statistic such as the mean.
+- `countplot()` counts the number of observations in each category.
+
+**ML application:** Checking whether a classification dataset contains a balanced number of examples in each class.
+
+### **E. Histogram –&#x20;**`sns.histplot()`
+
+A histogram displays the distribution of a numerical variable.
+
+Example:
+
+```
+sns.histplot(    data=df,    x="total_bill",    bins=20,    kde=True)plt.title("Distribution of Total Bills")plt.show()
+```
+
+[Seaborn plot types — MTH 448/548  documentation](https://images.openai.com/static-rsc-4/D4YUXszzfexVpkumcRfFHaZtKPHYhopZt-3SYDewR3wq4ePrbs6O8CpcH49PHjq8-h9iMWX8I_66Iyz16gPMyvvkSu2u-sDntKWGw8OtobhCdraAXgSb_7DNh8kDZ8yP5ZGjX7kLr1li3kEUWFlty2baIlpdwxcoat1_EPvIHGA?purpose=inline)
+
+[mth548.org](https://www.mth548.org/Tools/Seaborn/seaborn_plot_types.html?utm_source=chatgpt.com)
+
+Understanding parameters:
+
+- `bins=20`: divides the numerical range into 20 intervals.
+- `kde=True`: adds a smooth estimate of the data distribution.
+
+**What is KDE?**
+
+KDE means **Kernel Density Estimation**.
+
+It estimates the probability density of a numerical variable using a smooth curve.
+
+In simple terms:
+
+- Histogram: displays how many observations fall into each interval.
+- KDE: estimates how densely observations are concentrated across values.
+
+**ML applications:**
+
+- Understanding feature distributions.
+- Identifying skewness.
+- Detecting unusual values.
+- Checking whether a feature is approximately normally distributed.
+
+### **F. Box Plot –&#x20;**`sns.boxplot()`
+
+A box plot summarizes the distribution of numerical data.
+
+Example:
+
+```
+sns.boxplot(    data=df,    x="day",    y="total_bill")plt.title("Bill Distribution by Day")plt.show()
+```
+
+[Exploring Data Visualization in Python: A Comprehensive Guide | by Abhishek Jain | Medium](https://images.openai.com/static-rsc-4/X746A5NuQWnpBZdiiheVrT9-wLo-_b1mFhT1XoeFH5dqCI_aKMY8nF7WZyq_3uKPdCex8NeCrykD4z4w-X5z52F8ZTbTaJVFo4wlNa46BhOK0G3a01hZ6bpFaBWtptKx9HDiKSl_EcHunw_HfoZeDXp8yxs1aKupyF8VWFXa2ZU?purpose=inline)
+
+[medium.com](https://medium.com/%40abhishekjainindore24/exploring-data-visualization-in-python-a-comprehensive-guide-a7842369001b?utm_source=chatgpt.com)
+
+A box plot displays:
+
+1. Minimum non-outlier value.
+2. First quartile (Q1).
+3. Median (Q2).
+4. Third quartile (Q3).
+5. Maximum non-outlier value.
+6. Potential outliers as individual points.
+
+The interquartile range is:
+
+\\[ IQR=Q3-Q1 \\]
+
+A common rule identifies potential outliers below:
+
+\\[ Q1-1.5(IQR) \\]
+
+or above:
+
+\\[ Q3+1.5(IQR) \\]
+
+**ML application:** Detecting unusual numerical observations before model training.
+
+Remember: an outlier is not automatically an incorrect record. It may represent a genuine rare event.
+
+### **G. Violin Plot –&#x20;**`sns.violinplot()`
+
+A violin plot combines ideas from a box plot and a KDE distribution.
+
+Example:
+
+```
+sns.violinplot(    data=df,    x="day",    y="total_bill")plt.title("Bill Distribution by Day")plt.show()
+```
+
+[Have you known all of these plots from seaborn | by Daniel Wu | Medium](https://images.openai.com/static-rsc-4/r6N0VkRC36_VOUKwMkbgVGquRmfEcfUGWmwDpeJgzGnvjg3mchGojAK3myyjejp8IgCiAGLDNPJIXbGs9HIemKzBT2PPD6iDKMGPqZDxZJpGfV1i5En5aHEaKMtiePllDkj-RRY-wRsGBfnjOEKkjQQAhU6r8uEfTdxcivZfpmU?purpose=inline)
+
+[medium.com](https://medium.com/%40danielwume/have-you-known-all-of-these-plots-from-seab-c210db1a80c7?utm_source=chatgpt.com)
+
+The width of the violin represents the estimated density of observations.
+
+- Wider section: more observations concentrated around that value.
+- Narrower section: fewer observations concentrated around that value.
+
+**Difference:**
+
+- Box plot emphasizes quartiles, median and potential outliers.
+- Violin plot provides additional information about the shape of the distribution.
+
+### **H. Heatmap –&#x20;**`sns.heatmap()`
+
+A heatmap represents numerical values using colors.
+
+One of its most important ML applications is visualizing a correlation matrix.
+
+Example:
+
+```
+import seaborn as snsimport matplotlib.pyplot as pltdf = sns.load_dataset("penguins")numeric_df = df.select_dtypes(include="number")correlation = numeric_df.corr()sns.heatmap(    correlation,    annot=True,    cmap="coolwarm",    linewidths=0.5)plt.title("Feature Correlation Heatmap")plt.show()
+```
+
+[Exploring The Size Relationships in Penguins: A Correlation Analysis Using Python | by Abdulhakeem Salaudeen | Medium](https://images.openai.com/static-rsc-4/jNybTGEMNNh4QSx3EQqrN7RT9BXGzHiI4ZQygY1yV_KZe3MrCjthwhy7ZEH_Us9nW262WBKGeB5f9yYrz_PODYAN8zFMCW2Twv1PEn0ui25EjDAiXpjqDl5eUiuo3sSV30zfZDJAVKxIa82r7Au7FXn83TQrE3XYANG-STZn5fM?purpose=inline)
+
+[medium.com](https://medium.com/%40hakeemsalaudeen01/exploring-the-size-relationships-in-penguins-a-correlation-analysis-using-python-4ef97d809a2?utm_source=chatgpt.com)
+
+Understanding the parameters:
+
+- `annot=True`: displays numerical values inside cells.
+- `cmap="coolwarm"`: chooses the color palette.
+- `linewidths=0.5`: adds space between cells.
+
+**What is correlation?**
+
+Correlation measures the strength and direction of a linear relationship between two numerical variables.
+
+Pearson correlation coefficient:
+
+\\[ r=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y} \\]
+
+Its value lies between -1 and +1.
+
+| Value | Meaning                             |
+| ----- | ----------------------------------- |
+| +1    | Perfect positive linear correlation |
+| 0     | No linear correlation               |
+| -1    | Perfect negative linear correlation |
+
+For example:
+
+- Positive correlation: as one variable increases, the other tends to increase.
+- Negative correlation: as one variable increases, the other tends to decrease.
+
+**Important:** Correlation does not prove causation. Also, a correlation near zero does not rule out a nonlinear relationship.
+
+### **I. Pair Plot –&#x20;**`sns.pairplot()`
+
+A pair plot creates multiple scatter plots to show relationships between numerical columns.
+
+Example:
+
+```
+df = sns.load_dataset("iris")sns.pairplot(    df,    hue="species")plt.show()
+```
+
+[Python中pairplot函数可视化探索数据特征间的关系之seaborn_python sns pair-CSDN博客](https://images.openai.com/static-rsc-4/e1K8bNIUELXyse761m6G6d7EfSl5nOwTu5hCFY2UOcM3yk8oEXWMyIPubUCzjyE3yCx-qdCoKGE93-J0CCd73DY5lG5F7c5eXAPVZxpcqIgyfO8UVhZ6b0LGDN-1zJgzanaOBKiZNZXoImIGzYCR-Aff33qwC4647oZVipYudnY?purpose=inline)
+
+[blog.csdn.net](https://blog.csdn.net/weixin_41869644/article/details/107207694?utm_source=chatgpt.com)
+
+What happens internally at a high level?
+
+- Each numerical feature is compared with other numerical features.
+- Scatter plots appear for pairs of different features.
+- Distribution plots appear along the diagonal.
+- `hue="species"` colors observations according to their species.
+
+**ML application:** Understanding which features may help distinguish different classes in a classification problem.
+
+### **J. KDE Plot –&#x20;**`sns.kdeplot()`
+
+Creates a smooth estimate of a numerical distribution.
+
+```
+sns.kdeplot(    data=df,    x="sepal_length",    hue="species",    fill=True)plt.show()
+```
+
+This is useful for comparing the distributions of different classes.
+
+## **7. Understanding&#x20;**`hue`**&#x20;– One of Seaborn's most useful features**
+
+The `hue` parameter separates data into groups using different colors.
+
+For example:
+
+```
+df = sns.load_dataset("iris")sns.scatterplot(    data=df,    x="sepal_length",    y="petal_length",    hue="species")plt.title("Flower Measurements by Species")plt.show()
+```
+
+[Plotting graph For IRIS Dataset Using Seaborn And Matplotlib - GeeksforGeeks](https://images.openai.com/static-rsc-4/EyyyQpxT7MY_Mn2_y0vIdK4m9V-kQrrqb3jDP0oQNHW6R9sDby6ZYMxnawPpeC1GkjjAP1OMTEhGYasf2HOIxcdp6ykJtyG9-vG_uhZf0S2cvaN6--MDkpDhF1CAVo_NJtcEBJQGzQB6pzMay3bbsJp4WkMfzdC6hQprnLdXZ8Y?purpose=inline)
+
+[geeksforgeeks.org](https://www.geeksforgeeks.org/machine-learning/plotting-graph-for-iris-dataset-using-seaborn-and-matplotlib/?utm_source=chatgpt.com)
+
+Here, `species` is a categorical column.
+
+Seaborn automatically assigns different colors to the different species.
+
+This makes it easier to identify whether the groups have different patterns.
+
+Other useful parameters include:
+
+- `style`: uses different marker shapes for groups.
+- `size`: changes marker size based on a variable.
+- `palette`: controls the colors used.
+- `alpha`: controls transparency in supported plots.
+
+Example:
+
+```
+sns.scatterplot(    data=df,    x="sepal_length",    y="petal_length",    hue="species",    style="species",    palette="deep",    alpha=0.8)plt.show()
+```
+
+**Why is this important in ML?**
+
+Suppose you are developing a classification model. You can color observations according to their actual class and visually inspect whether the classes appear separable.
+
+If the classes form distinct groups, some features may be useful for classification. However, visual separation alone does not establish model performance.
+
+## **8. Other useful Seaborn visualizations**
+
+### **A. Regression Plot –&#x20;**`sns.regplot()`
+
+A regression plot displays a scatter plot along with a fitted regression line.
+
+```
+df = sns.load_dataset("tips")sns.regplot(    data=df,    x="total_bill",    y="tip")plt.title("Regression Relationship")plt.show()
+```
+
+[Python by Examples: Visualizing Data with regplot in Seaborn | by MB20261 | Medium](https://images.openai.com/static-rsc-4/ziUlUMu9z4rVU60vbODcmP9Aluw_VsNLULeIBH0SWJdOKkVBh53SJfgz3lDPOMpwYOFR-7yKiJiIMAXNuqZlRFNEcBEVHHL4E2nCOovu7uUGNdO5NgZ1HDG7tC1jmJW4Aq9QT-0KhtkkpDw0QEPQwoUehfbuHgiLjXczw32rX9M?purpose=inline)
+
+[medium.com](https://medium.com/%40mb20261/python-by-examples-visualizing-data-with-regplot-in-seaborn-b570ec7ffe6b?utm_source=chatgpt.com)
+
+What does it show?
+
+- Dots represent actual observations.
+- The line represents a fitted linear relationship.
+- The shaded region usually represents a confidence interval around the estimated regression line.
+
+**ML connection:** It helps explore whether two numerical variables have an approximately linear relationship.
+
+Remember that `regplot()` is a visualization tool. It does not train or evaluate your final ML model.
+
+### **B. Joint Plot –&#x20;**`sns.jointplot()`
+
+A joint plot displays the relationship between two numerical variables along with their individual distributions.
+
+```
+sns.jointplot(    data=df,    x="total_bill",    y="tip",    kind="scatter")plt.show()
+```
+
+[Seaborn绘图 | Lawlite的博客](https://images.openai.com/static-rsc-4/h1nxKnp5tu8qBT2VWV_1u4o08CJEp0GjaopQPMAn9Rh9h8_trwJw6ls-lL1-xB2KDVMALwJgfxdRXa3ReTbCntj9XI9G3c3aUFAT1xSmjCjTylWPEOXoPvibVBEF8iXczNo2ScZIvdMk8b1a7UVGj7OZdGm8fkprXDeq3Dr4EwU?purpose=inline)
+
+[lawlite.me](https://lawlite.me/2017/06/14/Seaborn%E7%BB%98%E5%9B%BE/?utm_source=chatgpt.com)
+
+It combines:
+
+- A central scatter plot.
+- A distribution of the X variable.
+- A distribution of the Y variable.
+
+Other `kind` options include:
+
+- `"reg"` – regression relationship.
+- `"kde"` – density visualization.
+- `"hex"` – hexagonal bins.
+
+Useful when investigating two variables and their distributions together.
+
+### **C. Swarm Plot –&#x20;**`sns.swarmplot()`
+
+A swarm plot displays individual observations while trying to prevent points from overlapping.
+
+```
+sns.swarmplot(    data=df,    x="day",    y="total_bill")plt.show()
+```
+
+[Seaborn을 사용한 데이터 분포 시각화 — 데이터 사이언스 스쿨](https://images.openai.com/static-rsc-4/ia74Eh5wee0f1szdpgk5Bj3-FWKKRThZpt9LXpt3SG4AqCYnBiCqMubOj3eRkY1i2Xiqt_Z_Sj9u4vMFQyoy1NBbzFb3Rey4xpgblzCS1NEo34z_eeAJRX71MmhP4ro86ELO7hLfwaW13AYYb-O7Hw6i1f16DJfaZL5gQO89XiY?purpose=inline)
+
+[datascienceschool.net](https://datascienceschool.net/01%20python/05.04%20%EC%8B%9C%EB%B3%B8%EC%9D%84%20%EC%82%AC%EC%9A%A9%ED%95%9C%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%B6%84%ED%8F%AC%20%EC%8B%9C%EA%B0%81%ED%99%94.html?utm_source=chatgpt.com)
+
+It is useful for understanding individual data points across categories.
+
+For very large datasets, swarm plots can become crowded and computationally expensive.
+
+### **D. Strip Plot –&#x20;**`sns.stripplot()`
+
+A strip plot displays individual numerical observations across categories.
+
+```
+sns.stripplot(    data=df,    x="day",    y="total_bill",    jitter=True)plt.show()
+```
+
+`jitter=True` slightly spreads points horizontally to make overlapping observations easier to see.
+
+**Difference:**
+
+- Strip plot: individual points may overlap.
+- Swarm plot: attempts to arrange points so that they do not overlap.
+
+## **9. Seaborn styling and customization**
+
+Seaborn provides built-in themes that change the overall appearance of visualizations.
+
+### **A.&#x20;**`sns.set_theme()`
+
+```
+sns.set_theme(style="whitegrid")
+```
+
+Available styles include:
+
+| Style       | Appearance                       |
+| ----------- | -------------------------------- |
+| `darkgrid`  | Dark background with grid        |
+| `whitegrid` | White background with grid       |
+| `dark`      | Dark background                  |
+| `white`     | Plain white background           |
+| `ticks`     | White background with axis ticks |
+
+### **B. Color palettes**
+
+```
+sns.set_palette("husl")
+```
+
+Some popular palettes include:
+
+- `deep`
+- `muted`
+- `bright`
+- `pastel`
+- `dark`
+- `colorblind`
+- `husl`
+
+You can also specify a palette directly in a plot:
+
+```
+sns.countplot(    data=df,    x="day",    palette="Set2")plt.show()
+```
+
+### **C. Figure size**
+
+You can control graph dimensions using Matplotlib:
+
+```
+plt.figure(figsize=(10, 6))sns.scatterplot(    data=df,    x="total_bill",    y="tip")plt.show()
+```
+
+`figsize=(10, 6)` means a figure width of 10 inches and height of 6 inches.
+
+## **10. Working with Pandas DataFrames**
+
+One major advantage of Seaborn is that it works naturally with Pandas.
+
+Consider this dataset:
+
+```
+import pandas as pdimport seaborn as snsimport matplotlib.pyplot as pltdata = {    "Age": [22, 25, 28, 32, 35, 40, 45, 30],    "Spending": [2000, 3500, 4000, 5000,                 6000, 7500, 9000, 4500],    "Purchases": [2, 3, 4, 5, 6, 8, 10, 5],    "City": ["Hyderabad", "Chennai", "Bangalore",             "Hyderabad", "Chennai", "Bangalore",             "Hyderabad", "Chennai"]}df = pd.DataFrame(data)
+```
+
+Visualize the relationship between age and spending:
+
+```
+sns.scatterplot(    data=df,    x="Age",    y="Spending",    hue="City")plt.title("Customer Age vs Spending")plt.show()
+```
+
+Compare average spending across cities:
+
+```
+sns.barplot(    data=df,    x="City",    y="Spending",    errorbar=None)plt.title("Average Spending by City")plt.show()
+```
+
+Check the numerical correlation:
+
+```
+correlation = df.select_dtypes(    include="number").corr()sns.heatmap(    correlation,    annot=True,    cmap="coolwarm")plt.show()
+```
+
+Notice that Seaborn can directly understand column names. You don't need to manually extract every column into separate lists.
+
+## **11. How Seaborn works internally**
+
+Understanding the internal process is useful when you need to debug visualizations or customize them.
+
+Seaborn is a high-level visualization library built on top of Matplotlib.
+
+A simplified execution flow is:
+
+**Pandas DataFrame / NumPy arrays**
+
+Source data
+
+**Seaborn function**
+
+Example: sns.scatterplot()
+
+**Data interpretation and statistical computation**
+
+Grouping, aggregation, density estimation, etc., depending on the plot
+
+**Matplotlib Figure and Axes**
+
+Seaborn creates and configures graphical objects
+
+**Rendering backend**
+
+Displays or saves the final graph
+
+Let's understand each stage.
+
+**Stage 1: Data input**
+
+Seaborn receives data from sources such as:
+
+- Pandas DataFrames.
+- NumPy arrays.
+- Python lists.
+
+**Stage 2: Data interpretation**
+
+Seaborn identifies the columns or variables you specify.
+
+For example:
+
+```
+sns.scatterplot(    data=df,    x="Age",    y="Spending",    hue="City")
+```
+
+It identifies:
+
+- `Age` as the X variable.
+- `Spending` as the Y variable.
+- `City` as the grouping variable.
+
+**Stage 3: Statistical processing**
+
+Depending on the plot, Seaborn may perform computations.
+
+Examples:
+
+- `barplot()` calculates a summary statistic, mean by default.
+- `countplot()` calculates category counts.
+- `histplot()` calculates bin frequencies.
+- `kdeplot()` estimates a probability density.
+- `heatmap()` displays a supplied two-dimensional numerical matrix.
+
+Not every Seaborn plot performs statistical estimation. A scatter plot, for example, can simply display the supplied observations.
+
+**Stage 4: Matplotlib integration**
+
+Seaborn creates or modifies Matplotlib graphical objects such as:
+
+- Figure – the complete drawing area.
+- Axes – the individual plotting area.
+- Artists – visual objects such as lines, markers, text and rectangles.
+
+This is why you can use Matplotlib commands after Seaborn commands:
+
+```
+sns.scatterplot(data=df, x="Age", y="Spending")plt.title("Age vs Spending")plt.xlabel("Customer Age")plt.ylabel("Monthly Spending")plt.show()
+```
+
+**Stage 5: Rendering**
+
+Matplotlib's rendering backend converts the graphical objects into visible output or an image file.
+
+## **12. Seaborn in the Machine Learning workflow**
+
+Seaborn is particularly valuable during Exploratory Data Analysis.
+
+Consider a customer purchase prediction project.
+
+You have a dataset containing:
+
+- Age
+- Monthly income
+- Monthly spending
+- Number of purchases
+- Customer membership
+- Purchased (Yes/No)
+
+You can use Seaborn to investigate the dataset before training a model.
+
+| ML task                      | Seaborn function | Purpose                            |
+| ---------------------------- | ---------------- | ---------------------------------- |
+| Feature relationship         | `scatterplot()`  | Explore relationships              |
+| Feature distribution         | `histplot()`     | Understand numerical distributions |
+| Outlier detection            | `boxplot()`      | Identify potential outliers        |
+| Class distribution           | `countplot()`    | Check class balance                |
+| Correlation analysis         | `heatmap()`      | Explore numerical correlations     |
+| Multiple feature comparisons | `pairplot()`     | Explore feature combinations       |
+| Category comparison          | `barplot()`      | Compare numerical statistics       |
+| Regression relationship      | `regplot()`      | Explore linear trends              |
+
+**Important:** Seaborn helps you understand the data. It does not automatically clean your dataset, select the best features, train a model, or guarantee good predictions.
+
+## **13. Common mistakes when using Seaborn**
+
+**1. Using&#x20;**`barplot()`**&#x20;when you need counts**
+
+Incorrect choice:
+
+```
+sns.barplot(data=df, x="City")
+```
+
+For category frequencies, use:
+
+```
+sns.countplot(data=df, x="City")
+```
+
+**2. Forgetting to provide the DataFrame**
+
+```
+sns.scatterplot(data=df, x="Age", y="Spending")
+```
+
+Make sure the column names exist in `df`.
+
+**3. Applying correlation to categorical text columns**
+
+```
+df.corr()
+```
+
+Correlation calculations require suitable numerical data. Select numerical columns when necessary:
+
+```
+numeric_df = df.select_dtypes(include="number")correlation = numeric_df.corr()
+```
+
+**4. Assuming correlation means causation**
+
+Two variables may move together without one causing the other.
+
+**5. Using&#x20;**`pairplot()`**&#x20;on very large datasets**
+
+Pair plots can generate many graphs and become slow or difficult to interpret. Select a smaller number of useful features.
+
+**6. Treating outliers as errors automatically**
+
+Investigate unusual observations before removing them. They may contain important information.
+
+# **14. Practical assignment – Customer Behaviour Analysis using Seaborn**
+
+Practical ML developer exercise
+
+Your task is to build a data visualization and analysis system for an e-commerce company.
+
+The company wants to understand customer behaviour before developing a model that predicts whether a customer will purchase a product.
+
+### **Problem statement**
+
+You are given customer information containing age, spending, purchases and purchase status.
+
+Your responsibility is to explore the data, identify patterns and communicate useful findings through Seaborn visualizations.
+
+### **Step 1: Create the dataset**
+
+Use this dataset:
+
+```
+import pandas as pdimport numpy as npimport seaborn as snsimport matplotlib.pyplot as pltdata = {    "Customer_ID": [101, 102, 103, 104, 105,                    106, 107, 108, 109, 110,                    111, 112, 113, 114, 115],    "Age": [22, 25, 28, 32, 35, 40, 45, 30,            27, 38, 24, 42, 31, 36, 29],    "Monthly_Income": [18000, 25000, 30000, 40000,                       45000, 55000, 65000, 35000,                       28000, 60000, 22000, 70000,                       42000, 50000, 32000],    "Monthly_Spending": [2000, 3500, 4000, 5000,                         6000, 7500, 9000, 4500,                         3000, 8000, 2500, 9500,                         5200, 6500, 4200],    "Purchases": [2, 3, 4, 5, 6, 8, 10, 5,
+```
+
+### **Step 2: Visualization requirements**
+
+Complete all the following tasks.
+
+**Assignment checklist**
+
+0/10 completed
+
+**1. Histogram**
+
+Create a histogram for Monthly_Income. Use KDE and explain the distribution.
+
+**2. Scatter plot**
+
+Visualize Age against Monthly_Spending. Identify the relationship.
+
+**3. Count plot**
+
+Count customers who purchased and did not purchase.
+
+**4. Bar plot**
+
+Compare average Monthly_Spending across cities.
+
+**5. Box plot**
+
+Visualize Monthly_Spending and identify potential outliers.
+
+**6. Violin plot**
+
+Compare Monthly_Spending distributions across cities.
+
+**7. Heatmap**
+
+Create a correlation heatmap for numerical columns.
+
+**8. Pair plot**
+
+Compare Age, Monthly_Income and Monthly_Spending using Purchased as hue.
+
+**9. Regression plot**
+
+Explore the relationship between Monthly_Income and Monthly_Spending.
+
+**10. Customized visualization**
+
+Create a professional graph using a suitable theme, title, axis labels and palette.
+
+### **Step 3: Analysis questions**
+
+After creating the graphs, answer these questions:
+
+1. Does monthly income appear to have a relationship with monthly spending?
+2. Which city has the highest average spending?
+3. Is the purchase dataset balanced or imbalanced?
+4. Are there any potential outliers in monthly spending?
+5. Which numerical features have the strongest positive correlation?
+6. Can you visually identify differences between customers who purchased and those who did not?
+7. Which features might be useful for predicting purchase behaviour? Explain your reasoning.
+
+### **Step 4: Developer challenge**
+
+Create a single dashboard-style figure containing four visualizations:
+
+- Monthly income distribution.
+- Age versus monthly spending, colored by purchase status.
+- Purchase counts.
+- Numerical feature correlation heatmap.
+
+Use Matplotlib subplots and Seaborn functions together.
+
+Your final output should be a clean, readable figure suitable for presenting your analysis.
+
+### **Evaluation criteria**
+
+| Evaluation area                  | Marks   |
+| -------------------------------- | ------- |
+| Correct use of Seaborn functions | 25      |
+| Visualization accuracy           | 20      |
+| Customization and presentation   | 15      |
+| Data interpretation              | 20      |
+| Developer challenge              | 20      |
+| **Total**                        | **100** |
+
+Try to implement the assignment yourself before looking for solutions. The ability to explain what a graph tells you is just as important as knowing how to create it.
+
+## **15. Quick revision – Important Seaborn functions**
+
+| Function            | Main purpose                                           |
+| ------------------- | ------------------------------------------------------ |
+| `sns.scatterplot()` | Relationship between two variables                     |
+| `sns.lineplot()`    | Trends                                                 |
+| `sns.barplot()`     | Numerical summary by category                          |
+| `sns.countplot()`   | Category counts                                        |
+| `sns.histplot()`    | Numerical distribution                                 |
+| `sns.boxplot()`     | Quartiles and potential outliers                       |
+| `sns.violinplot()`  | Distribution shape                                     |
+| `sns.heatmap()`     | Color-based numerical matrix                           |
+| `sns.pairplot()`    | Multiple variable relationships                        |
+| `sns.kdeplot()`     | Estimated density                                      |
+| `sns.regplot()`     | Scatter plot with regression line                      |
+| `sns.jointplot()`   | Relationship and marginal distributions                |
+| `sns.swarmplot()`   | Individual observations without overlap where possible |
+| `sns.stripplot()`   | Individual observations across categories              |
+| `sns.set_theme()`   | Visualization styling                                  |
+
+**The most important concept to remember:** Seaborn is a statistical data visualization library that makes it easier to explore, understand and communicate patterns in datasets. In ML development, it is especially useful before model training, when you need to understand your data and make informed decisions.
