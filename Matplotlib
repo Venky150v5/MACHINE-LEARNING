@@ -1,0 +1,1068 @@
+# **Matplotlib for Machine Learning**
+
+Matplotlib is a Python library used to create graphs, charts, and visual representations of data.
+
+In Machine Learning, collecting and cleaning data is not enough. Before training a model, we need to understand the data.
+
+For example, imagine an e-commerce company has collected information about customer purchases:
+
+- How many products do customers purchase?
+- Which products generate the highest sales?
+- Are sales increasing or decreasing?
+- Is there a relationship between customer age and spending?
+- Are there unusual values in the dataset?
+
+Looking at hundreds or thousands of numerical records makes it difficult to identify patterns.
+
+Matplotlib helps us convert numerical information into visual representations so that patterns, trends, relationships, and unusual observations become easier to understand.
+
+[Data Visualization for R Users: ggplot2 vs. matplotlib/Seaborn – datanovia](https://images.openai.com/static-rsc-4/kGQv7gT1X2sSQ90pVb0KBVzzziEYNfA1uLUmaPcIw6whrVD0fWkdLP1CgN_iE6Pec2Ph1w3AvahyaMpB_QPEEtnQWKZzUI2ClnTnzI8M8ednuvUTUJ9AlrTwDi5bWQY-D9TEEQ0Cno1cT32qe6sC3EexDTuFfMRtp7-8AuAcgNM?purpose=inline)
+
+[Day 32 — Data Visualization Day 3: Line & Bar Charts in Matplotlib | by Ratnesh | Medium](https://images.openai.com/static-rsc-4/Cw1RLwLk7lNlXyU3gctL9bG26Xz5NxS6hEkW6FkLeZe-O8Pz6kgirVUikjPysVsCsQGkdfFjztd-62aZF7gXkjLOIcTgN8ABwA7R4qy8rd8lBQsECncUeXjhchnYS4ggzoMPYqvT3QznKtEyyk6OcpTmFsEKI-4zN48OH9sEB3g?purpose=inline)
+
+[matplotlib](https://images.openai.com/static-rsc-4/t3VF1L_AIXsnFl_IqWXUG3HJPgPee6sGGI6vg-YO07zLKW4kbIEkAQ9B2-aLDATD3cW9La3MslR8vJf1rjCGg8Zh18BFscCFMOY0zklqtVJCbEjdDr3Boa3Ci4LIQmoH21T8lOh0wYpZsSvfYUA6uW9wgmQt0i7hISEq1ORd3dc?purpose=inline)
+
+9
+
+# **1. What is Matplotlib?**
+
+**Matplotlib is an open-source Python data visualization library used to create static, animated, and interactive visualizations.**
+
+It is widely used in:
+
+- Data analysis.
+- Exploratory Data Analysis (EDA).
+- Machine Learning.
+- Scientific computing.
+- Statistical analysis.
+- Research and reporting.
+
+Its main plotting interface is called `pyplot`, which is available through the `matplotlib.pyplot` module.
+
+```
+import matplotlib.pyplot as plt
+```
+
+Here:
+
+- `matplotlib` is the library.
+- `pyplot` provides functions for creating and controlling plots.
+- `plt` is the conventional alias.
+
+## **Why do we need Matplotlib in Machine Learning?**
+
+Suppose you have collected the following monthly sales:
+
+```
+sales = [10000, 15000, 12000, 20000, 25000, 30000]
+```
+
+You can understand the values by reading them, but a graph makes the trend much easier to recognize.
+
+A line chart can show how sales change over time.
+
+Similarly, when building an ML model, visualizations help us understand:
+
+- Data distributions.
+- Relationships between features.
+- Outliers.
+- Class imbalance.
+- Training performance.
+- Prediction errors.
+
+**Important:** Matplotlib does not train ML models. It helps us visualize and understand the data and results produced by our analysis or models.
+
+# **2. Installing and importing Matplotlib**
+
+Install it using:
+
+```
+pip install matplotlib
+```
+
+Import the plotting module:
+
+```
+import matplotlib.pyplot as plt
+```
+
+You can verify the version:
+
+```
+import matplotlibprint(matplotlib.__version__)
+```
+
+You will commonly see Matplotlib used alongside NumPy and Pandas:
+
+```
+import numpy as npimport pandas as pdimport matplotlib.pyplot as plt
+```
+
+# **3. Understanding the basic structure of a plot**
+
+Before learning individual graph types, understand the components of a Matplotlib graph.
+
+[Introduction to Matplotlib - GeeksforGeeks](https://images.openai.com/static-rsc-4/ld3_LyBXaE3rtDG0YFxGaLSfqRLb4HnK326OBZ3DqFlRNFHU9dLOn1J3HqYXfLsH3Il10KPCdj5ADIquZ5y99ufeK7FaQeH8VoyZdphTP1mM_ILs27kmuGOM2kmiO_X4jlEQdLDKxO5CjFtvxBYRfv_vuvJwk1CSUDP9Xi1a65E?purpose=inline)
+
+[geeksforgeeks.org](https://www.geeksforgeeks.org/python/python-introduction-matplotlib/?utm_source=chatgpt.com)
+
+| Component | Meaning                                          |
+| --------- | ------------------------------------------------ |
+| Figure    | The complete canvas containing the visualization |
+| Axes      | The actual plotting area                         |
+| X-axis    | Horizontal axis                                  |
+| Y-axis    | Vertical axis                                    |
+| Title     | Describes the graph                              |
+| X-label   | Describes the horizontal axis                    |
+| Y-label   | Describes the vertical axis                      |
+| Legend    | Identifies plotted data series                   |
+| Grid      | Reference lines that help read values            |
+| Markers   | Symbols representing individual data points      |
+| Line      | Connects data points                             |
+
+### **Figure vs Axes**
+
+These are two important technical terms.
+
+**Figure:** The entire visual canvas.
+
+**Axes:** The region inside the figure where actual data is plotted.
+
+One figure can contain multiple Axes objects.
+
+For example, a single figure might contain:
+
+- One graph showing sales.
+- Another graph showing profit.
+- Another graph showing customer growth.
+
+This distinction becomes important when building dashboards or multi-chart visualizations.
+
+# **4. Your first Matplotlib program**
+
+Let's create a simple line graph.
+
+```
+import matplotlib.pyplot as pltmonths = [1, 2, 3, 4, 5]sales = [10000, 15000, 12000, 20000, 25000]plt.plot(months, sales)plt.title("Monthly Sales")plt.xlabel("Month")plt.ylabel("Sales")plt.show()
+```
+
+Explanation:
+
+**Step 1: Import Matplotlib**
+
+```
+import matplotlib.pyplot as plt
+```
+
+Imports the plotting functionality.
+
+**Step 2: Prepare data**
+
+```
+months = [1, 2, 3, 4, 5]sales = [10000, 15000, 12000, 20000, 25000]
+```
+
+These represent the X and Y coordinates.
+
+**Step 3: Create the graph**
+
+```
+plt.plot(months, sales)
+```
+
+Creates a line plot using the supplied X and Y values.
+
+**Step 4: Add a title**
+
+```
+plt.title("Monthly Sales")
+```
+
+**Step 5: Add axis labels**
+
+```
+plt.xlabel("Month")plt.ylabel("Sales")
+```
+
+**Step 6: Display the graph**
+
+```
+plt.show()
+```
+
+`show()` displays the completed figure in supported Python environments.
+
+# **5. Line chart —&#x20;**`plot()`
+
+Important for ML
+
+A line chart represents data points connected by lines.
+
+It is especially useful for:
+
+- Showing changes over time.
+- Observing trends.
+- Comparing continuous measurements.
+- Visualizing training and validation loss.
+- Monitoring model performance across iterations.
+
+Example:
+
+```
+import matplotlib.pyplot as pltdays = [1, 2, 3, 4, 5, 6, 7]temperature = [25, 27, 26, 30, 32, 29, 31]plt.plot(days, temperature)plt.title("Weekly Temperature")plt.xlabel("Day")plt.ylabel("Temperature")plt.show()
+```
+
+### **Customizing a line chart**
+
+```
+plt.plot(    days,    temperature,    color="blue",    linestyle="--",    linewidth=2,    marker="o",    markersize=6)
+```
+
+Understand the parameters:
+
+| Parameter    | Purpose                   |
+| ------------ | ------------------------- |
+| `color`      | Line color                |
+| `linestyle`  | Line appearance           |
+| `linewidth`  | Line thickness            |
+| `marker`     | Symbol at each data point |
+| `markersize` | Marker size               |
+
+Common line styles:
+
+- `"-"` — solid line.
+- `"--"` — dashed line.
+- `":"` — dotted line.
+- `"-."` — dash-dot line.
+
+### **Plotting multiple lines**
+
+Suppose you want to compare sales of two products.
+
+```
+months = [1, 2, 3, 4, 5]product_a = [10000, 15000, 18000, 20000, 25000]product_b = [8000, 12000, 14000, 17000, 22000]plt.plot(months, product_a, label="Product A")plt.plot(months, product_b, label="Product B")plt.title("Product Sales Comparison")plt.xlabel("Month")plt.ylabel("Sales")plt.legend()plt.grid(True)plt.show()
+```
+
+`legend()` identifies which line belongs to which product.
+
+`grid(True)` adds reference lines to make values easier to read.
+
+# **6. Bar chart —&#x20;**`bar()`
+
+A bar chart represents categorical data using rectangular bars.
+
+It is useful for comparing quantities between different categories.
+
+Examples:
+
+- Sales by product.
+- Number of customers by city.
+- Revenue by department.
+- Model accuracy by algorithm.
+
+[Analyzing Sales Data and Building a Sales Dashboard | by Rashmi, CBAP | Medium](https://images.openai.com/static-rsc-4/Ns7QmXODsybu13qTIcdS-CHR3AUX-r87fTlw0s0rDKewcDjZ9fcehRSd5RZyn_AP59UYySbuBuTjp_bFbk9S4970sqIAXZbtkWYWvaWJNyMrwxlEYBYOHlYgFWCCEneQJg-tKNfKwoPYk0b6N-LLiw5_mq8tQ3cAyKlRxGrTtbA?purpose=inline)
+
+[medium.com](https://medium.com/%40rashmilis1/analyzing-sales-data-and-building-a-sales-dashboard-a8ef5a5f31eb?utm_source=chatgpt.com)
+
+Example:
+
+```
+import matplotlib.pyplot as pltproducts = ["Laptop", "Mobile", "Tablet", "Watch"]sales = [50, 80, 40, 60]plt.bar(products, sales)plt.title("Product Sales")plt.xlabel("Products")plt.ylabel("Units Sold")plt.show()
+```
+
+### **Customizing bar charts**
+
+```
+plt.bar(    products,    sales,    width=0.6,    edgecolor="black")
+```
+
+- `width` controls bar width.
+- `edgecolor` controls the border color.
+
+### **Horizontal bar chart**
+
+Use `barh()` to create horizontal bars.
+
+```
+plt.barh(products, sales)plt.title("Product Sales")plt.xlabel("Units Sold")plt.ylabel("Products")plt.show()
+```
+
+### **Comparing two categories**
+
+You can also create grouped bars:
+
+```
+import numpy as npimport matplotlib.pyplot as pltproducts = ["Laptop", "Mobile", "Tablet"]sales_2025 = [50, 80, 40]sales_2026 = [65, 90, 55]x = np.arange(len(products))width = 0.35plt.bar(x - width/2, sales_2025, width, label="2025")plt.bar(x + width/2, sales_2026, width, label="2026")plt.xticks(x, products)plt.legend()plt.title("Sales Comparison")plt.ylabel("Units Sold")plt.show()
+```
+
+This is useful for comparing multiple measurements across the same categories.
+
+# **7. Histogram —&#x20;**`hist()`
+
+Very important for EDA
+
+A histogram displays the distribution of numerical data.
+
+Unlike a bar chart, which usually compares separate categories, a histogram groups continuous numerical values into intervals called **bins**.
+
+For example, suppose you have the ages of 100 customers.
+
+You want to understand:
+
+- How many customers are aged 20–30?
+- How many are aged 30–40?
+- Where are most customers concentrated?
+- Is the distribution symmetric or skewed?
+
+A histogram helps answer these questions.
+
+[Unlocking Insights: Predicting Term Deposit Subscriptions with Bank Marketing Data | by Lisa Vicente | Medium](https://images.openai.com/static-rsc-4/Hwu611KaLD-tkv8xADiXRSk8kZcotSL7TyLx3ypqNt0KKPIzN4c5rN6liMk5Swtf_f_rLCC7RcReNvdIXLDttswpsW3-7wTuwa_08MSiEDc1TykxyjiX3z4uiLbIsOVAz-hlL5OvSF5YD6WVB60HJ72qkwy70wD-2mDPVDbXpQM?purpose=inline)
+
+[medium.com](https://medium.com/%40lisamvicentea_72572/unlocking-insights-predicting-term-deposit-subscriptions-with-bank-marketing-data-99145c62afdc?utm_source=chatgpt.com)
+
+Example:
+
+```
+import matplotlib.pyplot as pltages = [    20, 22, 25, 28, 30,    32, 35, 35, 38, 40,    42, 45, 45, 48, 50]plt.hist(ages, bins=5)plt.title("Customer Age Distribution")plt.xlabel("Age")plt.ylabel("Frequency")plt.show()
+```
+
+### **What are bins?**
+
+Bins are intervals into which numerical values are grouped.
+
+Suppose your age values range from 20 to 50 and you choose five bins.
+
+The histogram divides that range into five intervals and counts the number of observations in each interval.
+
+### **Changing the number of bins**
+
+```
+plt.hist(ages, bins=10)
+```
+
+More bins give a more detailed view, but too many bins can make the distribution noisy.
+
+Fewer bins produce a broader summary.
+
+### **Why is a histogram important in ML?**
+
+Before training a model, you may need to understand the distribution of features.
+
+For example:
+
+- Is customer income heavily skewed?
+- Are most house prices concentrated in a particular range?
+- Are sensor measurements normally distributed?
+- Does a numerical feature contain extreme values?
+
+A histogram is one of the easiest ways to investigate these questions.
+
+# **8. Scatter plot —&#x20;**`scatter()`
+
+Very important for ML
+
+A scatter plot displays the relationship between two numerical variables.
+
+Each dot represents one observation.
+
+For example, suppose you want to investigate whether house area is related to house price.
+
+[Julius AI | Excel, Slides, Tasks with AI | What Is Regression Analysis in Statistics?](https://images.openai.com/static-rsc-4/AVCNF0wjS5_bbYx90AjlY-nIhxmkhiAhtl4MecjdbWmK01il5ja1R52RXmmXhzdr4B4a0C0__93N4jPvDjfZEMFCzywuCkj10D3tKlm9b-imy5Fjtqf6V1ly6T8oUzuFUktvmrcmCnHjOOJyBvJsFZszXIAKTsjy697bpkZXZvs?purpose=inline)
+
+[julius.ai](https://julius.ai/articles/regression-analysis-in-statistics?utm_source=chatgpt.com)
+
+Example:
+
+```
+import matplotlib.pyplot as pltarea = [500, 600, 700, 800, 900, 1000]price = [25, 30, 35, 40, 45, 50]plt.scatter(area, price)plt.title("House Area vs Price")plt.xlabel("Area in Square Feet")plt.ylabel("Price in Lakhs")plt.show()
+```
+
+### **Understanding the relationship**
+
+A scatter plot can reveal different patterns.
+
+[Determine the type of linear correlation between the variables sh... | Study Prep in Pearson+](https://images.openai.com/static-rsc-4/K4FxqVjkcc0b80Dd_PSroQZp3qTxUnFiHkmSKmIBMqHYPmbXq9yeJgJMePC5-c4QJwv4QW0egX9IoviJuMzEAKHl73k9e0L4cpe6YubAmwpMFWuhj58lDf_EZbgn7dBVHExq0UUrQpkogBzLRMT-s310yyZDRjaVWl3As91LZi0?purpose=inline)
+
+**Positive correlation**
+
+As X increases, Y tends to increase.
+
+[9  Linear Regression Foundations – STAT 500 | Applied Statistics](https://images.openai.com/static-rsc-4/fosYO9XdXMdjn7JZj0hv0EsdGz5e9d0TgwIY0eDJprJpBjmNmGJzGg2oRzeB9k_3_xQ7oghaKRg0OmilYGK4GomdDETlkFvUWVPuiE5n9g5teYHYG6wmN6XLk0Fm0RGBm6Xn3VIrQ4MD1Z1SsZAaXpEd5giBOXKyy6RKPc9urDo?purpose=inline)
+
+**Negative correlation**
+
+As X increases, Y tends to decrease.
+
+[How to interpret scatterplots 📉 | sebhastian](https://images.openai.com/static-rsc-4/jfwXgopppQjptpohTJvfGb0fdzOT8_jSv7E2bA2muQiZhDBGxx_1WOkxlxPvcc4M7G6fPt3sjK2emltaYfBdtEwXmtd_TtRiL-4ed11S_mMUnylMvyud1F38mtj1rjrdWgdOEcQZVfXcdJ8DjbLByaHGpbbm1ivk4vLErTPJeXA?purpose=inline)
+
+**No clear correlation**
+
+No obvious linear relationship.
+
+[Data Visualization Guide: Histograms, Box Plots & Scatter Plots for Exploratory Analysis - Interactive | Michael Brenndoerfer | Michael Brenndoerfer](https://images.openai.com/static-rsc-4/IBQ55R3Z5dQ7-sswTaQvhFto-FoR7vfAEA4Ech1k0QLO2XKLMlL3Do_vik8ZbDtI6kQU-PgzKxT2HgcmbpxwJTtXDoq_WDOvGy4HwCzh9NxljToPSjhTLarD2Huz_lDCA0cPNRvzfJIYMiJ5QUfpb7xMonV4pPL0Zq2PDkGX67w?purpose=inline)
+
+**Nonlinear relationship**
+
+The relationship follows a curved pattern.
+
+### **Customizing scatter plots**
+
+```
+plt.scatter(    area,    price,    color="red",    marker="o",    s=100,    alpha=0.7)
+```
+
+- `s` controls marker area.
+- `alpha` controls transparency.
+- `marker` controls marker shape.
+
+**ML connection:** Scatter plots are useful for identifying relationships between features and targets, examining clusters, and detecting unusual observations.
+
+Remember: correlation does not automatically mean causation. Two variables moving together does not prove that one causes the other.
+
+# **9. Pie chart —&#x20;**`pie()`
+
+A pie chart represents how a total is divided among categories.
+
+For example, suppose a company's revenue is distributed across four products.
+
+[Matplotlib Basics — Python for Science / Basics 0.1 documentation](https://images.openai.com/static-rsc-4/f6GyLWKzIeCMQ7n0Twf1eehDH754tAXRYIuOCTEkpK8cedoC35Zes8gYl90LlvkMLqHpnpINKLUrp08jHi9xEKwx641hr2Xl1SgB1aBdu5Uu_d7uoAOEwkndkChUJDYPVWYUo-fUPlYgBwt1MgVAsIFs1WxHohfMaO9pglpnMnc?purpose=inline)
+
+[iogs-lense-training.github.io](https://iogs-lense-training.github.io/python-for-science/contents/matplotlib_basics.html?utm_source=chatgpt.com)
+
+Example:
+
+```
+import matplotlib.pyplot as pltproducts = ["Laptop", "Mobile", "Tablet", "Watch"]revenue = [40, 30, 20, 10]plt.pie(    revenue,    labels=products,    autopct="%1.1f%%")plt.title("Revenue Distribution")plt.show()
+```
+
+### **Important parameters**
+
+| Parameter    | Purpose                    |
+| ------------ | -------------------------- |
+| `labels`     | Names of categories        |
+| `autopct`    | Displays percentages       |
+| `explode`    | Separates selected slices  |
+| `startangle` | Rotates the starting angle |
+| `shadow`     | Adds a shadow              |
+
+Example with an exploded slice:
+
+```
+plt.pie(    revenue,    labels=products,    autopct="%1.1f%%",    explode=[0.1, 0, 0, 0],    startangle=90)plt.show()
+```
+
+**Practical note:** Pie charts work best when there are a small number of categories that form a meaningful whole. Bar charts are often clearer for precise comparisons.
+
+# **10. Box plot —&#x20;**`boxplot()`
+
+A box plot is used to understand the distribution of numerical data and identify potential outliers.
+
+It summarizes data using five important statistical values:
+
+1. Minimum non-outlier value.
+2. First quartile (Q1).
+3. Median (Q2).
+4. Third quartile (Q3).
+5. Maximum non-outlier value.
+
+[The Evolution of a ggplot (Ep. 1) - Cédric Scherer](https://images.openai.com/static-rsc-4/ZclQqWxOGXMMZ5Jat3nJ_xeI7fTJkgAIzgOHap_CiiRxDoD2HgXPio4clcqrxpXMatQp9KPhEVsGv_6T11OnCCkEz2QwLokj0wgYnhTAqyCvBghL4vVBvB4RLhPKZVb6fHqOOjgjtspVaJPS4vgaV8gxVun0lYwttz1hKe_neGY?purpose=inline)
+
+[cedricscherer.com](https://www.cedricscherer.com/2019/05/17/the-evolution-of-a-ggplot-ep.-1/?utm_source=chatgpt.com)
+
+Example:
+
+```
+import matplotlib.pyplot as pltsalaries = [    20000, 25000, 28000, 30000,    32000, 35000, 40000, 45000,    50000, 150000]plt.boxplot(salaries)plt.title("Salary Distribution")plt.ylabel("Salary")plt.show()
+```
+
+### **Understanding the interquartile range**
+
+\\[ IQR=Q3-Q1 \\]
+
+The common box-plot rule flags observations as potential outliers when:
+
+\\[ x < Q1-1.5(IQR) \\]
+
+or
+
+\\[ x > Q3+1.5(IQR) \\]
+
+These are statistical flags, not proof that a value is erroneous.
+
+For example, a salary of 150,000 might be unusual compared with other employees but could still be genuine.
+
+**ML connection:** Box plots help identify unusual numerical observations and compare distributions across categories.
+
+# **11. Subplots — multiple graphs in one figure**
+
+Sometimes you need to display multiple visualizations together.
+
+Matplotlib provides `subplots()`.
+
+Example:
+
+```
+import matplotlib.pyplot as pltmonths = [1, 2, 3, 4, 5]sales = [10000, 15000, 12000, 20000, 25000]profit = [2000, 3000, 2500, 4500, 6000]fig, axes = plt.subplots(1, 2, figsize=(12, 4))axes[0].plot(months, sales)axes[0].set_title("Monthly Sales")axes[0].set_xlabel("Month")axes[0].set_ylabel("Sales")axes[1].bar(months, profit)axes[1].set_title("Monthly Profit")axes[1].set_xlabel("Month")axes[1].set_ylabel("Profit")plt.tight_layout()plt.show()
+```
+
+Let's understand the important parts.
+
+```
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+```
+
+- `fig` represents the complete figure.
+- `axes` contains the two individual plotting areas.
+- `1` means one row.
+- `2` means two columns.
+- `figsize` specifies the figure size in inches.
+
+When using the object-oriented interface, you generally call:
+
+- `axes[0].plot()`
+- `axes[0].set_title()`
+- `axes[1].bar()`
+
+instead of using the global `plt` plotting methods.
+
+This approach is especially useful for more complex visualizations.
+
+# **12. Customizing plots**
+
+A graph should communicate information clearly. Matplotlib provides several functions to improve readability.
+
+### **A. Title and axis labels**
+
+```
+plt.title("Monthly Sales")plt.xlabel("Month")plt.ylabel("Revenue")
+```
+
+### **B. Grid**
+
+```
+plt.grid(True)
+```
+
+### **C. Legend**
+
+```
+plt.plot([1, 2, 3], [10, 20, 30], label="Sales")plt.legend()
+```
+
+### **D. Axis limits**
+
+```
+plt.xlim(0, 10)plt.ylim(0, 100)
+```
+
+### **E. Tick labels**
+
+```
+plt.xticks([1, 2, 3, 4], ["Jan", "Feb", "Mar", "Apr"])
+```
+
+### **F. Figure size**
+
+```
+plt.figure(figsize=(10, 5))
+```
+
+### **G. Saving graphs**
+
+```
+plt.savefig(    "sales_chart.png",    dpi=300,    bbox_inches="tight")
+```
+
+- `dpi=300` controls image resolution.
+- `bbox_inches="tight"` helps remove unnecessary surrounding whitespace.
+
+Call `savefig()` before `show()` when using plotting environments where showing the figure may close or clear it.
+
+# **13. Working with Pandas and NumPy data**
+
+In actual data science and ML projects, you rarely create every graph using manually written Python lists.
+
+Usually, you load data using Pandas, process it, and then visualize it using Matplotlib.
+
+Let's see how these libraries work together.
+
+```
+import pandas as pdimport matplotlib.pyplot as pltdata = {    "Month": ["Jan", "Feb", "Mar", "Apr", "May"],    "Sales": [10000, 15000, 12000, 20000, 25000],    "Profit": [2000, 3000, 2500, 4500, 6000]}df = pd.DataFrame(data)plt.plot(df["Month"], df["Sales"], marker="o")plt.title("Monthly Sales Analysis")plt.xlabel("Month")plt.ylabel("Sales")plt.grid(True)plt.show()
+```
+
+Here is what happens:
+
+1. Pandas creates a DataFrame.
+2. We select the Month and Sales columns.
+3. Matplotlib receives those values.
+4. Matplotlib creates the line chart.
+
+### **Visualizing grouped data**
+
+Suppose you want to compare average sales across cities.
+
+```
+import pandas as pdimport matplotlib.pyplot as pltdf = pd.DataFrame({    "City": [        "Hyderabad", "Chennai", "Hyderabad",        "Bangalore", "Chennai", "Bangalore"    ],    "Sales": [10000, 15000, 20000, 12000, 18000, 25000]})city_sales = df.groupby("City")["Sales"].mean()plt.bar(city_sales.index, city_sales.values)plt.title("Average Sales by City")plt.xlabel("City")plt.ylabel("Average Sales")plt.show()
+```
+
+This is a common EDA workflow: use Pandas to calculate the required statistics and Matplotlib to visualize the results.
+
+# **14. Visualizing correlations using Matplotlib**
+
+In ML, we often want to understand how numerical features relate to each other.
+
+A correlation matrix represents the correlation between multiple numerical variables.
+
+For example:
+
+```
+import pandas as pddf = pd.DataFrame({    "Age": [20, 25, 30, 35, 40],    "Salary": [20000, 25000, 35000, 40000, 50000],    "Experience": [1, 2, 5, 7, 10]})correlation = df.corr()print(correlation)
+```
+
+`corr()` calculates pairwise correlations between numerical columns.
+
+We can visualize this matrix using Matplotlib's `imshow()`.
+
+```
+import matplotlib.pyplot as pltplt.imshow(correlation, cmap="coolwarm")plt.colorbar()plt.xticks(range(len(correlation.columns)), correlation.columns)plt.yticks(range(len(correlation.columns)), correlation.columns)plt.title("Feature Correlation Matrix")plt.show()
+```
+
+### **Understanding&#x20;**`imshow()`
+
+`imshow()` displays a two-dimensional array as an image.
+
+Here, the numerical correlation values are represented using different colors.
+
+- Values near +1 indicate strong positive linear correlation.
+- Values near -1 indicate strong negative linear correlation.
+- Values near 0 indicate weak linear correlation.
+
+You can also display the actual correlation numbers:
+
+```
+plt.imshow(correlation, cmap="coolwarm", vmin=-1, vmax=1)plt.colorbar()for i in range(len(correlation)):    for j in range(len(correlation.columns)):        plt.text(            j, i,            f"{correlation.iloc[i, j]:.2f}",            ha="center",            va="center"        )plt.xticks(range(len(correlation.columns)), correlation.columns)plt.yticks(range(len(correlation.columns)), correlation.columns)plt.title("Correlation Heatmap")plt.show()
+```
+
+This type of visualization is commonly called a **heatmap**.
+
+**ML connection:** Correlation analysis can help identify relationships between features and possible redundancy among features. However, correlation alone does not establish causation or determine whether a feature is useful to a model.
+
+# **15. Matplotlib in the Machine Learning lifecycle**
+
+Let's understand where Matplotlib fits into an ML project.
+
+1. **Data collection**
+
+   Obtain the dataset from files, databases, APIs or other sources.
+2. **Data preprocessing**
+
+   Clean missing values, duplicates and inconsistent data.
+3. **Exploratory Data Analysis**
+
+   Use Matplotlib to understand distributions, trends, relationships and outliers.
+4. **Model training**
+
+   Train an ML algorithm using prepared data.
+5. **Model evaluation**
+
+   Visualize predictions, errors and performance metrics.
+6. **Monitoring**
+
+   Visualize changing data distributions and model performance over time.
+
+Let's examine three particularly important ML applications.
+
+## **A. Visualizing training loss**
+
+During model training, an algorithm tries to reduce its prediction error.
+
+This error is often represented by a value called **loss**.
+
+Suppose the loss values across five training iterations are:
+
+```
+import matplotlib.pyplot as pltepochs = [1, 2, 3, 4, 5]loss = [0.90, 0.70, 0.50, 0.35, 0.20]plt.plot(epochs, loss, marker="o")plt.title("Training Loss")plt.xlabel("Epoch")plt.ylabel("Loss")plt.grid(True)plt.show()
+```
+
+An epoch is one complete pass through the training dataset.
+
+If the loss decreases, it indicates that the model's predictions are becoming better according to the selected loss function.
+
+However, decreasing training loss alone does not prove that the model generalizes well to new data. We also need to examine validation performance.
+
+## **B. Comparing training and validation loss**
+
+```
+import matplotlib.pyplot as pltepochs = [1, 2, 3, 4, 5, 6]training_loss = [0.90, 0.70, 0.50, 0.35, 0.20, 0.10]validation_loss = [0.95, 0.75, 0.55, 0.50, 0.65, 0.80]plt.plot(epochs, training_loss, marker="o", label="Training Loss")plt.plot(epochs, validation_loss, marker="s", label="Validation Loss")plt.title("Training vs Validation Loss")plt.xlabel("Epoch")plt.ylabel("Loss")plt.legend()plt.grid(True)plt.show()
+```
+
+Notice that training loss keeps decreasing, but validation loss starts increasing.
+
+This can indicate **overfitting**.
+
+Overfitting happens when a model learns the training data too closely and performs poorly on unseen data.
+
+This is one of the most important reasons ML developers visualize training and validation curves.
+
+## **C. Visualizing actual vs predicted values**
+
+Suppose you are building a house-price prediction model.
+
+You have actual prices and model predictions.
+
+```
+import matplotlib.pyplot as pltactual = [25, 30, 40, 45, 50]predicted = [26, 29, 38, 47, 48]plt.scatter(actual, predicted)plt.plot([20, 55], [20, 55], linestyle="--")plt.title("Actual vs Predicted House Prices")plt.xlabel("Actual Price")plt.ylabel("Predicted Price")plt.show()
+```
+
+The dashed line represents perfect predictions:
+
+\\[ y\_{\text{predicted}}=y\_{\text{actual}} \\]
+
+Points close to this line indicate predictions close to the actual values.
+
+Points far away indicate larger prediction errors.
+
+This visualization is useful when evaluating regression models.
+
+# **16. How Matplotlib works internally**
+
+Now let's understand the internal working of Matplotlib from a developer perspective.
+
+When you execute:
+
+```
+import matplotlib.pyplot as pltplt.plot([1, 2, 3], [10, 20, 30])plt.show()
+```
+
+Several things happen.
+
+### **Step 1: Data is passed to Matplotlib**
+
+The `plot()` function receives the X and Y values.
+
+It validates and processes the supplied data.
+
+### **Step 2: Matplotlib creates or uses a Figure and Axes**
+
+If no suitable plotting area exists, Matplotlib creates the required Figure and Axes objects.
+
+The Figure represents the canvas.
+
+The Axes represents the plotting region.
+
+### **Step 3: Matplotlib creates graphical objects**
+
+The data is represented through objects such as:
+
+- `Line2D` — lines and their markers.
+- `Text` — titles, labels and annotations.
+- `Rectangle` — rectangular graphical elements.
+- `PathCollection` — collections of scatter markers.
+
+These are part of Matplotlib's artist system.
+
+An **Artist** is a graphical object that knows how to draw itself.
+
+### **Step 4: The renderer draws the objects**
+
+Matplotlib uses a rendering system to convert the graphical objects into visual output.
+
+Depending on the backend, rendering may produce:
+
+- An image.
+- A vector graphic.
+- An interactive window.
+- An embedded notebook visualization.
+
+### **Step 5: The backend displays or saves the result**
+
+A **backend** is the component responsible for rendering and displaying or exporting a figure.
+
+Common backend-related technologies include:
+
+- Agg — raster rendering.
+- TkAgg — Tk-based interactive display.
+- QtAgg — Qt-based interactive display.
+- Inline backend — notebook display.
+
+You normally do not need to configure a backend for everyday plotting.
+
+### **Understanding the two plotting interfaces**
+
+Matplotlib offers two common programming styles.
+
+**1. Pyplot interface**
+
+```
+import matplotlib.pyplot as pltplt.plot([1, 2, 3], [10, 20, 30])plt.title("Sales")plt.show()
+```
+
+This uses a state-based interface. Matplotlib keeps track of the current figure and axes.
+
+It is convenient for simple plots and quick analysis.
+
+**2. Object-oriented interface**
+
+```
+import matplotlib.pyplot as pltfig, ax = plt.subplots()ax.plot([1, 2, 3], [10, 20, 30])ax.set_title("Sales")ax.set_xlabel("Month")ax.set_ylabel("Revenue")plt.show()
+```
+
+Here:
+
+- `fig` is the Figure object.
+- `ax` is the Axes object.
+- `ax.plot()` explicitly draws on that Axes.
+
+**Developer recommendation:** Learn both interfaces, but prefer the object-oriented approach for complex visualizations, multiple subplots and reusable plotting functions.
+
+# **17. Important Matplotlib functions — revision table**
+
+| Function             | Purpose                        |
+| -------------------- | ------------------------------ |
+| `plt.plot()`         | Line chart                     |
+| `plt.bar()`          | Vertical bar chart             |
+| `plt.barh()`         | Horizontal bar chart           |
+| `plt.hist()`         | Histogram                      |
+| `plt.scatter()`      | Scatter plot                   |
+| `plt.pie()`          | Pie chart                      |
+| `plt.boxplot()`      | Box plot                       |
+| `plt.imshow()`       | Display 2D data as an image    |
+| `plt.subplots()`     | Create multiple plotting areas |
+| `plt.title()`        | Set title                      |
+| `plt.xlabel()`       | Set X-axis label               |
+| `plt.ylabel()`       | Set Y-axis label               |
+| `plt.legend()`       | Display legend                 |
+| `plt.grid()`         | Display grid                   |
+| `plt.xticks()`       | Configure X-axis ticks         |
+| `plt.yticks()`       | Configure Y-axis ticks         |
+| `plt.xlim()`         | Set X-axis limits              |
+| `plt.ylim()`         | Set Y-axis limits              |
+| `plt.figure()`       | Create or configure a figure   |
+| `plt.savefig()`      | Save visualization             |
+| `plt.show()`         | Display visualization          |
+| `plt.tight_layout()` | Adjust subplot spacing         |
+
+# **Practical Assignment 06: E-Commerce Data Visualization and ML Analysis**
+
+Industry-oriented exercise
+
+## **Problem statement**
+
+An e-commerce company has collected customer shopping information and wants to understand purchasing behavior before developing a Machine Learning model.
+
+Your responsibility is to develop a visualization system using Matplotlib.
+
+You must create meaningful graphs and explain the patterns discovered through them.
+
+## **Dataset**
+
+Use this dataset:
+
+```
+import pandas as pdimport matplotlib.pyplot as pltdata = {    "Customer_ID": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],    "Age": [22, 25, 28, 32, 35, 40, 45, 30, 27, 38],    "Monthly_Spending": [2000, 3500, 4000, 5000, 6000, 7500, 9000, 4500, 3000, 8000],    "Purchases": [2, 3, 4, 5, 6, 8, 10, 5, 3, 9],    "City": [        "Hyderabad", "Chennai", "Bangalore", "Hyderabad",        "Chennai", "Bangalore", "Hyderabad", "Chennai",        "Bangalore", "Hyderabad"    ],    "Purchased": [        "Yes", "No", "Yes", "Yes", "No",        "Yes", "Yes", "No", "Yes", "Yes"    ]}df = pd.DataFrame(data)
+```
+
+## **Task 1: Line chart**
+
+Create a line chart showing monthly spending against customer ID.
+
+Requirements:
+
+- Add a title.
+- Label both axes.
+- Use markers.
+- Display a grid.
+
+Explain what the chart communicates and whether connecting customer IDs with lines is appropriate for this dataset.
+
+## **Task 2: Bar chart**
+
+Calculate average monthly spending for each city.
+
+Create a bar chart comparing the cities.
+
+Requirements:
+
+- Display city names.
+- Display average spending.
+- Include appropriate axis labels.
+
+## **Task 3: Histogram**
+
+Create a histogram of customer ages.
+
+Requirements:
+
+- Experiment with different numbers of bins.
+- Explain how changing the number of bins affects the visualization.
+- Identify where most customers are concentrated.
+
+## **Task 4: Scatter plot**
+
+Create a scatter plot comparing:
+
+- X-axis: Age.
+- Y-axis: Monthly spending.
+
+Analyze whether there is a positive relationship, negative relationship, or no obvious relationship.
+
+Do not assume a relationship exists simply because you have plotted the variables.
+
+## **Task 5: Box plot**
+
+Create a box plot for monthly spending.
+
+Identify:
+
+- Median spending.
+- Quartiles.
+- Potential outliers.
+
+Explain why an unusually high spending value is not automatically an incorrect record.
+
+## **Task 6: Pie chart**
+
+Calculate the number of customers who purchased and did not purchase.
+
+Create a pie chart showing the percentage distribution.
+
+## **Task 7: Multiple subplots**
+
+Create a single figure containing:
+
+1. Age distribution.
+2. Monthly spending distribution.
+3. Age versus monthly spending.
+4. Customer purchase comparison.
+
+Use appropriate titles and axis labels for all four plots.
+
+## **Task 8: ML developer challenge**
+
+Suppose you train a regression model to predict customer spending.
+
+You obtain these results:
+
+```
+actual = [2000, 3500, 4000, 5000, 6000, 7500, 9000]predicted = [2200, 3300, 4200, 4700, 6500, 7200, 8500]
+```
+
+Your tasks:
+
+1. Create an actual-versus-predicted scatter plot.
+2. Draw a reference line representing perfect predictions.
+3. Calculate prediction errors using NumPy.
+4. Visualize the prediction errors using a bar chart.
+5. Explain which observations have the largest prediction errors.
+
+## **Evaluation criteria**
+
+| Skill                        | Marks   |
+| ---------------------------- | ------- |
+| Line and bar charts          | 15      |
+| Histogram analysis           | 15      |
+| Scatter plot analysis        | 15      |
+| Box plot interpretation      | 10      |
+| Pie chart                    | 10      |
+| Subplots                     | 15      |
+| Actual vs predicted analysis | 15      |
+| Explanation and code quality | 5       |
+| **Total**                    | **100** |
+
+# **Knowledge-check quiz**
+
+Test your understanding before considering this topic complete.
+
+**Matplotlib assessment**
+
+7 / 7 answered
+
+**1. Which Matplotlib module is commonly imported as plt?**
+
+matplotlib.figure
+
+matplotlib.pyplot
+
+matplotlib.axes
+
+matplotlib.backend
+
+Correct — pyplot provides the commonly used plotting interface.
+
+**2. Which graph is best suited to displaying a continuous numerical distribution?**
+
+Pie chart
+
+Histogram
+
+Line chart
+
+Grouped bar chart
+
+Correct — Histograms group numerical observations into bins.
+
+**3. Which function creates a scatter plot?**
+
+plt.bar()
+
+plt.hist()
+
+plt.scatter()
+
+plt.pie()
+
+Correct — scatter() plots individual X-Y observations.
+
+**4. What does a box plot help identify?**
+
+Only categories
+
+Potential outliers and distribution summaries
+
+Only time trends
+
+Only percentages
+
+Correct — Box plots summarize quartiles, median, whiskers and potential outliers.
+
+**5. What is the difference between Figure and Axes?**
+
+They are identical
+
+Figure is the full canvas; Axes is the plotting area
+
+Figure contains data; Axes contains Python code
+
+Axes is always the complete image
+
+Correct — A Figure can contain one or multiple Axes.
+
+**6. Which function creates multiple plotting areas within a figure?**
+
+plt.subplots()
+
+plt.hist()
+
+plt.legend()
+
+plt.savefig()
+
+Correct — subplots() creates a Figure and one or more Axes.
+
+**7. What can increasing validation loss while training loss decreases indicate?**
+
+Always perfect training
+
+Possible overfitting
+
+Guaranteed underfitting
+
+A missing Matplotlib installation
+
+Correct — This pattern can indicate that the model is fitting training data but generalizing poorly.
+
+# **7 / 7 correct**
+
+Retry assessment
+
+**Final developer takeaway:** A good ML developer does not just train a model and look at its accuracy. They visualize the dataset before training, investigate data quality, understand feature relationships, examine training behavior, and visualize predictions and errors after training. Matplotlib gives you the tools to do that.
