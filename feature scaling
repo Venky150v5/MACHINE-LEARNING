@@ -1,0 +1,650 @@
+# **Feature Scaling in Machine Learning**
+
+## **StandardScaler and MinMaxScaler**
+
+Feature scaling is one of the most important preprocessing techniques in Machine Learning. It ensures that numerical features are represented on comparable scales so that an ML algorithm can learn and make predictions without being unnecessarily influenced by differences in feature magnitudes.
+
+Let's understand it from the basics, including the mathematics, internal working, Python implementation, algorithm-level impact, and practical use.
+
+## **1. What is feature scaling?**
+
+**Feature scaling is the process of transforming numerical features so that their values fall within a comparable range or follow a particular statistical distribution.**
+
+Consider a dataset used to predict whether a customer will purchase a product:
+
+| Customer | Age | Annual salary | Purchases |
+| -------- | --- | ------------- | --------- |
+| A        | 22  | 250,000       | 3         |
+| B        | 35  | 600,000       | 8         |
+| C        | 45  | 900,000       | 12        |
+| D        | 28  | 400,000       | 5         |
+
+Observe the ranges:
+
+- Age: 22–45
+- Annual salary: 250,000–900,000
+- Purchases: 3–12
+
+Salary has much larger numerical values than Age and Purchases.
+
+Some ML algorithms calculate distances, gradients, or similarities using numerical values. Because of this, a feature with a larger scale can disproportionately influence the algorithm.
+
+Feature scaling addresses this issue.
+
+### **Why can different scales cause problems?**
+
+Imagine two customers:
+
+- Customer A: Age = 20, Salary = ₹200,000
+- Customer B: Age = 30, Salary = ₹300,000
+
+Their differences are:
+
+- Age difference = 10
+- Salary difference = 100,000
+
+If an algorithm calculates Euclidean distance:
+
+\\[ d=\sqrt{(x_1-y_1)^2+(x_2-y_2)^2} \\]
+
+Then:
+
+\\[ d=\sqrt{(20-30)^2+(200000-300000)^2} \\]
+
+\\[ d\approx100000 \\]
+
+The salary difference dominates the distance calculation. The age difference contributes almost nothing.
+
+This can be undesirable if age is also important for the prediction.
+
+After scaling, both features can contribute more comparably.
+
+## **2. Why do we need feature scaling?**
+
+Feature scaling is particularly useful for algorithms that depend on distances, gradients, or regularization.
+
+| Algorithm                    | Why scaling matters                                            |
+| ---------------------------- | -------------------------------------------------------------- |
+| K-Nearest Neighbors (KNN)    | Uses distances between data points                             |
+| K-Means                      | Uses distances to cluster centers                              |
+| Support Vector Machine (SVM) | Uses distances and margins                                     |
+| Logistic Regression          | Helps optimization and regularization                          |
+| Linear Regression            | Can improve numerical conditioning and regularization behavior |
+| Neural Networks              | Helps gradient-based training                                  |
+| PCA                          | Sensitive to feature variance and scale                        |
+| Gradient-based optimization  | Helps avoid poorly conditioned updates                         |
+
+**Important:** Not every algorithm requires feature scaling.
+
+Decision Trees, Random Forests, and most tree-based boosting algorithms generally do not require it because their splits depend on feature thresholds rather than distances between feature vectors.
+
+## **3. The two scaling techniques**
+
+We will focus on the two techniques in your syllabus:
+
+1. Standardization using `StandardScaler`
+2. Normalization using `MinMaxScaler`
+
+**StandardScaler**
+
+\\[ z=\frac{x-\mu}{\sigma} \\]
+
+Transforms a feature so that it has mean approximately 0 and standard deviation approximately 1.
+
+**MinMaxScaler**
+
+\\[ x'=\frac{x-x\_{\min}}{x\_{\max}-x\_{\min}} \\]
+
+Transforms a feature into a specified range, usually 0 to 1.
+
+## **4. StandardScaler — Standardization**
+
+### **What is StandardScaler?**
+
+`StandardScaler` is a preprocessing class provided by Scikit-learn that standardizes numerical features.
+
+It transforms values so that:
+
+- Mean becomes approximately 0.
+- Standard deviation becomes approximately 1.
+
+It does not force every value between 0 and 1. Standardized values can be negative or greater than 1.
+
+### **Mathematical formula**
+
+\\[ z=\frac{x-\mu}{\sigma} \\]
+
+Where:
+
+- \\(x\\) = original feature value
+- \\(\mu\\) = mean of the feature
+- \\(\sigma\\) = standard deviation of the feature
+- \\(z\\) = standardized value
+
+### **Step-by-step numerical example**
+
+Consider the following Age values:
+
+\\[ [20,30,40,50,60] \\]
+
+**Step 1: Calculate the mean**
+
+\\[ \mu=\frac{20+30+40+50+60}{5} \\]
+
+\\[ \mu=40 \\]
+
+**Step 2: Calculate the standard deviation**
+
+For this dataset, treating it as the complete population:
+
+\\[ \sigma=\sqrt{\frac{\sum(x_i-\mu)^2}{n}} \\]
+
+\\[ \sigma=\sqrt{\frac{400+100+0+100+400}{5}} \\]
+
+\\[ \sigma=\sqrt{200}\approx14.142 \\]
+
+**Step 3: Apply the formula**
+
+For Age = 20:
+
+\\[ z=\frac{20-40}{14.142} \\]
+
+\\[ z\approx-1.414 \\]
+
+For Age = 40:
+
+\\[ z=\frac{40-40}{14.142}=0 \\]
+
+For Age = 60:
+
+\\[ z=\frac{60-40}{14.142}\approx1.414 \\]
+
+**Before and after StandardScaler**
+
+| Original age | Scaled age |
+| ------------ | ---------- |
+| 20           | -1.414     |
+| 30           | -0.707     |
+| 40           | 0.000      |
+| 50           | 0.707      |
+| 60           | 1.414      |
+
+Values rounded to three decimal places.
+
+Notice that the values are now centered around zero.
+
+### **How does StandardScaler work internally?**
+
+When you call:
+
+```
+scaler.fit(X)
+```
+
+Scikit-learn calculates and stores the mean and standard deviation of each feature.
+
+For example:
+
+```
+from sklearn.preprocessing import StandardScalerscaler = StandardScaler()scaler.fit(X)
+```
+
+Internally, it stores information accessible through:
+
+```
+scaler.mean_scaler.var_scaler.scale_
+```
+
+- `mean_`: mean of each feature.
+- `var_`: variance of each feature.
+- `scale_`: scaling factor, generally the standard deviation.
+
+When you call:
+
+```
+X_scaled = scaler.transform(X)
+```
+
+It applies the standardization formula using the stored statistics.
+
+You can also combine the two operations:
+
+```
+X_scaled = scaler.fit_transform(X)
+```
+
+### **Python implementation**
+
+```
+import numpy as npfrom sklearn.preprocessing import StandardScaler# Original datadata = np.array([    [20, 250000],    [30, 400000],    [40, 600000],    [50, 800000],    [60, 900000]])print("Original Data:")print(data)# Create scalerscaler = StandardScaler()# Fit and transformscaled_data = scaler.fit_transform(data)print("\nScaled Data:")print(scaled_data)# Check mean and standard deviationprint("\nMean:", scaler.mean_)print("Variance:", scaler.var_)print("Scale:", scaler.scale_)
+```
+
+Here, the first column is Age and the second column is Salary.
+
+Each column is scaled independently. The salary's statistics are not mixed with the age's statistics.
+
+### **Important characteristics**
+
+- Output mean is approximately zero.
+- Output standard deviation is approximately one, using the population-style variance convention.
+- Negative values are allowed.
+- Values are not restricted to a fixed range.
+- Sensitive to outliers because extreme values influence the mean and standard deviation.
+
+## **5. MinMaxScaler — Min-Max Scaling**
+
+### **What is MinMaxScaler?**
+
+`MinMaxScaler` is another Scikit-learn preprocessing class. It transforms numerical feature values into a specified range.
+
+By default, the range is:
+
+\\[ [0,1] \\]
+
+This means the minimum value becomes 0 and the maximum value becomes 1, based on the data used to fit the scaler.
+
+### **Mathematical formula**
+
+For the default range:
+
+\\[ x'=\frac{x-x\_{\min}}{x\_{\max}-x\_{\min}} \\]
+
+Where:
+
+- \\(x\\) = original value
+- \\(x\_{\min}\\) = minimum value
+- \\(x\_{\max}\\) = maximum value
+- \\(x'\\) = scaled value
+
+### **Step-by-step numerical example**
+
+Consider:
+
+\\[ [10,20,30,40,50] \\]
+
+**Step 1: Find minimum and maximum**
+
+\\[ x\_{\min}=10 \\]
+
+\\[ x\_{\max}=50 \\]
+
+**Step 2: Apply the formula**
+
+For 10:
+
+\\[ x'=\frac{10-10}{50-10}=0 \\]
+
+For 20:
+
+\\[ x'=\frac{20-10}{50-10}=0.25 \\]
+
+For 30:
+
+\\[ x'=\frac{30-10}{50-10}=0.5 \\]
+
+For 40:
+
+\\[ x'=\frac{40-10}{50-10}=0.75 \\]
+
+For 50:
+
+\\[ x'=\frac{50-10}{50-10}=1 \\]
+
+**Before and after MinMaxScaler**
+
+| Original value | Scaled value |
+| -------------- | ------------ |
+| 10             | 0.00         |
+| 20             | 0.25         |
+| 30             | 0.50         |
+| 40             | 0.75         |
+| 50             | 1.00         |
+
+### **How does MinMaxScaler work internally?**
+
+When you call:
+
+```
+scaler.fit(X)
+```
+
+It identifies and stores the minimum and maximum values of each feature.
+
+You can inspect:
+
+```
+scaler.data_min_scaler.data_max_scaler.data_range_scaler.scale_scaler.min_
+```
+
+Then:
+
+```
+X_scaled = scaler.transform(X)
+```
+
+applies the transformation using the stored minimum and maximum.
+
+### **Python implementation**
+
+```
+import numpy as npfrom sklearn.preprocessing import MinMaxScalerdata = np.array([    [10, 1000],    [20, 2000],    [30, 3000],    [40, 4000],    [50, 5000]])print("Original Data:")print(data)scaler = MinMaxScaler()scaled_data = scaler.fit_transform(data)print("\nScaled Data:")print(scaled_data)print("\nMinimum:", scaler.data_min_)print("Maximum:", scaler.data_max_)
+```
+
+Both columns are independently transformed into the default range of 0 to 1.
+
+### **Custom scaling range**
+
+You can also specify another range.
+
+For example:
+
+```
+scaler = MinMaxScaler(feature_range=(-1, 1))
+```
+
+Now the fitted minimum maps to -1 and the fitted maximum maps to 1.
+
+**Important:** MinMaxScaler does not remove outliers. It compresses the other values when an extreme value is present.
+
+## **6. StandardScaler vs MinMaxScaler**
+
+This is one of the most important comparisons to understand.
+
+| Property              | StandardScaler              | MinMaxScaler                                   |
+| --------------------- | --------------------------- | ---------------------------------------------- |
+| Technique             | Standardization             | Min-Max normalization                          |
+| Formula               | \\((x-\mu)/\sigma\\)        | \\((x-min)/(max-min)\\)                        |
+| Mean                  | Approximately 0             | Not necessarily 0                              |
+| Standard deviation    | Approximately 1             | Not necessarily 1                              |
+| Default output range  | No fixed range              | 0 to 1                                         |
+| Negative values       | Yes                         | Not in fitted training data with default range |
+| Outlier sensitivity   | Sensitive                   | Highly sensitive                               |
+| Main information used | Mean and standard deviation | Minimum and maximum                            |
+
+### **Visual understanding**
+
+[Feature Scaling and Skewness Handling to Train Machine Learning Models | by Mustafa Rangwala | Medium](https://images.openai.com/static-rsc-4/ex9ANxQaGGpvDgAdvxsXlRAncKYyHIP6BRPXuH9mh8ef0z4NR_FqGq3yLICKATwqEO6IEl5wIMbNelwl1roaB_95zNLN_5B3II_mMgswa_qxWL6Yr13-TqLEV5XwjAx9cARaV37AnajIPZdNl6pr_BnAXU-ckNAabuWCkbtmbf0?purpose=inline)
+
+**StandardScaler**
+
+Centers values around zero and scales their spread.
+
+[Statistics Day 4: Z-Score vs Min-Max Normalization — Making Data Fair for ML Models - DEV Community](https://images.openai.com/static-rsc-4/Eqvd13Or1Jre2AnLF7_J5TRsNszkbl-dMzUpq41DAEgIMQ4hm1hUcdIyz_5Nk1OjvS2Ac_vdEhq3BBNr5VdzjHEBjZgFBlQ__FHyAc3coMaETIvzqZ1waFb_8EOu575XW8wBLEI6GJcF6jjHoSGYXUJ-qk1CYYCXmwrviD7dfmc?purpose=inline)
+
+**MinMaxScaler**
+
+Maps the fitted minimum and maximum to the chosen endpoints.
+
+### **Example of how the same data changes**
+
+Suppose:
+
+\\[ X=[10,20,30,40,50] \\]
+
+StandardScaler produces approximately:
+
+\\[ [-1.414,-0.707,0,0.707,1.414] \\]
+
+MinMaxScaler produces:
+
+\\[ [0,0.25,0.5,0.75,1] \\]
+
+Both techniques preserve the ordering of the values, but they represent their scale differently.
+
+## **7. The most important concept: Data leakage**
+
+This is something you must understand as an ML developer.
+
+**Never fit a scaler on the complete dataset before splitting into training and testing data.**
+
+Why?
+
+Imagine you have 1,000 records:
+
+- 800 training records
+- 200 testing records
+
+If you calculate the mean and standard deviation using all 1,000 records, information from the testing dataset influences the preprocessing.
+
+This is a form of data leakage.
+
+The testing dataset should simulate unseen data. Therefore, its statistics should not influence how the training data is prepared.
+
+### **Incorrect approach**
+
+```
+from sklearn.preprocessing import StandardScalerfrom sklearn.model_selection import train_test_splitX_scaled = StandardScaler().fit_transform(X)X_train, X_test, y_train, y_test = train_test_split(    X_scaled, y, test_size=0.2, random_state=42)
+```
+
+The scaler has already learned statistics from the entire dataset.
+
+### **Correct approach**
+
+```
+from sklearn.preprocessing import StandardScalerfrom sklearn.model_selection import train_test_splitX_train, X_test, y_train, y_test = train_test_split(    X, y, test_size=0.2, random_state=42)scaler = StandardScaler()X_train_scaled = scaler.fit_transform(X_train)X_test_scaled = scaler.transform(X_test)
+```
+
+Understand these two operations:
+
+- `fit_transform(X_train)`: learn statistics from training data and scale it.
+- `transform(X_test)`: use the same training statistics to scale testing data.
+
+**Never call&#x20;**`fit_transform()`**&#x20;independently on the test data.**
+
+This rule applies to MinMaxScaler as well.
+
+## **8. What happens when new data arrives?**
+
+Suppose your training salary values range from ₹20,000 to ₹100,000.
+
+You fit a MinMaxScaler:
+
+```
+scaler = MinMaxScaler()scaler.fit([[20000], [60000], [100000]])
+```
+
+Now a new customer has a salary of ₹120,000.
+
+```
+new_salary = scaler.transform([[120000]])print(new_salary)
+```
+
+Output:
+
+```
+[[1.25]]
+```
+
+Why 1.25?
+
+\\[ \frac{120000-20000}{100000-20000}=1.25 \\]
+
+This is perfectly possible. MinMaxScaler does not guarantee that future unseen values will remain between 0 and 1.
+
+This is an important point when building production ML systems.
+
+## **9. What about outliers?**
+
+Consider this salary dataset:
+
+\\[ [20000,30000,40000,50000,1000000] \\]
+
+The last value is an extreme value.
+
+With MinMaxScaler, the other salaries get compressed into a relatively small part of the 0–1 range because the maximum is one million.
+
+StandardScaler is also affected because the extreme salary changes the mean and standard deviation.
+
+Therefore:
+
+- StandardScaler is not an outlier-removal technique.
+- MinMaxScaler is not an outlier-removal technique.
+- Scaling does not automatically correct bad data.
+
+For datasets containing significant outliers, other techniques such as `RobustScaler` may be considered. That is a separate scaling method beyond the two covered here.
+
+## **10. Complete ML implementation using both scalers**
+
+Let's build a small customer purchase prediction example.
+
+We have two input features:
+
+- Age
+- Salary
+
+And one target:
+
+\- Purchased (0 = No, 1 = Yes)
+
+```
+from sklearn.model_selection import train_test_splitfrom sklearn.preprocessing import StandardScaler, MinMaxScalerfrom sklearn.linear_model import LogisticRegressionfrom sklearn.metrics import accuracy_score# Datasetdata = {    "Age": [22, 25, 28, 30, 35, 40, 45, 50, 55, 60,            23, 27, 32, 38, 42, 48, 52, 58, 33, 37],    "Salary": [20000, 25000, 30000, 35000, 40000,               45000, 50000, 55000, 60000, 65000,               22000, 28000, 33000, 42000, 47000,               52000, 58000, 62000, 38000, 43000],    "Purchased": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1,                  0, 0, 0, 1, 1, 1, 1, 1, 0, 1]}df = pd.DataFrame(data)# Separate features and targetX = df[["Age", "Salary"]]y = df["Purchased"]# Split datasetX_train, X_test, y_train, y_test = train_test_split(    X, y,    test_size=0.2,    random_state=42,    stratify=y)# StandardScalerstandard_scaler = StandardScaler()X_train_standard = standard_scaler.fit_transform(X_train)X_test_standard = standard_scaler.transform(X_test)# Train modelmodel_standard = LogisticRegression()model_standard.fit(X_train_standard, y_train)pred_standard = model_standard.predict(X_test_standard)print("StandardScaler Accuracy:",      accuracy_score(y_test, pred_standard))# MinMaxScalerminmax_scaler = MinMaxScaler()X_train_minmax = minmax_scaler.fit_transform(X_train)X_test_minmax = minmax_scaler.transform(X_test)# Train modelmodel_minmax = LogisticRegression()model_minmax.fit(X_train_minmax, y_train)pred_minmax = model_minmax.predict(X_test_minmax)print("MinMaxScaler Accuracy:",      accuracy_score(y_test, pred_minmax))
+```
+
+### **Understanding the execution flow**
+
+**Original dataset**
+
+Age, Salary, Purchased
+
+**Train-test split**
+
+Separate X and y
+
+**StandardScaler**
+
+Mean and standard deviation
+
+**MinMaxScaler**
+
+Minimum and maximum
+
+**Train separate models**
+
+Logistic Regression
+
+**Evaluate predictions**
+
+Compare accuracy and other metrics
+
+The accuracy values may be different, but neither scaler is guaranteed to perform better. You must evaluate them on appropriate data.
+
+For real projects, a Scikit-learn `Pipeline` is particularly useful because it ensures preprocessing is fitted correctly during model training and cross-validation.
+
+## **11. Common mistakes developers make**
+
+1. Scaling the target variable accidentally when only input features need scaling.
+2. Fitting the scaler on both training and testing data.
+3. Applying separate scaling statistics to training and testing data.
+4. Scaling categorical text columns directly without encoding them.
+5. Assuming scaled values always fall between 0 and 1.
+6. Assuming scaling removes outliers.
+7. Assuming every ML algorithm requires scaling.
+8. Forgetting to use the same fitted scaler when processing new production data.
+9. Scaling before splitting data, which can introduce leakage.
+
+## **12. When should you choose each scaler?**
+
+| Situation                                            | Suggested starting point                               |
+| ---------------------------------------------------- | ------------------------------------------------------ |
+| Features have different units and no severe outliers | StandardScaler                                         |
+| You need a fixed numerical range                     | MinMaxScaler                                           |
+| Neural network inputs benefit from bounded values    | MinMaxScaler can be useful                             |
+| KNN or SVM with ordinary numerical features          | StandardScaler is a common starting point              |
+| PCA                                                  | StandardScaler is often a good starting point          |
+| Tree-based models                                    | Usually no scaling needed                              |
+| Strong outliers                                      | Investigate outliers and consider robust preprocessing |
+
+These are starting recommendations, not universal rules. The best preprocessing choice depends on the data, algorithm and validation results.
+
+# **13. Practical assignment — Customer Purchase Prediction System**
+
+Practical challenge
+
+**Problem statement:** An e-commerce company wants to predict whether a customer will purchase a product based on their age, annual salary and number of website visits.
+
+Your job is to prepare the numerical features using both StandardScaler and MinMaxScaler and compare their effect on an ML model.
+
+### **Dataset**
+
+Create a CSV file named `customer_scaling.csv`.
+
+| Customer | Age | Salary | Visits | Purchased |
+| -------- | --- | ------ | ------ | --------- |
+| C01      | 21  | 20000  | 2      | 0         |
+| C02      | 25  | 30000  | 4      | 0         |
+| C03      | 29  | 40000  | 5      | 0         |
+| C04      | 32  | 45000  | 7      | 1         |
+| C05      | 35  | 50000  | 8      | 1         |
+| C06      | 38  | 60000  | 10     | 1         |
+| C07      | 42  | 65000  | 11     | 1         |
+| C08      | 45  | 70000  | 12     | 1         |
+| C09      | 48  | 80000  | 14     | 1         |
+| C10      | 52  | 90000  | 15     | 1         |
+| C11      | 24  | 25000  | 3      | 0         |
+| C12      | 28  | 35000  | 6      | 0         |
+| C13      | 34  | 48000  | 8      | 1         |
+| C14      | 40  | 62000  | 10     | 1         |
+| C15      | 50  | 85000  | 13     | 1         |
+
+### **Requirements**
+
+**Task 1 — Dataset understanding**
+
+- Load the dataset using Pandas.
+- Separate features and target.
+- Display minimum, maximum, mean and standard deviation of numerical features.
+- Explain why Salary has a different scale from Visits.
+
+**Task 2 — StandardScaler**
+
+- Apply StandardScaler.
+- Display the transformed dataset.
+- Verify the mean and standard deviation of the transformed training features.
+
+**Task 3 — MinMaxScaler**
+
+- Apply MinMaxScaler.
+- Display the transformed dataset.
+- Verify the minimum and maximum of the transformed training features.
+
+**Task 4 — ML implementation**
+
+- Split the dataset into training and testing sets.
+- Train a Logistic Regression model using StandardScaler.
+- Train another Logistic Regression model using MinMaxScaler.
+- Compare accuracy and confusion matrices.
+
+**Task 5 — Developer-level understanding**
+
+Answer these questions:
+
+1. Why should you fit the scaler only on training data?
+2. Why does StandardScaler produce negative values?
+3. Why can MinMaxScaler produce a value greater than 1 for new data?
+4. What happens if an extreme salary value is added?
+5. Why would a Random Forest model generally not need scaling?
+6. Which scaler would you choose for this dataset, and how would you justify your decision?
+
+### **Evaluation criteria**
+
+| Component                     | Marks   |
+| ----------------------------- | ------- |
+| Dataset inspection            | 10      |
+| StandardScaler implementation | 20      |
+| MinMaxScaler implementation   | 20      |
+| Correct train-test workflow   | 15      |
+| Model training and comparison | 15      |
+| Technical explanations        | 20      |
+| **Total**                     | **100** |
+
+## **14. Final understanding**
+
+Remember these three things:
+
+- **StandardScaler:** Centers numerical features around zero and scales them using standard deviation.
+- **MinMaxScaler:** Maps numerical features into a specified range, usually 0 to 1.
+- **Data leakage prevention:** Fit the scaler on training data, then use that same scaler to transform testing and future data.
+
+Feature scaling is not just a mathematical transformation. It is an important part of preparing reliable inputs for machine learning algorithms.
+
+When you complete the assignment, share your code and outputs, and I'll review it like an ML project code review.
