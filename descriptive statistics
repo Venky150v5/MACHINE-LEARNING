@@ -1,0 +1,1223 @@
+# **Descriptive Statistics in EDA (Exploratory Data Analysis)**
+
+Descriptive statistics is one of the fundamental parts of **Exploratory Data Analysis (EDA)**. Before building a Machine Learning model, we need to understand our dataset: what values it contains, how those values are distributed, whether there are unusual observations, and how different features behave.
+
+Descriptive statistics helps us summarize a large dataset using a small collection of meaningful numerical measurements.
+
+For example, imagine an e-commerce company has collected information about 10,000 customers. Instead of examining every customer record individually, we can calculate:
+
+- Average customer age.
+- Minimum and maximum salary.
+- Most common payment method.
+- Variation in customer spending.
+- Median number of purchases.
+- Distribution of customer ages.
+
+These measurements help us understand the dataset before selecting preprocessing techniques or training a model.
+
+## **1. What is EDA?**
+
+**Exploratory Data Analysis (EDA)** is the process of examining, summarizing and investigating a dataset to understand its characteristics, identify patterns, detect problems and develop useful insights.
+
+EDA is generally performed before model training.
+
+### **Why do we perform EDA?**
+
+Imagine you receive a dataset from a company without knowing anything about it.
+
+You need to answer:
+
+1. How many records and columns are available?
+2. What does each column represent?
+3. Are there missing values?
+4. Are there duplicate records?
+5. What is the average value of each numerical feature?
+6. Are there unusually high or low values?
+7. Are some features strongly related?
+8. Are categorical values distributed evenly?
+9. Are the features suitable for the intended ML problem?
+
+EDA helps answer these questions.
+
+### **Main components of EDA**
+
+**Exploratory Data Analysis (EDA)**
+
+**1. Descriptive statistics**
+
+Mean, median, mode, variance, standard deviation, etc.
+
+**2. Data quality analysis**
+
+Missing values, duplicates, invalid values.
+
+**3. Univariate analysis**
+
+Study one feature at a time.
+
+**4. Bivariate and multivariate analysis**
+
+Study relationships among features.
+
+**5. Visualization and interpretation**
+
+Histograms, box plots, scatter plots, correlation matrices, etc.
+
+Our focus here is the first component: **descriptive statistics**.
+
+## **2. What are descriptive statistics?**
+
+Descriptive statistics are numerical techniques used to summarize and describe the important characteristics of a dataset.
+
+They help us understand three major aspects:
+
+1. **Central tendency:** Where values are generally concentrated.
+2. **Dispersion:** How spread out or varied the values are.
+3. **Distribution:** How the values are arranged, including their shape and asymmetry.
+
+Let's understand each concept.
+
+## **3. Measures of central tendency**
+
+Central tendency describes the central or typical value of a dataset.
+
+The three major measurements are:
+
+- Mean
+- Median
+- Mode
+
+### **A. Mean (Average)**
+
+The mean is the sum of all observations divided by the total number of observations.
+
+**Formula:**
+
+\\[ \bar{x}=\frac{\sum\_{i=1}^{n}x_i}{n} \\]
+
+Where:
+
+- \\(x_i\\) = individual observation.
+- \\(n\\) = total number of observations.
+- \\(\sum\\) = summation of all observations.
+
+**Example:**
+
+Suppose the ages of five customers are:
+
+\\[ [20,25,30,35,40] \\]
+
+Step 1: Add all values.
+
+\\[ 20+25+30+35+40=150 \\]
+
+Step 2: Divide by the number of values.
+
+\\[ Mean=\frac{150}{5}=30 \\]
+
+Mean = 30
+
+The average age of the customers is 30 years.
+
+**Python implementation:**
+
+```
+import numpy as npages = [20, 25, 30, 35, 40]mean_value = np.mean(ages)print("Mean:", mean_value)
+```
+
+Output:
+
+```
+Mean: 30.0
+```
+
+Using Pandas:
+
+```
+df["Age"].mean()
+```
+
+**When is mean useful?**
+
+- Calculating average salary.
+- Calculating average customer spending.
+- Finding average examination scores.
+- Summarizing numerical measurements.
+
+**Important limitation: Mean is sensitive to outliers.**
+
+Consider:
+
+\\[ [20,25,30,35,100] \\]
+
+Mean:
+
+\\[ \frac{20+25+30+35+100}{5}=42 \\]
+
+The value 100 increases the mean considerably. It may not represent the typical observation very well.
+
+### **B. Median**
+
+The median is the middle value after arranging the observations in ascending or descending order.
+
+It divides the sorted data into two halves.
+
+**Case 1: Odd number of observations**
+
+Consider:
+
+\\[ [10,20,30,40,50] \\]
+
+The middle value is 30.
+
+\\[ Median=30 \\]
+
+**Case 2: Even number of observations**
+
+Consider:
+
+\\[ [10,20,30,40,50,60] \\]
+
+There are two middle values: 30 and 40.
+
+\\[ Median=\frac{30+40}{2}=35 \\]
+
+**Python implementation:**
+
+```
+import numpy as npages = [10, 20, 30, 40, 50]median_value = np.median(ages)print("Median:", median_value)
+```
+
+Pandas:
+
+```
+df["Age"].median()
+```
+
+**Why is median important?**
+
+Consider customer salaries:
+
+\\[ [20000,25000,30000,35000,500000] \\]
+
+Mean:
+
+\\[ \frac{610000}{5}=122000 \\]
+
+Median:
+
+\\[ 30000 \\]
+
+The median represents the middle salary much better in this example because the extreme salary does not pull it upward.
+
+**Practical insight:** When numerical data contains extreme values or is strongly skewed, median is often a more representative measure than mean.
+
+### **C. Mode**
+
+Mode is the value that occurs most frequently in a dataset.
+
+Example:
+
+\\[ [10,20,20,30,40,20,50] \\]
+
+Here, 20 occurs three times.
+
+\\[ Mode=20 \\]
+
+**Python implementation:**
+
+```
+from scipy import statsvalues = [10, 20, 20, 30, 40, 20, 50]mode_value = stats.mode(values, keepdims=False)print(mode_value.mode)
+```
+
+Using Pandas:
+
+```
+df["Age"].mode()
+```
+
+Notice that Pandas returns a Series because a dataset can have multiple modes.
+
+**When is mode useful?**
+
+Mode is especially useful for categorical data.
+
+Example:
+
+| Customer | Payment method |
+| -------- | -------------- |
+| A        | UPI            |
+| B        | Card           |
+| C        | UPI            |
+| D        | Cash           |
+| E        | UPI            |
+
+The mode is UPI.
+
+It tells us that UPI is the most frequently used payment method.
+
+### **Mean vs Median vs Mode**
+
+| Measure | Meaning             | Outlier sensitivity |
+| ------- | ------------------- | ------------------- |
+| Mean    | Arithmetic average  | High                |
+| Median  | Middle sorted value | Low                 |
+| Mode    | Most frequent value | Usually low         |
+
+## **4. Measures of dispersion (spread)**
+
+Central tendency tells us where values are concentrated. However, it does not tell us how much the values differ from one another.
+
+Consider two datasets:
+
+Dataset A:
+
+\\[ [28,29,30,31,32] \\]
+
+Dataset B:
+
+\\[ [10,20,30,40,50] \\]
+
+Both have a mean of 30.
+
+But their spread is very different.
+
+This is why we need measures of dispersion.
+
+The important measures are:
+
+1. Range
+2. Variance
+3. Standard deviation
+4. Interquartile range (IQR)
+
+### **A. Range**
+
+Range is the difference between the maximum and minimum values.
+
+\\[ Range=X\_{\max}-X\_{\min} \\]
+
+Example:
+
+\\[ [10,20,30,40,50] \\]
+
+\\[ Range=50-10=40 \\]
+
+Python:
+
+```
+values = [10, 20, 30, 40, 50]data_range = max(values) - min(values)print(data_range)
+```
+
+Pandas:
+
+```
+df["Age"].max() - df["Age"].min()
+```
+
+**Limitation:** Range only considers the minimum and maximum values. It ignores how the remaining observations are distributed.
+
+### **B. Variance**
+
+Variance measures how far observations are spread around their mean.
+
+It calculates the average squared deviation from the mean.
+
+**Population variance:**
+
+\\[ \sigma^2=\frac{\sum\_{i=1}^{N}(x_i-\mu)^2}{N} \\]
+
+**Sample variance:**
+
+\\[ s^2=\frac{\sum\_{i=1}^{n}(x_i-\bar{x})^2}{n-1} \\]
+
+Where:
+
+- \\(\mu\\) = population mean.
+- \\(\bar{x}\\) = sample mean.
+- \\(N\\) = population size.
+- \\(n\\) = sample size.
+
+Why do we square the deviations?
+
+Because positive and negative deviations would otherwise cancel each other out. Squaring also gives larger deviations more influence.
+
+**Numerical example:**
+
+\\[ X=[10,20,30,40,50] \\]
+
+Mean:
+
+\\[ \mu=30 \\]
+
+Calculate deviations:
+
+| Value | Deviation | Squared deviation |
+| ----- | --------- | ----------------- |
+| 10    | -20       | 400               |
+| 20    | -10       | 100               |
+| 30    | 0         | 0                 |
+| 40    | 10        | 100               |
+| 50    | 20        | 400               |
+
+Sum of squared deviations:
+
+\\[ 400+100+0+100+400=1000 \\]
+
+Population variance:
+
+\\[ \sigma^2=\frac{1000}{5}=200 \\]
+
+Sample variance:
+
+\\[ s^2=\frac{1000}{4}=250 \\]
+
+**Python implementation:**
+
+```
+import numpy as npvalues = [10, 20, 30, 40, 50]print("Population variance:", np.var(values))print("Sample variance:", np.var(values, ddof=1))
+```
+
+Output:
+
+```
+Population variance: 200.0
+Sample variance: 250.0
+```
+
+Notice that NumPy's default variance uses the population denominator (`ddof=0`).
+
+Pandas:
+
+```
+df["Age"].var()
+```
+
+Pandas uses sample variance by default (`ddof=1`).
+
+### **C. Standard deviation**
+
+Standard deviation is the square root of variance.
+
+\\[ \sigma=\sqrt{\sigma^2} \\]
+
+For our dataset:
+
+\\[ Variance=200 \\]
+
+\\[ StandardDeviation=\sqrt{200} \\]
+
+\\[ \sigma\approx14.142 \\]
+
+**Why do we need standard deviation if variance already exists?**
+
+Variance is measured in squared units.
+
+If the original feature is measured in years, variance is measured in years squared.
+
+Standard deviation returns the measurement to the original unit, making it easier to interpret.
+
+Python:
+
+```
+import numpy as npvalues = [10, 20, 30, 40, 50]print("Population SD:", np.std(values))print("Sample SD:", np.std(values, ddof=1))
+```
+
+Pandas:
+
+```
+df["Age"].std()
+```
+
+**Interpretation:**
+
+- Low standard deviation: observations are relatively close to the mean.
+- High standard deviation: observations are more spread out.
+
+A high standard deviation is not automatically bad. It depends on the feature and the business problem.
+
+### **D. Interquartile Range (IQR)**
+
+IQR measures the spread of the middle 50% of the data.
+
+First, understand quartiles.
+
+- Q1: 25th percentile.
+- Q2: 50th percentile (median).
+- Q3: 75th percentile.
+
+Formula:
+
+\\[ IQR=Q3-Q1 \\]
+
+Example:
+
+\\[ [10,20,30,40,50,60,70,80,90] \\]
+
+For this dataset:
+
+\\[ Q1=30,\quad Q2=50,\quad Q3=70 \\]
+
+Therefore:
+
+\\[ IQR=70-30=40 \\]
+
+Python:
+
+```
+Q1 = df["Age"].quantile(0.25)Q3 = df["Age"].quantile(0.75)IQR = Q3 - Q1print("Q1:", Q1)print("Q3:", Q3)print("IQR:", IQR)
+```
+
+**How is IQR used to identify potential outliers?**
+
+A common statistical rule is:
+
+\\[ Lower=Q1-1.5(IQR) \\]
+
+\\[ Upper=Q3+1.5(IQR) \\]
+
+Values below the lower boundary or above the upper boundary are flagged as potential outliers.
+
+Remember: an outlier is not necessarily an incorrect value. It could be a genuine but unusual observation.
+
+## **5. Measures of position — Percentiles and quartiles**
+
+Measures of position tell us where a particular observation stands compared with the rest of the dataset.
+
+### **A. Percentiles**
+
+A percentile divides ordered data into 100 parts.
+
+For example:
+
+- 25th percentile: 25% of observations are at or below this value.
+- 50th percentile: 50% of observations are at or below this value.
+- 90th percentile: 90% of observations are at or below this value.
+
+Suppose a company's customer spending has a 90th percentile of ₹50,000.
+
+This means approximately 90% of customer spending observations are at or below ₹50,000, and approximately 10% are above it.
+
+Python:
+
+```
+import numpy as npspending = [1000, 2000, 3000, 5000, 8000,            10000, 15000, 20000, 30000, 60000]print("25th percentile:", np.percentile(spending, 25))print("50th percentile:", np.percentile(spending, 50))print("90th percentile:", np.percentile(spending, 90))
+```
+
+Pandas:
+
+```
+df["Salary"].quantile(0.90)
+```
+
+Percentiles are useful for:
+
+- Identifying high-value customers.
+- Understanding salary distributions.
+- Detecting unusual observations.
+- Setting business thresholds.
+- Comparing individual observations with a population.
+
+### **B. Quartiles**
+
+Quartiles divide sorted data into four sections.
+
+| Quartile | Percentile | Meaning                |
+| -------- | ---------- | ---------------------- |
+| Q1       | 25th       | First quarter boundary |
+| Q2       | 50th       | Median                 |
+| Q3       | 75th       | Third quarter boundary |
+
+[The Evolution of a ggplot (Ep. 1) - Cédric Scherer](https://images.openai.com/static-rsc-4/ZclQqWxOGXMMZ5Jat3nJ_xeI7fTJkgAIzgOHap_CiiRxDoD2HgXPio4clcqrxpXMatQp9KPhEVsGv_6T11OnCCkEz2QwLokj0wgYnhTAqyCvBghL4vVBvB4RLhPKZVb6fHqOOjgjtspVaJPS4vgaV8gxVun0lYwttz1hKe_neGY?purpose=inline)
+
+[cedricscherer.com](https://www.cedricscherer.com/2019/05/17/the-evolution-of-a-ggplot-ep.-1/?utm_source=chatgpt.com)
+
+Quartiles are particularly useful for understanding distributions and detecting potential outliers using box plots.
+
+## **6. Measures of distribution shape**
+
+Two datasets can have the same mean and standard deviation but still have very different distributions.
+
+To understand the shape of data, we study:
+
+1. Skewness
+2. Kurtosis
+
+### **A. Skewness**
+
+Skewness measures the asymmetry of a distribution.
+
+In simple terms, it tells us whether a distribution has a longer tail on the left or right side.
+
+There are three main situations.
+
+**1. Symmetrical distribution**
+
+[What is Mode in Statistics? Definition, Formulas & Examples](https://images.openai.com/static-rsc-4/-P6HrUAQvP9QjBxiEgY4YfPL5H2HWMomfJia7x4hdjwdY9UWb79BvUCHIqOxBEpeTUJNtGOYrah5m8jaovfmT4-XSUa1rPSonZ6ozzdu9moWAMUEWtEoXgALjoi2sAmgIfgKeBptft_oyDujZXajIfSZyAgEktRopptjst2P2AI?purpose=inline)
+
+[statisticsfundamentals.com](https://statisticsfundamentals.com/descriptive-statistics/mode/?utm_source=chatgpt.com)
+
+A symmetrical distribution has approximately equal-shaped left and right sides.
+
+For a perfectly symmetric unimodal distribution:
+
+\\[ Mean=Median=Mode \\]
+
+Example: an ideal normal distribution.
+
+**2. Positive skewness (right-skewed)**
+
+[Understanding Skewness And Kurtosis And How to Plot Them | DataCamp](https://images.openai.com/static-rsc-4/Ab0DBn8j_EG_kZe4dcyTb2eEl1KC58YQF4tffE93brV1FZjulcJq5io5cBU2jW-pkz_AB9hoz1QUd0FkNcAGGSzpbD5rK0ehNrguBZuXBZW0IZJPuZhDC2RXrlFls3Lciwgoidexxkllhs4eOZDXoKWsb5vsYHfkQbQaWYYUQY8?purpose=inline)
+
+[datacamp.com](https://www.datacamp.com/tutorial/understanding-skewness-and-kurtosis?utm_source=chatgpt.com)
+
+The right tail is longer.
+
+Example: customer income or spending, where a small number of customers spend extremely large amounts.
+
+Often:
+
+\\[ Mean>Median \\]
+
+**3. Negative skewness (left-skewed)**
+
+[Understanding Skewness And Kurtosis And How to Plot Them | DataCamp](https://images.openai.com/static-rsc-4/72fKEnLQbpqkfUM-k7hpJr1Tdk6kem7VKEstGCn5myqki_iIvjrylCd_uST5ph64IBe4lVuA0Am3A0KIhiFa2Ga-J6u_9HbZxd1DnbsktRPIfoTEUqXv_zDeOdCt2sBoQK1y5EhrOGpe10eREKfnheWpasoD9UShBnAFLC3z7SU?purpose=inline)
+
+[datacamp.com](https://www.datacamp.com/tutorial/understanding-skewness-and-kurtosis?utm_source=chatgpt.com)
+
+The left tail is longer.
+
+Example: a very easy examination where most participants score highly but a few score very poorly.
+
+Often:
+
+\\[ Mean\<Median \\]
+
+These mean-median relationships are useful guidelines, not universal mathematical laws for every dataset.
+
+**Python implementation:**
+
+```
+import pandas as pdprint(df["Salary"].skew())
+```
+
+Interpretation:
+
+| Skewness        | General interpretation |
+| --------------- | ---------------------- |
+| Approximately 0 | Roughly symmetric      |
+| Greater than 0  | Right-skewed           |
+| Less than 0     | Left-skewed            |
+
+There is no universal threshold at which skewness becomes significant. Its magnitude should be interpreted in context and alongside a histogram or other distribution plot.
+
+### **B. Kurtosis**
+
+Kurtosis describes aspects of the tail behavior of a distribution, particularly how prone it is to extreme observations compared with a normal distribution.
+
+In Pandas and SciPy, the commonly used default is **excess kurtosis**, where a normal distribution has a value of approximately zero.
+
+Three common descriptions are:
+
+- **Mesokurtic:** Similar kurtosis to a normal distribution.
+- **Leptokurtic:** Higher kurtosis; relatively heavier tails.
+- **Platykurtic:** Lower kurtosis; relatively lighter tails.
+
+[Basic Statistics Crash Course – 365 Data Science](https://images.openai.com/static-rsc-4/cfdlGXmFrPklfLMYjFqSy1paJZUkHEcDl7EjPj5MgS4lj1RjQdQ3mSU0rXcNx50YfEsudSukgtu5BMerSfF3mSPXs_aZZQ1QFBfAULS7NYukerd95m0U_TWlVqIOMnj5lvikrfNWPdiIcq4wLDSQ82X1UpQjLfJRZ_Uo6mZy9LQ?purpose=inline)
+
+[365datascience.com](https://365datascience.com/tutorials/basic-statistics-crash-course/?utm_source=chatgpt.com)
+
+Python:
+
+```
+print(df["Salary"].kurt())
+```
+
+Why is kurtosis useful in EDA?
+
+Suppose you are analyzing financial transactions. A feature may contain occasional extremely large transactions. Kurtosis can help reveal unusually heavy-tailed behavior that deserves further investigation.
+
+**Important:** Kurtosis is not simply a measure of how tall or narrow a graph looks. It is strongly related to tail behavior and extreme observations.
+
+## **7. Descriptive statistics for categorical data**
+
+So far, we have mainly discussed numerical features.
+
+But real datasets also contain categorical features.
+
+Example:
+
+| Customer | City      | Payment |
+| -------- | --------- | ------- |
+| A        | Hyderabad | UPI     |
+| B        | Chennai   | Card    |
+| C        | Hyderabad | UPI     |
+| D        | Bangalore | Cash    |
+| E        | Hyderabad | Card    |
+
+For categorical data, we commonly calculate:
+
+- Frequency: number of occurrences of each category.
+- Relative frequency: proportion of occurrences.
+- Percentage distribution.
+- Mode: most frequently occurring category.
+- Number of unique categories.
+
+### **A. Frequency distribution**
+
+Frequency tells us how often each category appears.
+
+```
+print(df["City"].value_counts())
+```
+
+Possible output:
+
+```
+Hyderabad    3
+Chennai      1
+Bangalore    1
+```
+
+### **B. Relative frequency**
+
+Relative frequency is the frequency divided by the total number of observations.
+
+\\[ RelativeFrequency=\frac{Frequency}{Total} \\]
+
+```
+print(df["City"].value_counts(normalize=True))
+```
+
+### **C. Percentage distribution**
+
+```
+print(df["City"].value_counts(normalize=True) * 100)
+```
+
+### **D. Unique values and category counts**
+
+```
+print(df["City"].unique())print(df["City"].nunique())
+```
+
+- `unique()` returns distinct values.
+- `nunique()` counts distinct values.
+
+### **Why is this useful in ML?**
+
+Suppose a dataset contains a `Payment_Method` feature:
+
+| Payment method | Frequency |
+| -------------- | --------- |
+| UPI            | 850       |
+| Card           | 120       |
+| Cash           | 30        |
+
+This distribution tells us that UPI dominates the dataset.
+
+That may influence how we interpret the data, encode categories, and investigate potential sampling bias.
+
+## **8. Descriptive statistics using Pandas —&#x20;**`describe()`
+
+Now let's understand one of the most useful functions in EDA.
+
+Pandas provides:
+
+```
+df.describe()
+```
+
+This automatically calculates several descriptive statistics for numerical columns.
+
+Consider this dataset:
+
+```
+import pandas as pddata = {    "Age": [20, 25, 30, 35, 40, 45, 50],    "Salary": [20000, 25000, 30000, 40000,               50000, 60000, 150000],    "Purchases": [2, 3, 4, 5, 6, 8, 10]}df = pd.DataFrame(data)print(df.describe())
+```
+
+The output contains these measurements:
+
+| Statistic | Meaning                            |
+| --------- | ---------------------------------- |
+| `count`   | Number of non-missing observations |
+| `mean`    | Arithmetic average                 |
+| `std`     | Sample standard deviation          |
+| `min`     | Minimum value                      |
+| `25%`     | First quartile                     |
+| `50%`     | Median                             |
+| `75%`     | Third quartile                     |
+| `max`     | Maximum value                      |
+
+### **Understanding each output**
+
+**1. count**
+
+```
+df["Age"].count()
+```
+
+Counts non-missing values. It does not necessarily equal the total number of rows.
+
+**2. mean**
+
+```
+df["Age"].mean()
+```
+
+Calculates the arithmetic average.
+
+**3. std**
+
+```
+df["Age"].std()
+```
+
+Calculates sample standard deviation by default.
+
+**4. min and max**
+
+```
+df["Age"].min()df["Age"].max()
+```
+
+Finds the smallest and largest values.
+
+**5. Quartiles**
+
+```
+df["Age"].quantile(0.25)df["Age"].quantile(0.50)df["Age"].quantile(0.75)
+```
+
+Calculates the 25th, 50th and 75th percentiles.
+
+### **What about categorical columns?**
+
+By default, `describe()` focuses on numerical columns.
+
+To examine categorical columns:
+
+```
+df.describe(include="object")
+```
+
+For all columns:
+
+```
+df.describe(include="all")
+```
+
+Categorical output can contain:
+
+- `count`: non-missing values.
+- `unique`: number of distinct values.
+- `top`: most frequent value.
+- `freq`: frequency of the most frequent value.
+
+## **9. Complete descriptive statistics report using Pandas**
+
+In an actual ML project, you should not stop at `describe()`.
+
+You should create a structured report that helps you understand the dataset.
+
+```
+import pandas as pdimport numpy as npdata = {    "Age": [22, 25, 30, 35, 40, 45, 50, 55],    "Salary": [20000, 25000, 30000, 35000,               45000, 55000, 70000, 200000],    "Purchases": [2, 3, 4, 5, 6, 7, 8, 10],    "City": [        "Hyderabad", "Chennai", "Hyderabad", "Bangalore",        "Chennai", "Hyderabad", "Bangalore", "Hyderabad"    ]}df = pd.DataFrame(data)# General dataset informationprint("DATASET INFORMATION")print(df.info())# Numerical descriptive statisticsprint("\nNUMERICAL STATISTICS")print(df.describe())# Categorical descriptive statisticsprint("\nCATEGORICAL STATISTICS")print(df.describe(include="object"))# Additional numerical statisticsnumeric_cols = df.select_dtypes(include="number").columnsfor col in numeric_cols:    print(f"\nStatistics for {col}")    print("Mean:", df[col].mean())    print("Median:", df[col].median())    print("Mode:", df[col].mode().tolist())    print("Variance:", df[col].var())    print("Standard Deviation:", df[col].std())    print("Range:", df[col].max() - df[col].min())    print("Skewness:", df[col].skew())    print("Kurtosis:", df[col].kurt())# Categorical frequencyprint("\nCITY DISTRIBUTION")print(df["City"].value_counts())# Missing valuesprint("\nMISSING VALUES")print(df.isnull().sum())
+```
+
+### **How to interpret the results**
+
+Suppose the Salary column shows:
+
+- Mean = ₹62,500
+- Median = ₹40,000
+- Maximum = ₹200,000
+
+What can you infer?
+
+The mean is considerably higher than the median, suggesting that some relatively high salaries are pulling the average upward.
+
+You should investigate the distribution and extreme values before deciding whether any preprocessing is necessary.
+
+Do not automatically remove the ₹200,000 value. It may be a legitimate salary.
+
+## **10. Visualizing descriptive statistics**
+
+Numbers are useful, but visualizations make patterns easier to recognize.
+
+Descriptive statistics and visualization complement each other.
+
+Here are four important visualizations used alongside descriptive statistics.
+
+### **A. Histogram — Understanding distribution**
+
+[Explain all the topics in detail, including their types, examples, advant..](https://images.openai.com/static-rsc-4/X4qEvzPv87SttywOXkKzod0YctCFPriksVpVT-nK6IQgRUXuGo7Adooy9T3sOhFNu6ytbqQFVOolDk1CPLnpKTA34C31g_uPO4cwWBYHgaFc-WY2ejJOaAG3cKJa1vodNkbPiwXPrb0R1dpe8EHVsdaz64dtuGSTBEH03QuFMxQ?purpose=inline)
+
+[askfilo.com](https://askfilo.com/user-question-answers-smart-solutions/explain-all-the-topics-in-detail-including-their-types-3531333333373833?utm_source=chatgpt.com)
+
+A histogram divides numerical values into intervals called *bins* and displays how many observations fall into each interval.
+
+```
+import matplotlib.pyplot as pltplt.hist(df["Age"], bins=5, edgecolor="black")plt.xlabel("Age")plt.ylabel("Frequency")plt.title("Age Distribution")plt.show()
+```
+
+Useful for understanding:
+
+- Concentration of observations.
+- Distribution shape.
+- Skewness.
+- Possible gaps and unusual values.
+
+### **B. Box plot — Understanding spread and outliers**
+
+[Chapter 2: The Middle and the Mess — A Little Bit of Everything in Biostatistics for Health Science Students](https://images.openai.com/static-rsc-4/OUce9PnoLYaB4sJ8wuK0QkiKKkxwq41Hu_rmehZdZoEMsiwz4XmlTrRBSQ_8_8EZZkNLY2RKXF2JZAY_7aSvVtTt0RGgXbDCo3f4XNzVGlu6pc-ARWZr6zdQOnshg5obqFP3aTQ8aaG2h8XPeQ_K1L-c7Avhrmwxy8Mk09lkbNU?purpose=inline)
+
+[paytonyau.github.io](https://paytonyau.github.io/biostats-book/chapters/02_middle.html?utm_source=chatgpt.com)
+
+```
+plt.boxplot(df["Salary"])plt.ylabel("Salary")plt.title("Salary Distribution")plt.show()
+```
+
+A box plot displays:
+
+- Median.
+- First and third quartiles.
+- Interquartile range.
+- Whiskers.
+- Potential outliers.
+
+### **C. Bar chart — Categorical frequency**
+
+[Exploratory Data Analysis of Zomato Data in Python: Unveiling Insights for Restaurant Success | by Vijay Sundaram Mohana | Medium](https://images.openai.com/static-rsc-4/lREIN38UjOyhiQ_hU3hWe2pocEPXymKWesKrElpRE1qVKvNz1o2U1iYre2CYfh0WM-1qxGVP9edKPkO6DObJn0027x-SkJPJCMU2QF6gL7gc5ssgqEopZaFUioXlUV5Fl2vz17I8KYhkVVk8NiK74KmX-qNNa1Izrw_zzQbmGZ8?purpose=inline)
+
+[medium.com](https://medium.com/%40vijay_sundaram/exploratory-data-analysis-of-zomato-data-in-python-unveiling-insights-for-restaurant-success-0db332f95bab?utm_source=chatgpt.com)
+
+```
+df["City"].value_counts().plot(kind="bar")plt.xlabel("City")plt.ylabel("Number of Customers")plt.title("Customer Distribution by City")plt.show()
+```
+
+Useful for understanding which categories occur most frequently.
+
+### **D. Scatter plot — Relationship between two numerical features**
+
+[Customer-Segmentation-Project | A project I created implementing customer segmentation using an artificial dataset from Kaggle.](https://images.openai.com/static-rsc-4/0vn9eQfIMxZK7k9jnCaIpJ3z6njMfqWnKMsh4tQtazD-QhHZWggvhWI6OFdFG6ZiwiYtrPmDjifmZ1JQQ7h7ynMCq2m7KZAW8X5PKf7ChXcE2Et-YzTYEfIarAgjWQ6lUmfvE8YKcqE05OYx_AE6Ij5fz-0wVCfdYs8XlZdSUps?purpose=inline)
+
+[briandoce.github.io](https://briandoce.github.io/Customer-Segmentation-Project/?utm_source=chatgpt.com)
+
+```
+plt.scatter(df["Salary"], df["Purchases"])plt.xlabel("Salary")plt.ylabel("Purchases")plt.title("Salary vs Purchases")plt.show()
+```
+
+Useful for examining whether two numerical features appear to have a relationship.
+
+A scatter plot can reveal:
+
+- Positive relationships.
+- Negative relationships.
+- Clusters.
+- Unusual observations.
+- Nonlinear patterns.
+
+A visible relationship does not automatically establish causation.
+
+## **11. How descriptive statistics helps Machine Learning developers**
+
+This is where EDA becomes especially important.
+
+Descriptive statistics is not simply about calculating averages. It helps you make informed decisions before training your ML model.
+
+Consider these situations:
+
+| Observation from EDA                         | Possible ML decision                                          |
+| -------------------------------------------- | ------------------------------------------------------------- |
+| Missing values in Salary                     | Investigate and choose an imputation strategy                 |
+| Very large Salary values                     | Investigate outliers and data validity                        |
+| Salary has strong right skew                 | Consider suitable transformations if justified                |
+| A categorical feature has many unique values | Investigate encoding strategies                               |
+| A feature has almost no variation            | Assess whether it provides useful information                 |
+| Target classes are highly imbalanced         | Consider suitable evaluation metrics and splitting strategies |
+| Two features are strongly correlated         | Investigate redundancy and multicollinearity where relevant   |
+
+### **Example: Why mean and median matter for missing-value treatment**
+
+Suppose your Salary feature is:
+
+\\[ [20000,25000,30000,35000,40000,500000] \\]
+
+Mean:
+
+\\[ 108333.33 \\]
+
+Median:
+
+\\[ 32500 \\]
+
+If you replace a missing salary with the mean, the replacement will be approximately ₹108,333.
+
+If you replace it with the median, the replacement will be ₹32,500.
+
+Which is better?
+
+There is no universal answer, but the median may be a more representative choice for this highly skewed example.
+
+Descriptive statistics helps you identify why the choice matters.
+
+### **Example: Identifying a nearly constant feature**
+
+Suppose a dataset has a feature called `Country_Code`:
+
+```
+91, 91, 91, 91, 91, 91, 91, 91
+```
+
+It has almost no variation.
+
+A feature with no variation cannot help distinguish records in a typical predictive model.
+
+Descriptive statistics can help identify this situation.
+
+However, do not remove a feature solely because its standard deviation is small. Its meaning and predictive role also matter.
+
+## **12. Important differences you should understand**
+
+| Concept            | What it tells us                         |
+| ------------------ | ---------------------------------------- |
+| Mean               | Average value                            |
+| Median             | Middle value                             |
+| Mode               | Most frequent value                      |
+| Range              | Difference between maximum and minimum   |
+| Variance           | Average squared deviation                |
+| Standard deviation | Spread in original units                 |
+| IQR                | Spread of the middle 50%                 |
+| Percentile         | Relative position in the distribution    |
+| Skewness           | Asymmetry of distribution                |
+| Kurtosis           | Tail behavior and extreme-value tendency |
+| Frequency          | Number of occurrences                    |
+
+### **Common mistakes in descriptive statistics**
+
+1. Assuming mean always represents the typical value.
+2. Ignoring outliers when interpreting mean and standard deviation.
+3. Confusing variance with standard deviation.
+4. Treating every outlier as an error.
+5. Calculating statistics without considering missing values.
+6. Assuming correlation means causation.
+7. Ignoring categorical feature distributions.
+8. Assuming a high standard deviation always indicates bad data.
+9. Forgetting that Pandas uses sample variance and standard deviation by default.
+10. Interpreting a statistic without considering the feature's units and business meaning.
+
+# **13. Practical assignment — E-commerce Customer Data Analysis**
+
+Industry-oriented challenge · 100 marks
+
+**Problem statement**
+
+An e-commerce company has collected customer data to understand purchasing behavior and prepare for a future purchase prediction model.
+
+You are working as an ML developer. Before building the prediction model, your responsibility is to perform descriptive statistical analysis and prepare a report explaining the dataset.
+
+### **Dataset**
+
+Create a CSV file called `ecommerce_customers.csv` with at least 100 records.
+
+Use these columns:
+
+| Column         | Description                |
+| -------------- | -------------------------- |
+| Customer_ID    | Unique customer identifier |
+| Age            | Customer age               |
+| Salary         | Annual salary              |
+| Purchases      | Total purchases            |
+| Amount_Spent   | Total spending             |
+| City           | Customer city              |
+| Payment_Method | Payment method             |
+| Purchased      | 0 or 1                     |
+
+Include realistic variations in the values. Include some missing values and a few unusually high spending values so that you can investigate them.
+
+### **Task 1 — Understand the dataset**
+
+- Load the CSV using Pandas.
+- Display the first and last five records.
+- Find the number of rows and columns.
+- Identify numerical and categorical columns.
+- Display data types.
+- Check missing values and duplicate records.
+
+### **Task 2 — Calculate central tendency**
+
+For Age, Salary, Purchases and Amount_Spent:
+
+- Calculate mean.
+- Calculate median.
+- Calculate mode.
+- Compare mean and median.
+- Explain what the differences indicate.
+
+### **Task 3 — Calculate dispersion**
+
+For the numerical columns:
+
+- Calculate minimum and maximum.
+- Calculate range.
+- Calculate variance.
+- Calculate standard deviation.
+- Calculate Q1, Q2 and Q3.
+- Calculate IQR.
+
+### **Task 4 — Distribution analysis**
+
+- Calculate skewness.
+- Calculate kurtosis.
+- Identify potentially unusual observations.
+- Explain whether the numerical distributions appear symmetric or skewed.
+
+### **Task 5 — Categorical analysis**
+
+For City and Payment_Method:
+
+- Calculate frequencies.
+- Calculate relative frequencies.
+- Calculate percentages.
+- Identify the most frequently occurring category.
+- Explain any imbalance you observe.
+
+### **Task 6 — Visualization**
+
+Create:
+
+1. Age histogram.
+2. Salary histogram.
+3. Amount_Spent box plot.
+4. City frequency bar chart.
+5. Salary vs Amount_Spent scatter plot.
+
+### **Task 7 — ML developer interpretation**
+
+Write a report answering:
+
+1. Which numerical features contain potential outliers?
+2. Which features are highly skewed?
+3. Which features may require missing-value treatment?
+4. Which features have low variation?
+5. Which numerical features appear to have a relationship?
+6. What preprocessing decisions would you consider before training a purchase prediction model?
+
+### **Evaluation criteria**
+
+| Component                   | Marks   |
+| --------------------------- | ------- |
+| Dataset understanding       | 10      |
+| Central tendency            | 15      |
+| Dispersion calculations     | 15      |
+| Distribution analysis       | 15      |
+| Categorical analysis        | 10      |
+| Visualization               | 15      |
+| ML developer interpretation | 20      |
+| **Total**                   | **100** |
+
+## **14. Quick knowledge check**
+
+**EDA descriptive statistics quiz**
+
+6/6 answered
+
+**1. Which measure is generally more robust to extreme numerical values?**
+
+Mean
+
+Median
+
+Variance
+
+Range
+
+**Incorrect — Median**
+
+The median depends on the middle position of sorted values rather than the magnitude of extreme observations.
+
+**2. What does standard deviation measure?**
+
+Most frequent value
+
+Middle value
+
+Spread around the mean
+
+Maximum value
+
+**Correct**
+
+Standard deviation measures dispersion around the mean in the original measurement units.
+
+**3. What does IQR represent?**
+
+Entire dataset range
+
+Spread of middle 50%
+
+Average value
+
+Number of categories
+
+**Correct**
+
+IQR is Q3 minus Q1 and describes the spread of the central half of observations.
+
+**4. A distribution has a long right tail. What is it commonly called?**
+
+Negatively skewed
+
+Symmetrical
+
+Positively skewed
+
+Uniform
+
+**Correct**
+
+A long right tail indicates positive or right skewness.
+
+**5. What does df.describe() calculate by default?**
+
+Only missing values
+
+Common descriptive statistics for numerical columns
+
+Only correlations
+
+Only categorical frequencies
+
+**Correct**
+
+By default, describe summarizes numerical columns using count, mean, standard deviation, quartiles, minimum and maximum.
+
+**6. What is the mode?**
+
+Arithmetic average
+
+Middle value
+
+Most frequently occurring value
+
+Difference between maximum and minimum
+
+**Correct**
+
+Mode identifies the most frequent value and can be used with categorical features.
+
+**Score: 5/6**
+
+Retry quiz
+
+## **Final takeaway**
+
+Descriptive statistics gives you the first numerical understanding of your dataset.
+
+Remember the three major questions it answers:
+
+1. **Where are the values concentrated?** — Mean, median and mode.
+2. **How spread out are the values?** — Range, variance, standard deviation and IQR.
+3. **How are the values distributed?** — Percentiles, skewness and kurtosis.
+
+As an ML developer, you should understand your data statistically before asking a model to learn from it.
