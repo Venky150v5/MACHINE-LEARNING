@@ -1,0 +1,911 @@
+# **Label Encoding in Machine Learning — Complete Deep Explanation**
+
+Label Encoding is an important **categorical data preprocessing technique** used in Machine Learning to convert categorical values into numerical representations.
+
+Most Machine Learning algorithms work with numerical inputs. However, real-world datasets frequently contain text-based information such as:
+
+- Gender: Male, Female
+- City: Hyderabad, Chennai, Bangalore
+- Product Category: Electronics, Clothing, Furniture
+- Education: School, Intermediate, Degree, Master's
+- Customer Type: Regular, Premium, VIP
+
+A Machine Learning algorithm generally cannot directly perform mathematical operations on these text categories.
+
+Therefore, we need to convert categorical data into a suitable numerical format.
+
+One way to do this is **Label Encoding**.
+
+Let's understand how it works internally, how to implement it, when to use it and when it can cause problems.
+
+# **1. What is Label Encoding?**
+
+Label Encoding is a technique that converts categorical values into integer numbers by assigning a numerical label to each unique category.
+
+Consider this dataset:
+
+| Customer | City      |
+| -------- | --------- |
+| Ravi     | Hyderabad |
+| Priya    | Chennai   |
+| Arun     | Bangalore |
+| Kiran    | Hyderabad |
+| Sita     | Chennai   |
+
+The `City` column contains three unique categories:
+
+- Hyderabad
+- Chennai
+- Bangalore
+
+Label Encoding assigns an integer to each category.
+
+For example:
+
+| City      | Encoded Value |
+| --------- | ------------- |
+| Hyderabad | 0             |
+| Chennai   | 1             |
+| Bangalore | 2             |
+
+After encoding:
+
+| Customer | City      | City_Encoded |
+| -------- | --------- | ------------ |
+| Ravi     | Hyderabad | 0            |
+| Priya    | Chennai   | 1            |
+| Arun     | Bangalore | 2            |
+| Kiran    | Hyderabad | 0            |
+| Sita     | Chennai   | 1            |
+
+Now the categorical information has a numerical representation.
+
+**How label encoding works**
+
+**Original categorical values**
+
+Hyderabad, Chennai, Bangalore
+
+Label Encoding
+
+**Numerical representation**
+
+0, 1, 2
+
+**Important:** These numbers are identifiers for categories. They do not automatically represent mathematical quantities or rankings.
+
+# **2. Why do we need Label Encoding?**
+
+Consider a dataset used to predict whether a customer purchases a product.
+
+| Age | City      | Purchased |
+| --- | --------- | --------- |
+| 25  | Hyderabad | Yes       |
+| 30  | Chennai   | No        |
+| 35  | Bangalore | Yes       |
+| 28  | Hyderabad | No        |
+
+The `City` and `Purchased` columns contain text.
+
+A model needs an appropriate numerical representation of these features and targets.
+
+For example:
+
+```
+Hyderabad → 0
+Chennai   → 1
+Bangalore → 2
+
+No  → 0
+Yes → 1
+```
+
+The transformed dataset becomes:
+
+| Age | City | Purchased |
+| --- | ---- | --------- |
+| 25  | 0    | 1         |
+| 30  | 1    | 0         |
+| 35  | 2    | 1         |
+| 28  | 0    | 0         |
+
+Now the categorical values have been converted into numbers.
+
+But there is an important problem that we need to understand.
+
+# **3. How does Label Encoding work internally?**
+
+Label Encoding follows a simple mapping process.
+
+Suppose the original categories are:
+
+```
+cities = [    "Hyderabad",    "Chennai",    "Bangalore",    "Hyderabad",    "Chennai"]
+```
+
+The encoder identifies unique categories and assigns integer labels.
+
+Conceptually:
+
+**Step 1:** Identify unique values.
+
+```
+Hyderabad
+Chennai
+Bangalore
+```
+
+**Step 2:** Assign an integer to each category.
+
+```
+Hyderabad → 0
+Chennai   → 1
+Bangalore → 2
+```
+
+**Step 3:** Replace each original value using the mapping.
+
+```
+Hyderabad → 0
+Chennai   → 1
+Bangalore → 2
+Hyderabad → 0
+Chennai   → 1
+```
+
+The important internal idea is that the encoder maintains a mapping between categories and numerical labels.
+
+Mathematically, we can represent the encoding function as:
+
+\\[ f(c_i)=k_i \\]
+
+Where:
+
+- \\(c_i\\) = original category.
+- \\(k_i\\) = assigned integer.
+- \\(f\\) = encoding function.
+
+The encoder uses the same mapping whenever it encounters a known category.
+
+# **4. Implementing Label Encoding using Scikit-learn**
+
+Scikit-learn provides the `LabelEncoder` class.
+
+Import it:
+
+```
+from sklearn.preprocessing import LabelEncoder
+```
+
+Let's implement it.
+
+```
+from sklearn.preprocessing import LabelEncodercities = [    "Hyderabad",    "Chennai",    "Bangalore",    "Hyderabad",    "Chennai"]encoder = LabelEncoder()encoded_cities = encoder.fit_transform(cities)print(encoded_cities)
+```
+
+Expected output:
+
+```
+[2 1 0 2 1]
+```
+
+Why are the numbers different from our earlier example?
+
+Because Scikit-learn's `LabelEncoder` sorts the unique string classes before assigning their integer values.
+
+Its mapping is:
+
+```
+Bangalore  → 0
+Chennai    → 1
+Hyderabad  → 2
+```
+
+You can inspect this mapping:
+
+```
+print(encoder.classes_)
+```
+
+Output:
+
+```
+['Bangalore' 'Chennai' 'Hyderabad']
+```
+
+This is important: **Never assume which integer will be assigned to a category. Inspect the encoder's classes when you need to understand the mapping.**
+
+## **Understanding the important methods**
+
+### **A.&#x20;**`LabelEncoder()`
+
+```
+encoder = LabelEncoder()
+```
+
+Creates an encoder object.
+
+At this point, it has not learned the categories.
+
+### **B.&#x20;**`fit()`
+
+```
+encoder.fit(cities)
+```
+
+Learns the unique categories from the supplied values and establishes their mapping.
+
+For example:
+
+```
+Bangalore  → 0
+Chennai    → 1
+Hyderabad  → 2
+```
+
+### **C.&#x20;**`transform()`
+
+```
+result = encoder.transform(cities)
+```
+
+Converts categories into their assigned numerical labels using the learned mapping.
+
+### **D.&#x20;**`fit_transform()`
+
+```
+result = encoder.fit_transform(cities)
+```
+
+Performs both operations:
+
+1. Learns the category mapping.
+2. Converts the input values.
+
+### **E.&#x20;**`inverse_transform()`
+
+Sometimes we need to convert encoded values back into their original categories.
+
+```
+original_cities = encoder.inverse_transform(    encoded_cities)print(original_cities)
+```
+
+Output:
+
+```
+['Hyderabad' 'Chennai' 'Bangalore' 'Hyderabad' 'Chennai']
+```
+
+This is called inverse transformation.
+
+# **5. Label Encoding using Pandas**
+
+We can also perform category-to-number conversion using Pandas.
+
+There are multiple approaches.
+
+## **A. Using&#x20;**`map()`
+
+This is useful when you want to define the exact mapping yourself.
+
+```
+import pandas as pddf = pd.DataFrame({    "City": [        "Hyderabad",        "Chennai",        "Bangalore",        "Hyderabad",        "Chennai"    ]})city_mapping = {    "Hyderabad": 0,    "Chennai": 1,    "Bangalore": 2}df["City_Encoded"] = df["City"].map(city_mapping)print(df)
+```
+
+Output:
+
+| City      | City_Encoded |
+| --------- | ------------ |
+| Hyderabad | 0            |
+| Chennai   | 1            |
+| Bangalore | 2            |
+| Hyderabad | 0            |
+| Chennai   | 1            |
+
+**Why use&#x20;**`map()`**?**
+
+Because you control exactly which numerical value belongs to each category.
+
+This is especially useful when categories have a meaningful order.
+
+## **B. Using&#x20;**`factorize()`
+
+Pandas also provides:
+
+```
+df["City_Encoded"] = pd.factorize(df["City"])[0]
+```
+
+Example:
+
+```
+cities = [    "Hyderabad",    "Chennai",    "Bangalore",    "Hyderabad"]encoded, categories = pd.factorize(cities)print(encoded)print(categories)
+```
+
+Possible output:
+
+```
+[0 1 2 0]
+
+Index(['Hyderabad', 'Chennai', 'Bangalore'], dtype='object')
+```
+
+Unlike Scikit-learn's `LabelEncoder`, `factorize()` normally assigns codes in order of appearance by default.
+
+It is useful for exploratory data analysis and quick category coding.
+
+## **C. Using&#x20;**`astype("category").cat.codes`
+
+```
+df["City_Encoded"] = (    df["City"].astype("category").cat.codes)
+```
+
+This converts a Pandas categorical column into integer category codes.
+
+Note that missing values are typically represented by `-1` in the resulting category codes.
+
+That `-1` is a missing-value code, not an ordinary learned category.
+
+# **6. Label Encoding for ordinal categorical data**
+
+Now let's understand an important distinction.
+
+Not all categorical columns are the same.
+
+There are two major types:
+
+1. Nominal categorical data.
+2. Ordinal categorical data.
+
+## **A. Nominal categorical data**
+
+Nominal data contains categories without any natural order.
+
+Examples:
+
+- City.
+- Blood group.
+- Product colour.
+- Country.
+- Vehicle type.
+
+For example:
+
+```
+City:
+Hyderabad
+Chennai
+Bangalore
+```
+
+There is no meaningful ranking among these cities.
+
+If we encode:
+
+```
+Hyderabad → 0
+Chennai   → 1
+Bangalore → 2
+```
+
+The model might interpret the numbers as ordered or as having numerical distances, depending on the algorithm.
+
+This can create problems.
+
+## **B. Ordinal categorical data**
+
+Ordinal data contains categories with a meaningful order.
+
+Example: Customer satisfaction.
+
+```
+Poor
+Average
+Good
+Excellent
+```
+
+Here, the categories have a natural ranking.
+
+We can encode them as:
+
+| Satisfaction | Encoded Value |
+| ------------ | ------------- |
+| Poor         | 0             |
+| Average      | 1             |
+| Good         | 2             |
+| Excellent    | 3             |
+
+This numerical representation preserves the order.
+
+For ordinal data, Scikit-learn provides `OrdinalEncoder` for feature columns.
+
+```
+from sklearn.preprocessing import OrdinalEncoderdata = [    ["Poor"],    ["Average"],    ["Good"],    ["Excellent"]]encoder = OrdinalEncoder(    categories=[[        "Poor",        "Average",        "Good",        "Excellent"    ]])result = encoder.fit_transform(data)print(result)
+```
+
+Output:
+
+```
+[[0.]
+ [1.]
+ [2.]
+ [3.]]
+```
+
+Notice that we explicitly specify the order using `categories`.
+
+This prevents accidental ordering based on alphabetical sorting.
+
+# **7. LabelEncoder vs OrdinalEncoder**
+
+These two Scikit-learn classes are related, but their intended purposes differ.
+
+| Feature           | LabelEncoder                | OrdinalEncoder              |
+| ----------------- | --------------------------- | --------------------------- |
+| Main purpose      | Encode target labels        | Encode categorical features |
+| Input shape       | Usually 1D                  | 2D                          |
+| Typical use       | Classification target `y`   | Feature matrix `X`          |
+| Multiple columns  | No, designed for one target | Yes                         |
+| Category ordering | Learned from classes        | Can be explicitly defined   |
+| Output            | Integer labels              | Numerical feature matrix    |
+
+Example of `LabelEncoder`:
+
+```
+from sklearn.preprocessing import LabelEncodery = ["Yes", "No", "Yes", "No"]encoder = LabelEncoder()encoded_y = encoder.fit_transform(y)print(encoded_y)
+```
+
+Example of `OrdinalEncoder`:
+
+```
+from sklearn.preprocessing import OrdinalEncoderX = [    ["Low", "Hyderabad"],    ["Medium", "Chennai"],    ["High", "Bangalore"]]encoder = OrdinalEncoder()encoded_X = encoder.fit_transform(X)print(encoded_X)
+```
+
+**Developer rule:** Use `LabelEncoder` primarily for a classification target, and use a suitable feature encoder for categorical input columns.
+
+Although `LabelEncoder` can technically encode any one-dimensional array of labels, using it directly on nominal input features can introduce unintended numerical ordering.
+
+# **8. The biggest problem with Label Encoding: Artificial ordering**
+
+This is one of the most important concepts in this topic.
+
+Suppose we have a feature:
+
+```
+Colour:
+Red
+Blue
+Green
+```
+
+Label Encoding might produce:
+
+```
+Red   → 0
+Blue  → 1
+Green → 2
+```
+
+But what does this mean mathematically?
+
+The algorithm may interpret:
+
+\\[ Green > Blue > Red \\]
+
+Or, in an algorithm that uses numerical distances:
+
+\\[ Distance(Red,Green)=2 \\]
+
+\\[ Distance(Red,Blue)=1 \\]
+
+But there is no actual reason why green should be twice as far from red as blue is.
+
+This is called **artificial ordinal information** introduced by encoding.
+
+It can negatively affect some algorithms.
+
+## **Example: Linear regression**
+
+Suppose we encode:
+
+| Colour | Encoded value | Price |
+| ------ | ------------- | ----- |
+| Red    | 0             | 100   |
+| Blue   | 1             | 200   |
+| Green  | 2             | 300   |
+
+A linear model may learn:
+
+\\[ Price=100+100(ColourCode) \\]
+
+This implies an artificial linear relationship between the category codes and price.
+
+But if we change the encoding:
+
+```
+Red   → 2
+Blue  → 0
+Green → 1
+```
+
+The model can learn a different relationship.
+
+The underlying categories did not change. Only the arbitrary codes changed.
+
+That tells us the original encoding introduced an unintended numerical structure.
+
+## **Which algorithms can be affected?**
+
+| Algorithm           | Why arbitrary integer codes can be problematic |
+| ------------------- | ---------------------------------------------- |
+| Linear Regression   | Assumes numerical relationships                |
+| Logistic Regression | Uses numerical coefficients                    |
+| KNN                 | Calculates distances                           |
+| SVM                 | Uses numerical geometry                        |
+| Neural Networks     | Learn from numerical input representations     |
+| K-Means             | Uses distances between points                  |
+
+**Important exception:** Tree-based algorithms such as Decision Trees and Random Forests can sometimes work reasonably with integer-coded categories, but they may still impose artificial split ordering. Native categorical handling or one-hot encoding may be preferable depending on the model and library.
+
+# **9. Difference between Label Encoding and One-Hot Encoding**
+
+This distinction is extremely important.
+
+Both methods convert categorical data into numerical representations, but they work differently.
+
+Suppose the feature is:
+
+```
+City:
+Hyderabad
+Chennai
+Bangalore
+```
+
+## **A. Label Encoding**
+
+| City      | Encoded |
+| --------- | ------- |
+| Hyderabad | 2       |
+| Chennai   | 1       |
+| Bangalore | 0       |
+
+One feature column becomes one numerical column.
+
+## **B. One-Hot Encoding**
+
+One-Hot Encoding creates a separate binary column for each category.
+
+| City      | Bangalore | Chennai | Hyderabad |
+| --------- | --------- | ------- | --------- |
+| Hyderabad | 0         | 0       | 1         |
+| Chennai   | 0         | 1       | 0         |
+| Bangalore | 1         | 0       | 0         |
+
+Each category is represented by its own column.
+
+**Label Encoding**
+
+One numerical column
+
+# **0, 1, 2**
+
+Compact representation
+
+**One-Hot Encoding**
+
+Multiple binary columns
+
+# **0 / 1**
+
+Does not impose a category ranking
+
+### **One-Hot Encoding implementation**
+
+```
+from sklearn.preprocessing import OneHotEncodercities = [    ["Hyderabad"],    ["Chennai"],    ["Bangalore"],    ["Hyderabad"]]encoder = OneHotEncoder(    sparse_output=False)result = encoder.fit_transform(cities)print(result)print(encoder.categories_)
+```
+
+For newer Scikit-learn versions, `sparse_output=False` returns a dense array. Older versions use `sparse=False`.
+
+Example output, with columns ordered Bangalore, Chennai, Hyderabad:
+
+```
+[[0. 0. 1.]
+ [0. 1. 0.]
+ [1. 0. 0.]
+ [0. 0. 1.]]
+```
+
+### **When should we use which?**
+
+| Situation                                   | Suitable approach                                                                                   |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Classification target labels                | LabelEncoder                                                                                        |
+| Nominal feature with a few categories       | OneHotEncoder                                                                                       |
+| Ordered feature                             | OrdinalEncoder                                                                                      |
+| Nominal feature with many unique categories | Consider alternatives such as target encoding, feature hashing or model-native categorical handling |
+| Numerical features                          | No categorical encoding required                                                                    |
+
+Target encoding and other high-cardinality approaches require careful cross-validation and leakage control.
+
+# **10. Handling unseen categories**
+
+This is an important real-world deployment problem.
+
+Imagine you trained your encoder using:
+
+```
+Hyderabad
+Chennai
+Bangalore
+```
+
+Now your production system receives:
+
+```
+Mumbai
+```
+
+The encoder has never seen Mumbai.
+
+What happens?
+
+With `LabelEncoder`:
+
+```
+from sklearn.preprocessing import LabelEncoderencoder = LabelEncoder()encoder.fit([    "Hyderabad",    "Chennai",    "Bangalore"])print(encoder.transform(["Mumbai"]))
+```
+
+It raises a `ValueError` because Mumbai is an unknown class.
+
+This can cause an error in a deployed prediction system.
+
+### **How can we handle unseen categories?**
+
+For categorical feature columns, `OneHotEncoder` provides:
+
+```
+from sklearn.preprocessing import OneHotEncoderencoder = OneHotEncoder(    handle_unknown="ignore",    sparse_output=False)
+```
+
+When an unseen category appears, the encoder produces zeros for that feature's encoded category columns rather than raising an error.
+
+For ordinal feature columns, `OrdinalEncoder` provides:
+
+```
+from sklearn.preprocessing import OrdinalEncoderencoder = OrdinalEncoder(    handle_unknown="use_encoded_value",    unknown_value=-1)
+```
+
+Now unknown categories receive `-1`.
+
+Be careful: `-1` is a numerical code, not a natural category ranking. The model must be designed to handle it appropriately.
+
+# **11. Label Encoding and data leakage**
+
+Let's understand another important developer-level issue.
+
+Suppose your dataset has:
+
+```
+Training categories:
+Hyderabad
+Chennai
+Bangalore
+```
+
+Testing categories:
+
+```
+Mumbai
+Hyderabad
+```
+
+If you fit the encoder on the complete dataset before splitting, you have allowed test-set information to influence preprocessing.
+
+For many encoders, the learned categories are part of the preprocessing state.
+
+The safer workflow is:
+
+1. Split training and test data.
+2. Fit the encoder using training data.
+3. Transform training data.
+4. Transform test data using the same fitted encoder.
+5. Handle unknown test categories explicitly.
+
+For example, with One-Hot Encoding:
+
+```
+from sklearn.model_selection import train_test_splitfrom sklearn.preprocessing import OneHotEncoderX = [    ["Hyderabad"],    ["Chennai"],    ["Bangalore"],    ["Hyderabad"],    ["Mumbai"],    ["Chennai"]]X_train, X_test = train_test_split(    X,    test_size=0.33,    random_state=42)encoder = OneHotEncoder(    handle_unknown="ignore",    sparse_output=False)X_train_encoded = encoder.fit_transform(X_train)X_test_encoded = encoder.transform(X_test)print(X_train_encoded)print(X_test_encoded)
+```
+
+Notice that the test data is transformed using the training encoder's mapping.
+
+This ensures consistent feature columns.
+
+# **12. Complete practical example: Customer purchase prediction**
+
+Let's combine the concepts.
+
+### **Original dataset**
+
+```
+import pandas as pddf = pd.DataFrame({    "Age": [22, 25, 30, 35, 40, 28],    "City": [        "Hyderabad",        "Chennai",        "Bangalore",        "Hyderabad",        "Chennai",        "Bangalore"    ],    "Membership": [        "Silver",        "Gold",        "Premium",        "Silver",        "Premium",        "Gold"    ],    "Purchased": [        "Yes",        "No",        "Yes",        "Yes",        "No",        "Yes"    ]})print(df)
+```
+
+We have:
+
+- `Age`: Numerical feature.
+- `City`: Nominal categorical feature.
+- `Membership`: Ordinal categorical feature, assuming Silver < Gold < Premium.
+- `Purchased`: Classification target.
+
+### **Step 1: Separate features and target**
+
+```
+X = df.drop(columns=["Purchased"])y = df["Purchased"]
+```
+
+### **Step 2: Split data**
+
+```
+from sklearn.model_selection import train_test_splitX_train, X_test, y_train, y_test = train_test_split(    X,    y,    test_size=0.33,    random_state=42)
+```
+
+### **Step 3: Encode the nominal feature and ordinal feature**
+
+```
+from sklearn.compose import ColumnTransformerfrom sklearn.preprocessing import OneHotEncoder, OrdinalEncoderfrom sklearn.preprocessing import StandardScalerfrom sklearn.pipeline import Pipelinefrom sklearn.impute import SimpleImputernumerical_features = ["Age"]nominal_features = ["City"]ordinal_features = ["Membership"]numerical_pipeline = Pipeline([    ("imputer", SimpleImputer(strategy="median")),    ("scaler", StandardScaler())])nominal_pipeline = Pipeline([    ("imputer", SimpleImputer(strategy="most_frequent")),    ("encoder", OneHotEncoder(handle_unknown="ignore"))])ordinal_pipeline = Pipeline([    (        "encoder",        OrdinalEncoder(            categories=[["Silver", "Gold", "Premium"]],            handle_unknown="use_encoded_value",            unknown_value=-1        )    )])preprocessor = ColumnTransformer([    ("numerical", numerical_pipeline, numerical_features),    ("nominal", nominal_pipeline, nominal_features),    ("ordinal", ordinal_pipeline, ordinal_features)])
+```
+
+### **Step 4: Encode the target**
+
+```
+from sklearn.preprocessing import LabelEncodertarget_encoder = LabelEncoder()y_train_encoded = target_encoder.fit_transform(y_train)y_test_encoded = target_encoder.transform(y_test)
+```
+
+### **Step 5: Transform the feature data**
+
+```
+X_train_encoded = preprocessor.fit_transform(X_train)X_test_encoded = preprocessor.transform(X_test)
+```
+
+### **Step 6: Train a classifier**
+
+```
+from sklearn.ensemble import RandomForestClassifiermodel = RandomForestClassifier(    random_state=42)model.fit(    X_train_encoded,    y_train_encoded)predictions = model.predict(X_test_encoded)print(predictions)
+```
+
+### **Step 7: Convert predicted labels back**
+
+```
+original_predictions = target_encoder.inverse_transform(    predictions)print(original_predictions)
+```
+
+This converts the model's numerical predictions back to `"Yes"` and `"No"`.
+
+Note: This small dataset demonstrates the preprocessing workflow only. It is far too small to assess real-world model performance.
+
+# **13. Common mistakes developers make**
+
+| Mistake                                              | Why it is a problem                               |
+| ---------------------------------------------------- | ------------------------------------------------- |
+| Encoding every categorical feature with LabelEncoder | Can introduce artificial ordering                 |
+| Using different mappings in training and testing     | Makes numerical representations inconsistent      |
+| Fitting the encoder on test data                     | Can cause preprocessing leakage                   |
+| Assuming 0, 1, 2 have meaningful order               | They may only be category identifiers             |
+| Forgetting unseen categories                         | Can cause production errors                       |
+| Encoding missing values without a strategy           | May create unintended categories or invalid codes |
+| Using arbitrary ordinal mappings                     | Can communicate a false ranking                   |
+
+# **14. Quick revision: Important functions**
+
+| Function              | Purpose                                       |
+| --------------------- | --------------------------------------------- |
+| `LabelEncoder()`      | Create target-label encoder                   |
+| `fit()`               | Learn categories                              |
+| `transform()`         | Convert categories into numbers               |
+| `fit_transform()`     | Learn and encode                              |
+| `inverse_transform()` | Convert numerical labels back                 |
+| `classes_`            | Inspect learned target classes                |
+| `OrdinalEncoder()`    | Encode ordered or categorical feature columns |
+| `OneHotEncoder()`     | Create binary category columns                |
+| `pd.factorize()`      | Convert categories to integer codes           |
+| `Series.map()`        | Apply a custom category mapping               |
+
+# **15. Practical assignment: Customer subscription classification**
+
+ML developer challenge
+
+## **Problem statement**
+
+A subscription-based company wants to predict whether a customer will subscribe to its premium service.
+
+Its dataset contains categorical features such as city, occupation, education and membership level.
+
+Your task is to identify the appropriate encoding method for each feature and build a complete preprocessing system.
+
+### **Dataset**
+
+```
+import pandas as pddata = {    "Age": [22, 25, 30, 35, 40, 28, 32, 45, 27, 38, 29, 50],    "City": [        "Hyderabad", "Chennai", "Bangalore",        "Hyderabad", "Mumbai", "Chennai",        "Bangalore", "Mumbai", "Hyderabad",        "Chennai", "Mumbai", "Bangalore"    ],    "Education": [        "School", "Degree", "Masters",        "Intermediate", "Degree", "Masters",        "School", "Degree", "Intermediate",        "Masters", "Degree", "School"    ],    "Membership": [        "Silver", "Gold", "Premium",        "Silver", "Gold", "Premium",        "Gold", "Premium", "Silver",        "Gold", "Premium", "Silver"    ],    "Subscribed": [        "No", "Yes", "Yes", "No",        "Yes", "Yes", "No", "Yes",        "No", "Yes", "Yes", "No"    ]}df = pd.DataFrame(data)print(df)
+```
+
+## **Your tasks**
+
+**Part A — Understand the dataset**
+
+1. Identify numerical and categorical columns.
+2. Identify nominal and ordinal features.
+3. Explain why each feature belongs to its category.
+
+**Part B — Label Encoding**
+
+1. Apply `LabelEncoder` to the target column.
+2. Display the encoded values.
+3. Display `classes_`.
+4. Perform inverse transformation.
+
+**Part C — Ordinal Encoding**
+
+1. Encode Education with the order:
+   - School
+   - Intermediate
+   - Degree
+   - Masters
+2. Encode Membership with the order:
+   - Silver
+   - Gold
+   - Premium
+3. Explain why this ordering is meaningful.
+
+**Part D — One-Hot Encoding**
+
+1. Apply One-Hot Encoding to City.
+2. Display the generated columns.
+3. Explain why Label Encoding may be unsuitable for City.
+
+**Part E — Complete ML preprocessing**
+
+1. Split training and testing data.
+2. Fit encoders only on training data.
+3. Handle an unseen city in testing data.
+4. Train a classification model.
+5. Convert predicted numerical target labels back to their original categories.
+
+**Part F — Developer analysis**
+
+Explain which encoding method you would select for:
+
+- City
+- Education
+- Membership
+- Subscribed
+
+Justify every selection.
+
+### **Evaluation**
+
+| Component                | Marks   |
+| ------------------------ | ------- |
+| Feature identification   | 15      |
+| Label Encoding           | 15      |
+| Ordinal Encoding         | 15      |
+| One-Hot Encoding         | 15      |
+| Train/test preprocessing | 20      |
+| ML implementation        | 10      |
+| Technical explanation    | 10      |
+| **Total**                | **100** |
+
+## **Final concept to remember**
+
+Label Encoding converts categories into integer labels, but the numbers do not necessarily represent a ranking or a meaningful distance.
+
+The most important distinction is:
+
+- **LabelEncoder:** Commonly used to encode classification target labels.
+- **OrdinalEncoder:** Used for categorical input features where numerical category codes are appropriate, especially when a real order exists.
+- **OneHotEncoder:** Often suitable for nominal input features without a natural order.
+
+Understanding which encoding technique to use is more important than simply knowing how to execute the encoding code.
