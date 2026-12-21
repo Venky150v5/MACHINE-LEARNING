@@ -1,0 +1,635 @@
+# **Train-Test Split in Machine Learning**
+
+Train-test split is one of the most fundamental concepts in Machine Learning. Before training a model, we need a way to determine whether it has actually learned useful patterns or simply memorized the data it was given.
+
+**Train-test split is the process of dividing a dataset into separate subsets:**
+
+- **Training set:** Used to teach the ML model.
+- **Testing set:** Used to evaluate the model on data it did not use during training.
+
+The central purpose is to measure how well a model can perform on unseen data.
+
+## **1. Why do we need train-test split?**
+
+Imagine you are developing a machine learning model to predict whether an online customer will purchase a product.
+
+You collect 1,000 customer records containing:
+
+- Age
+- Salary
+- Website visits
+- Purchase decision
+
+You train a model using all 1,000 records. After training, you test the model using those same records.
+
+Suppose the model achieves 99% accuracy.
+
+Can you conclude that the model will correctly predict purchases for new customers?
+
+**No.**
+
+The model might have memorized patterns specific to the training records. It may perform poorly on customers it has never encountered.
+
+This problem is related to **overfitting**.
+
+To evaluate generalization, we reserve some data that the model does not see during training.
+
+## **2. Understanding how data is divided**
+
+Suppose your dataset contains 1,000 records.
+
+A common division is:
+
+- 80% training data = 800 records.
+- 20% testing data = 200 records.
+
+**Dataset division: 80/20**
+
+**80% Training**
+
+**20%**
+
+800 records
+
+200 records
+
+**Training set**
+
+The model learns relationships between input features and target values.
+
+**Testing set**
+
+The model makes predictions, and those predictions are compared with the actual target values.
+
+The 80/20 ratio is common, but it is not compulsory. Other possible splits include:
+
+| Training | Testing | Typical use                                          |
+| -------- | ------- | ---------------------------------------------------- |
+| 70%      | 30%     | Smaller datasets where a larger test set is useful   |
+| 75%      | 25%     | General-purpose experiments                          |
+| 80%      | 20%     | Common default                                       |
+| 90%      | 10%     | Larger datasets where more training data is valuable |
+
+The right ratio depends on dataset size, task and evaluation requirements.
+
+## **3. What exactly happens during train-test split?**
+
+Let's understand the execution flow using a purchase prediction dataset.
+
+Suppose the original dataset looks like this:
+
+| Age | Salary | Visits | Purchased |
+| --- | ------ | ------ | --------- |
+| 22  | 20000  | 2      | 0         |
+| 25  | 30000  | 4      | 0         |
+| 30  | 40000  | 6      | 1         |
+| 35  | 50000  | 8      | 1         |
+| 40  | 60000  | 10     | 1         |
+| 45  | 70000  | 12     | 1         |
+| 50  | 80000  | 14     | 1         |
+| 55  | 90000  | 16     | 1         |
+| 28  | 35000  | 5      | 0         |
+| 38  | 55000  | 9      | 1         |
+
+First, we separate the input features and target.
+
+**Input features (X):**
+
+```
+X = df[["Age", "Salary", "Visits"]]
+```
+
+**Target (y):**
+
+```
+y = df["Purchased"]
+```
+
+Why separate them?
+
+Because the model uses X to learn how to predict y.
+
+Then we divide both into training and testing sets:
+
+```
+X_train, X_test, y_train, y_test
+```
+
+These four variables have different purposes:
+
+| Variable  | Meaning                       |
+| --------- | ----------------------------- |
+| `X_train` | Training input features       |
+| `X_test`  | Testing input features        |
+| `y_train` | Actual training target values |
+| `y_test`  | Actual testing target values  |
+
+The model learns from `X_train` and `y_train`. Later, it predicts values using `X_test`, and we compare its predictions against `y_test`.
+
+## **4. Using train_test_split in Scikit-learn**
+
+Scikit-learn provides a built-in function called `train_test_split()` inside `sklearn.model_selection`.
+
+### **Importing the function**
+
+```
+from sklearn.model_selection import train_test_split
+```
+
+### **Basic syntax**
+
+```
+train_test_split(    X,    y,    test_size=0.2,    train_size=None,    random_state=None,    shuffle=True,    stratify=None)
+```
+
+Let's understand every parameter.
+
+| Parameter      | Explanation                                                    |
+| -------------- | -------------------------------------------------------------- |
+| `X`            | Input features                                                 |
+| `y`            | Target values                                                  |
+| `test_size`    | Proportion or number of records reserved for testing           |
+| `train_size`   | Proportion or number of records used for training              |
+| `random_state` | Controls reproducibility of the random split                   |
+| `shuffle`      | Whether records should be shuffled before splitting            |
+| `stratify`     | Preserves class proportions when splitting classification data |
+
+### **Parameter 1: test_size**
+
+It determines how much data should be reserved for testing.
+
+```
+test_size=0.2
+```
+
+Means 20% testing and, when `train_size` is not specified, 80% training.
+
+You can also provide an integer:
+
+```
+test_size=200
+```
+
+This reserves exactly 200 records for testing.
+
+### **Parameter 2: train_size**
+
+Specifies how much data should be used for training.
+
+```
+train_size=0.7
+```
+
+For a dataset of 1,000 records, this requests 700 training records.
+
+You can specify both sizes, but they must be compatible with the dataset and leave no unintended ambiguity.
+
+### **Parameter 3: random_state**
+
+This parameter is extremely important.
+
+By default, the function randomly divides the dataset. That means different executions can produce different training and testing records.
+
+For example:
+
+```
+train_test_split(X, y, test_size=0.2)
+```
+
+Running this multiple times may produce different splits.
+
+To make the split reproducible:
+
+```
+train_test_split(    X, y,    test_size=0.2,    random_state=42)
+```
+
+Now, with the same input data and settings, you get the same split.
+
+**What is 42?**
+
+It is simply an integer used as a seed for the random number generator. It has no special ML meaning. You could use 10, 21, 100 or another integer.
+
+Why does reproducibility matter?
+
+Imagine you are comparing two algorithms. If you give each algorithm different training and testing records, the comparison may not be fair.
+
+Using the same split allows you to make a more consistent comparison.
+
+### **Parameter 4: shuffle**
+
+By default:
+
+```
+shuffle=True
+```
+
+This means the records are shuffled before being divided.
+
+Consider a dataset arranged by purchase date:
+
+| Row | Date      | Purchased |
+| --- | --------- | --------- |
+| 1   | January 1 | 0         |
+| 2   | January 2 | 0         |
+| 3   | January 3 | 0         |
+| 4   | January 4 | 1         |
+| 5   | January 5 | 1         |
+| 6   | January 6 | 1         |
+
+If the records are not shuffled, the training and testing sets might contain very different patterns depending on the order.
+
+Shuffling can help create representative random subsets when records are independently and identically distributed.
+
+You can disable it:
+
+```
+train_test_split(    X, y,    test_size=0.2,    shuffle=False)
+```
+
+This is useful when the original order must be preserved, such as certain time-based evaluation setups. For time-series forecasting, you should generally train on earlier observations and test on later observations, rather than randomly shuffling historical data.
+
+### **Parameter 5: stratify**
+
+This is particularly important in classification problems.
+
+Imagine a dataset containing 1,000 customer records:
+
+- 900 customers did not purchase.
+- 100 customers purchased.
+
+The class distribution is:
+
+| Class             | Records | Percentage |
+| ----------------- | ------- | ---------- |
+| 0 — Not purchased | 900     | 90%        |
+| 1 — Purchased     | 100     | 10%        |
+
+If we randomly split the dataset, the proportions in training and testing might differ from the original proportions.
+
+`stratify=y` attempts to preserve the class proportions in both subsets.
+
+```
+X_train, X_test, y_train, y_test = train_test_split(    X,    y,    test_size=0.2,    random_state=42,    stratify=y)
+```
+
+Expected approximate distribution:
+
+| Dataset        | Not purchased | Purchased |
+| -------------- | ------------- | --------- |
+| Original       | 900           | 100       |
+| Training (800) | 720           | 80        |
+| Testing (200)  | 180           | 20        |
+
+The exact split is subject to integer rounding and the available class counts.
+
+**Important:** `stratify=y` is generally useful for classification tasks. It is not a parameter you normally use for ordinary regression targets.
+
+## **5. Complete Python implementation**
+
+Let's implement train-test split from scratch using Pandas and Scikit-learn.
+
+```
+import pandas as pdfrom sklearn.model_selection import train_test_split# Create datasetdata = {    "Age": [22, 25, 30, 35, 40, 45, 50, 55, 28, 38],    "Salary": [        20000, 30000, 40000, 50000, 60000,        70000, 80000, 90000, 35000, 55000    ],    "Visits": [2, 4, 6, 8, 10, 12, 14, 16, 5, 9],    "Purchased": [0, 0, 1, 1, 1, 1, 1, 1, 0, 1]}df = pd.DataFrame(data)# Separate features and targetX = df[["Age", "Salary", "Visits"]]y = df["Purchased"]# Split datasetX_train, X_test, y_train, y_test = train_test_split(    X,    y,    test_size=0.2,    random_state=42,    stratify=y)# Display resultsprint("Original dataset:", X.shape)print("\nTraining features:")print(X_train)print("\nTesting features:")print(X_test)print("\nTraining target:")print(y_train)print("\nTesting target:")print(y_test)print("\nTraining shape:", X_train.shape)print("Testing shape:", X_test.shape)
+```
+
+### **Understanding the output**
+
+Since there are 10 records:
+
+- Training data contains 8 records.
+- Testing data contains 2 records.
+
+For the feature matrix:
+
+```
+X_train.shape
+```
+
+Expected shape:
+
+```
+(8, 3)
+```
+
+This means:
+
+- 8 rows (records).
+- 3 columns (features).
+
+For testing:
+
+```
+X_test.shape
+```
+
+Expected shape:
+
+```
+(2, 3)
+```
+
+The target arrays have 8 and 2 values respectively.
+
+The most important thing is that the rows of X and y must remain correctly paired. `train_test_split(X, y, ...)` handles this automatically by applying the same split to both.
+
+## **6. What happens internally?**
+
+Let's understand the internal execution at a conceptual level.
+
+When you execute:
+
+```
+train_test_split(    X, y,    test_size=0.2,    random_state=42)
+```
+
+Scikit-learn performs these operations:
+
+1. Determines how many records should be allocated to training and testing.
+2. Generates a randomized ordering of the record indices when shuffling is enabled.
+3. Divides those indices into training and testing index groups.
+4. Selects the corresponding rows from X and y using the same index groups.
+5. Returns four subsets.
+
+For example, imagine the original row indices are:
+
+```
+[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
+
+A possible random split could select:
+
+```
+Training indices: [2, 4, 0, 7, 1, 5, 8, 3]
+
+Testing indices: [6, 9]
+```
+
+The same indices are used to select corresponding rows from X and y.
+
+This is why the feature-target relationship remains intact.
+
+## **7. Training and testing are not the only subsets**
+
+You may also encounter a three-way split:
+
+1. Training dataset
+2. Validation dataset
+3. Testing dataset
+
+Each has a different purpose.
+
+**Three-way dataset split**
+
+**70%**
+
+**15%**
+
+**15%**
+
+Training
+
+Learn model parameters.
+
+Validation
+
+Choose and tune models.
+
+Testing
+
+Final evaluation.
+
+### **Training dataset**
+
+Used to train the model.
+
+For example, a Logistic Regression model learns its coefficients using training data.
+
+### **Validation dataset**
+
+Used during model development to:
+
+- Compare algorithms.
+- Select hyperparameters.
+- Choose the best model.
+- Decide when to stop training in some workflows.
+
+The validation set is not used as the final unbiased test set.
+
+### **Testing dataset**
+
+Used for final evaluation after model selection and tuning are complete.
+
+It should not repeatedly influence your development decisions.
+
+### **Example: 70/15/15 split**
+
+Suppose you have 10,000 records:
+
+| Dataset    | Percentage | Records |
+| ---------- | ---------- | ------- |
+| Training   | 70%        | 7,000   |
+| Validation | 15%        | 1,500   |
+| Testing    | 15%        | 1,500   |
+
+You can achieve this with two splits:
+
+```
+from sklearn.model_selection import train_test_split# First: separate 15% test dataX_temp, X_test, y_temp, y_test = train_test_split(    X, y,    test_size=0.15,    random_state=42,    stratify=y)# Second: obtain 15% validation and 70% training# from the original datasetX_train, X_val, y_train, y_val = train_test_split(    X_temp, y_temp,    test_size=0.15 / 0.85,    random_state=42,    stratify=y_temp)
+```
+
+The second `test_size` is approximately 0.17647 because validation should represent 15% of the original dataset, not 15% of the remaining 85%.
+
+## **8. Train-test split vs cross-validation**
+
+These concepts are related, but they are not the same.
+
+**Train-test split:** Divides the dataset once into training and testing subsets.
+
+**Cross-validation:** Repeatedly divides the available development data into training and validation folds to obtain a more robust estimate of model performance.
+
+For example, in 5-fold cross-validation:
+
+- Divide the development dataset into five folds.
+- Train on four folds.
+- Validate on the remaining fold.
+- Repeat five times, changing the validation fold.
+- Average the five validation scores.
+
+[Machine Learning Series (Part 8): Model Validation Techniques — Cross-Validation Explained | by Yogeswari Lakshmiraman | Medium](https://images.openai.com/static-rsc-4/cPN-IlZ7tRr98ZEEQSYpB3wj15f1FKW_nLDs_s4BchCZaMel3EIRqSYnBNg2Oq9qZDBL9SDacRmXCo4iFkn0Jvrjxe7tefRiBIJYEqeu2CHV5RidpPQB_9577xTtdlUP7ToVB61AM38hTSdu_hwfIDE6swLLDJunlwewBSkMG_Y?purpose=inline)
+
+[medium.com](https://medium.com/%40yogeswariyrsk/machine-learning-series-part-8-model-validation-techniques-cross-validation-explained-8fb6253c4ae7?utm_source=chatgpt.com)
+
+A final test set can still be kept separate and used after model selection.
+
+## **9. Common mistakes and important rules**
+
+| Mistake                                  | Correct approach                                       |
+| ---------------------------------------- | ------------------------------------------------------ |
+| Training and testing on the same records | Keep a separate test set                               |
+| Splitting X and y independently          | Split them together                                    |
+| Forgetting reproducibility               | Set `random_state`                                     |
+| Ignoring class imbalance                 | Consider `stratify=y`                                  |
+| Randomly splitting time-series data      | Preserve chronological order                           |
+| Scaling before the split                 | Fit preprocessing on training data only                |
+| Tuning repeatedly against test results   | Use validation or cross-validation                     |
+| Testing on too few records               | Ensure the test set is large and representative enough |
+
+### **How train-test split connects with feature scaling**
+
+Since you have just learned StandardScaler and MinMaxScaler, understand this combined workflow:
+
+**Original dataset**
+
+**Train-test split**
+
+**Training data**
+
+`fit_transform()`
+
+**Train model**
+
+**Testing data**
+
+`transform()`
+
+**Evaluate model**
+
+This is the correct order for a basic ML workflow.
+
+# **10. Practical assignment — Build a reliable prediction model**
+
+Developer challenge · 100 marks
+
+**Problem statement:** An e-commerce company wants to predict whether a customer will purchase a product using customer information.
+
+Your task is to build a model and evaluate its performance using a correct train-test split.
+
+### **Dataset**
+
+Create a dataset with at least 100 customer records containing:
+
+| Column         | Description              |
+| -------------- | ------------------------ |
+| Age            | Customer age             |
+| Salary         | Annual salary            |
+| Website_Visits | Number of website visits |
+| Time_Spent     | Minutes spent on website |
+| Purchased      | 0 = No, 1 = Yes          |
+
+### **Requirements**
+
+1. Load the dataset using Pandas.
+2. Separate X and y.
+3. Split the data using 80/20.
+4. Use `random_state=42`.
+5. Use `stratify=y`.
+6. Apply StandardScaler correctly.
+7. Train a Logistic Regression model.
+8. Predict using testing data.
+9. Calculate accuracy and confusion matrix.
+10. Repeat the experiment with a different `random_state` and explain why the results might change.
+
+### **Developer-level questions**
+
+1. Why should we not train a model using testing data?
+2. What is the difference between training and validation?
+3. What does `random_state=42` actually do?
+4. Why is `stratify=y` important for imbalanced classification?
+5. Why should time-series data not normally be randomly shuffled?
+6. What would happen if you fitted StandardScaler before splitting?
+7. If you have only 50 records, would an 80/20 split always be the best choice? Explain.
+
+### **Evaluation**
+
+| Assessment               | Marks   |
+| ------------------------ | ------- |
+| Dataset preparation      | 15      |
+| Correct train-test split | 20      |
+| Feature scaling          | 15      |
+| Model training           | 15      |
+| Evaluation               | 15      |
+| Technical understanding  | 20      |
+| **Total**                | **100** |
+
+## **11. Quick knowledge check**
+
+**Train-test split quiz**
+
+5/5 answered
+
+**1. What is the main purpose of train-test split?**
+
+Increase dataset size
+
+Evaluate performance on unseen data
+
+Remove missing values
+
+Encode categorical data
+
+**Correct**
+
+The test set provides an evaluation on records not used to train the model.
+
+**2. What does test_size=0.2 mean?**
+
+20% training
+
+80% testing
+
+20% testing
+
+20 records
+
+**Correct**
+
+A decimal test_size of 0.2 reserves 20% of the dataset for testing.
+
+**3. What is the purpose of random_state?**
+
+Improve accuracy automatically
+
+Make random splitting reproducible
+
+Remove outliers
+
+Scale features
+
+**Correct**
+
+A fixed seed makes the split repeatable for the same data and settings.
+
+**4. What does stratify=y help preserve?**
+
+Feature means
+
+Class proportions
+
+Dataset column names
+
+Feature scales
+
+**Incorrect — Class proportions**
+
+Stratification approximately preserves the target class distribution in both subsets.
+
+**5. Which data should fit the StandardScaler?**
+
+Entire dataset
+
+Testing data only
+
+Training data only
+
+Only target values
+
+**Correct**
+
+Fit on training data, then use the learned statistics to transform test data.
+
+**Your score: 4/5**
+
+Try again
+
+**The most important takeaway:** A machine learning model should be trained using training data and evaluated using genuinely unseen testing data. A good split helps us understand whether the model can generalize beyond the examples it has already learned.
