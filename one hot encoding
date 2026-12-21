@@ -1,0 +1,892 @@
+# **One-Hot Encoding in Machine Learning — Complete Deep Explanation**
+
+One-Hot Encoding is one of the most widely used techniques in Machine Learning preprocessing. It converts categorical data into numerical data without introducing an artificial ranking between categories.
+
+Before training a Machine Learning model, we often encounter categorical information such as:
+
+- City: Hyderabad, Chennai, Bangalore.
+- Gender: Male, Female.
+- Colour: Red, Green, Blue.
+- Product: Mobile, Laptop, Tablet.
+- Payment Method: Cash, UPI, Credit Card.
+- Department: Sales, Finance, Marketing.
+
+Many ML algorithms require numerical inputs. One-Hot Encoding solves this problem by converting each category into a separate binary feature.
+
+Let's understand its theory, mathematical representation, internal working, Python implementation, advantages, disadvantages and practical applications.
+
+# **1. What is One-Hot Encoding?**
+
+**One-Hot Encoding is a categorical data encoding technique that converts each unique category into a separate binary column containing 0s and 1s.**
+
+Consider a dataset:
+
+| Customer | City      |
+| -------- | --------- |
+| Ravi     | Hyderabad |
+| Priya    | Chennai   |
+| Arun     | Bangalore |
+| Kiran    | Hyderabad |
+| Sita     | Chennai   |
+
+There are three unique categories:
+
+1. Hyderabad
+2. Chennai
+3. Bangalore
+
+Instead of assigning each city an integer like Label Encoding, One-Hot Encoding creates three separate columns.
+
+| Customer | City      | Bangalore | Chennai | Hyderabad |
+| -------- | --------- | --------- | ------- | --------- |
+| Ravi     | Hyderabad | 0         | 0       | 1         |
+| Priya    | Chennai   | 0         | 1       | 0         |
+| Arun     | Bangalore | 1         | 0       | 0         |
+| Kiran    | Hyderabad | 0         | 0       | 1         |
+| Sita     | Chennai   | 0         | 1       | 0         |
+
+Observe:
+
+- Hyderabad is represented as `[0, 0, 1]`.
+- Chennai is represented as `[0, 1, 0]`.
+- Bangalore is represented as `[1, 0, 0]`.
+
+Each category activates its corresponding column with `1`, while the remaining columns contain `0`.
+
+This is why it is called **One-Hot Encoding**: one position is activated (hot) for each observation.
+
+**Visual representation**
+
+**Hyderabad**
+
+# **001**
+
+**Chennai**
+
+# **010**
+
+**Bangalore**
+
+# **100**
+
+**One active value**
+
+# **1**
+
+# **2. Why do we need One-Hot Encoding?**
+
+Let's understand the problem it solves.
+
+Suppose we have a dataset:
+
+| Product | Sales |
+| ------- | ----- |
+| Mobile  | 100   |
+| Laptop  | 200   |
+| Tablet  | 150   |
+
+A Machine Learning algorithm cannot necessarily work directly with the text values `Mobile`, `Laptop` and `Tablet`.
+
+We need numerical representations.
+
+One possible approach is Label Encoding:
+
+| Product | Encoded |
+| ------- | ------- |
+| Mobile  | 0       |
+| Laptop  | 1       |
+| Tablet  | 2       |
+
+But this introduces an artificial numerical relationship:
+
+\\[ Tablet > Laptop > Mobile \\]
+
+The algorithm may interpret the values as having an order or numerical distance, even though product types have no such natural ranking.
+
+One-Hot Encoding avoids this particular problem.
+
+| Product | Laptop | Mobile | Tablet |
+| ------- | ------ | ------ | ------ |
+| Mobile  | 0      | 1      | 0      |
+| Laptop  | 1      | 0      | 0      |
+| Tablet  | 0      | 0      | 1      |
+
+Now every category has its own independent binary representation.
+
+There is no numerical ranking between Mobile, Laptop and Tablet.
+
+**Main purpose:** Represent nominal categorical information numerically without assigning arbitrary numerical ordering to its categories.
+
+# **3. Understanding nominal and ordinal data**
+
+Before using One-Hot Encoding, you should understand two types of categorical data.
+
+## **A. Nominal categorical data**
+
+Nominal data contains categories without any meaningful order.
+
+Examples:
+
+- City: Hyderabad, Chennai, Bangalore.
+- Colour: Red, Green, Blue.
+- Payment: Cash, UPI, Card.
+- Department: Sales, Finance, HR.
+
+One-Hot Encoding is commonly suitable for nominal features.
+
+## **B. Ordinal categorical data**
+
+Ordinal data contains categories with a meaningful order.
+
+Example:
+
+| Education    | Rank |
+| ------------ | ---- |
+| School       | 1    |
+| Intermediate | 2    |
+| Degree       | 3    |
+| Masters      | 4    |
+
+Here, the order is meaningful.
+
+Ordinal Encoding may be more appropriate because it preserves the ranking.
+
+One-Hot Encoding can also represent ordinal categories, but it does not preserve their order in the numerical representation.
+
+| Data type | Example           | Common encoding  |
+| --------- | ----------------- | ---------------- |
+| Nominal   | City, Colour      | One-Hot Encoding |
+| Ordinal   | Low, Medium, High | Ordinal Encoding |
+
+# **4. How does One-Hot Encoding work internally?**
+
+Let's understand its internal process.
+
+Suppose we have:
+
+```
+cities = [    "Hyderabad",    "Chennai",    "Bangalore",    "Hyderabad"]
+```
+
+### **Step 1: Identify unique categories**
+
+The encoder identifies:
+
+```
+Hyderabad
+Chennai
+Bangalore
+```
+
+### **Step 2: Create a separate feature for each category**
+
+```
+Bangalore
+Chennai
+Hyderabad
+```
+
+### **Step 3: Assign binary values**
+
+For each original observation:
+
+- Put `1` in the matching category's column.
+- Put `0` in all other category columns.
+
+### **Step 4: Construct the numerical matrix**
+
+\\[ X = \begin{bmatrix} 0 & 0 & 1\\\ 0 & 1 & 0\\\ 1 & 0 & 0\\\ 0 & 0 & 1 \end{bmatrix} \\]
+
+The column order is:
+
+\\[ [Bangalore,\ Chennai,\ Hyderabad] \\]
+
+The resulting matrix is a numerical representation of the original categorical feature.
+
+## **Mathematical representation**
+
+Suppose a categorical feature has \\(k\\) unique categories.
+
+One-Hot Encoding represents each category using a vector of length \\(k\\).
+
+For category \\(j\\), its vector is:
+
+\\[ x_j=[0,0,\ldots,1,\ldots,0] \\]
+
+The `1` appears at position \\(j\\), and all other positions contain `0`.
+
+For example, with four categories:
+
+\\[ A=[1,0,0,0] \\]
+
+\\[ B=[0,1,0,0] \\]
+
+\\[ C=[0,0,1,0] \\]
+
+\\[ D=[0,0,0,1] \\]
+
+Every category has a unique representation.
+
+# **5. Implementing One-Hot Encoding using Pandas**
+
+Pandas provides a convenient function called:
+
+```
+pd.get_dummies()
+```
+
+Let's implement it.
+
+### **Step 1: Create a dataset**
+
+```
+import pandas as pddata = {    "Customer": ["Ravi", "Priya", "Arun", "Kiran"],    "City": [        "Hyderabad",        "Chennai",        "Bangalore",        "Hyderabad"    ]}df = pd.DataFrame(data)print(df)
+```
+
+### **Step 2: Apply One-Hot Encoding**
+
+```
+encoded_df = pd.get_dummies(    df,    columns=["City"],    dtype=int)print(encoded_df)
+```
+
+Output:
+
+| Customer | City_Bangalore | City_Chennai | City_Hyderabad |
+| -------- | -------------- | ------------ | -------------- |
+| Ravi     | 0              | 0            | 1              |
+| Priya    | 0              | 1            | 0              |
+| Arun     | 1              | 0            | 0              |
+| Kiran    | 0              | 0            | 1              |
+
+### **Understand the parameters**
+
+```
+pd.get_dummies(    df,    columns=["City"],    dtype=int)
+```
+
+- `df`: Original DataFrame.
+- `columns`: Specifies which categorical columns should be encoded.
+- `dtype=int`: Produces integer values 0 and 1.
+
+### **Encode multiple columns**
+
+Suppose we have:
+
+```
+df = pd.DataFrame({    "City": ["Hyderabad", "Chennai", "Bangalore"],    "Payment": ["UPI", "Cash", "Card"]})
+```
+
+We can encode both columns:
+
+```
+encoded_df = pd.get_dummies(    df,    columns=["City", "Payment"],    dtype=int)print(encoded_df)
+```
+
+Pandas creates separate dummy columns for every unique category in each selected feature.
+
+### **Encode all object columns**
+
+```
+encoded_df = pd.get_dummies(    df,    dtype=int)
+```
+
+This automatically encodes columns with supported categorical/string dtypes.
+
+However, in real ML projects, explicitly selecting the columns you want to encode is generally safer than automatically encoding everything.
+
+# **6. Implementing One-Hot Encoding using Scikit-learn**
+
+For Machine Learning development, Scikit-learn's `OneHotEncoder` is especially useful because it can be integrated into preprocessing pipelines.
+
+Import:
+
+```
+from sklearn.preprocessing import OneHotEncoder
+```
+
+### **Complete example**
+
+```
+from sklearn.preprocessing import OneHotEncodercities = [    ["Hyderabad"],    ["Chennai"],    ["Bangalore"],    ["Hyderabad"]]encoder = OneHotEncoder(    sparse_output=False)encoded_cities = encoder.fit_transform(cities)print(encoded_cities)
+```
+
+Output:
+
+```
+[[0. 0. 1.]
+ [0. 1. 0.]
+ [1. 0. 0.]
+ [0. 0. 1.]]
+```
+
+The order of columns follows the encoder's learned category order.
+
+### **Why are we using double brackets?**
+
+Notice:
+
+```
+cities = [    ["Hyderabad"],    ["Chennai"],    ["Bangalore"]]
+```
+
+Scikit-learn expects a two-dimensional input:
+
+\\[ (n\\\_samples,n\\\_features) \\]
+
+Here:
+
+- Number of samples = 3.
+- Number of features = 1.
+
+Shape:
+
+```
+(3, 1)
+```
+
+If you pass a one-dimensional list directly, `OneHotEncoder` will raise an error because it expects a two-dimensional feature matrix.
+
+### **Inspect learned categories**
+
+```
+print(encoder.categories_)
+```
+
+Output:
+
+```
+[array(['Bangalore', 'Chennai', 'Hyderabad'], dtype=object)]
+```
+
+This tells us which category corresponds to each output column.
+
+### **Important methods**
+
+| Method                    | Purpose                                       |
+| ------------------------- | --------------------------------------------- |
+| `fit()`                   | Learns unique categories                      |
+| `transform()`             | Converts categories into binary features      |
+| `fit_transform()`         | Learns and transforms                         |
+| `inverse_transform()`     | Reconstructs categories from encoded features |
+| `get_feature_names_out()` | Returns generated feature names               |
+
+Example:
+
+```
+print(encoder.get_feature_names_out(["City"]))
+```
+
+Output:
+
+```
+['City_Bangalore' 'City_Chennai' 'City_Hyderabad']
+```
+
+This is very useful when interpreting model input features.
+
+# **7. Understanding One-Hot Encoding parameters**
+
+Scikit-learn's `OneHotEncoder` provides several important parameters.
+
+## **A.&#x20;**`categories`
+
+Controls which categories are used and their ordering.
+
+```
+encoder = OneHotEncoder(    categories=[        ["Bangalore", "Chennai", "Hyderabad"]    ],    sparse_output=False)
+```
+
+This is useful when you need a predefined category order.
+
+## **B.&#x20;**`drop`
+
+Controls whether one category is dropped.
+
+```
+encoder = OneHotEncoder(    drop="first",    sparse_output=False)
+```
+
+Suppose the categories are:
+
+```
+Bangalore
+Chennai
+Hyderabad
+```
+
+Normally, we create three columns.
+
+With `drop="first"`, the first category is omitted.
+
+| City      | Chennai | Hyderabad |
+| --------- | ------- | --------- |
+| Bangalore | 0       | 0         |
+| Chennai   | 1       | 0         |
+| Hyderabad | 0       | 1         |
+
+Why?
+
+Because the all-zero combination represents the dropped category.
+
+This can be useful in some linear models to avoid perfect multicollinearity when an intercept is included.
+
+However, dropping a category is not always necessary. It can be beneficial to retain all categories for regularized models, tree models and other workflows.
+
+## **C.&#x20;**`handle_unknown`
+
+This is very important when deploying an ML model.
+
+Imagine the training dataset contains:
+
+```
+Hyderabad
+Chennai
+Bangalore
+```
+
+But the production application receives:
+
+```
+Mumbai
+```
+
+The encoder has never seen Mumbai.
+
+By default, the encoder uses:
+
+```
+handle_unknown="error"
+```
+
+It raises an error for unknown categories.
+
+We can change this:
+
+```
+encoder = OneHotEncoder(    handle_unknown="ignore",    sparse_output=False)
+```
+
+Now unseen categories are represented by all zeros for that encoded feature.
+
+Example:
+
+```
+import numpy as npfrom sklearn.preprocessing import OneHotEncodertrain = [    ["Hyderabad"],    ["Chennai"],    ["Bangalore"]]test = [    ["Mumbai"],    ["Hyderabad"]]encoder = OneHotEncoder(    handle_unknown="ignore",    sparse_output=False)train_encoded = encoder.fit_transform(train)test_encoded = encoder.transform(test)print("Training:")print(train_encoded)print("Testing:")print(test_encoded)
+```
+
+The Mumbai row becomes:
+
+```
+[0. 0. 0.]
+```
+
+The encoder does not create a new column for Mumbai because it was not part of the learned category set.
+
+**Developer note:** An all-zero vector for an unknown category is not the same as an explicitly learned `"Unknown"` category. If you need the model to learn a separate unknown-category representation, you should define and handle that category deliberately.
+
+## **D.&#x20;**`sparse_output`
+
+By default, OneHotEncoder generally produces sparse output.
+
+```
+encoder = OneHotEncoder()
+```
+
+A sparse matrix stores mostly nonzero values efficiently without storing every zero.
+
+This matters when a feature contains many unique categories.
+
+For example:
+
+A dataset contains 100,000 customers and 10,000 different product IDs.
+
+A dense representation would contain:
+
+\\[ 100000\times10000=1,000,000,000 \\]
+
+entries for that one encoded feature.
+
+Most entries would be zero.
+
+A sparse matrix can store only the nonzero positions and values, substantially reducing memory requirements.
+
+For a small dataset, we can use:
+
+```
+encoder = OneHotEncoder(    sparse_output=False)
+```
+
+This gives a normal dense NumPy array.
+
+Older Scikit-learn versions use the parameter `sparse=False` instead.
+
+# **8. Understanding the Dummy Variable Trap**
+
+This is a significant concept in regression and statistical modeling.
+
+Suppose a city feature has three categories:
+
+- Bangalore
+- Chennai
+- Hyderabad
+
+One-Hot Encoding produces:
+
+| Bangalore | Chennai | Hyderabad |
+| --------- | ------- | --------- |
+| 1         | 0       | 0         |
+| 0         | 1       | 0         |
+| 0         | 0       | 1         |
+
+Notice:
+
+\\[ Bangalore+Chennai+Hyderabad=1 \\]
+
+for every row.
+
+Therefore, one column can be perfectly predicted from the other two.
+
+For example:
+
+\\[ Hyderabad=1-Bangalore-Chennai \\]
+
+This creates perfect multicollinearity when all three columns and an intercept are used in an ordinary linear regression design matrix.
+
+Multicollinearity means that input features have a linear relationship with each other.
+
+### **How to solve it?**
+
+Drop one category.
+
+```
+encoder = OneHotEncoder(    drop="first",    sparse_output=False)
+```
+
+Now we only have two columns.
+
+| Chennai | Hyderabad |
+| ------- | --------- |
+| 0       | 0         |
+| 1       | 0         |
+| 0       | 1         |
+
+The all-zero row represents Bangalore.
+
+**Important:** This issue is particularly relevant to linear models with an intercept. One-Hot Encoding with all categories is perfectly valid for many other algorithms. Do not automatically drop a category in every ML project.
+
+# **9. High-cardinality categorical features**
+
+Let's discuss an important challenge in real-world datasets.
+
+Suppose you have a dataset with:
+
+```
+Country: 10 unique categories
+City: 500 unique categories
+Product_ID: 50,000 unique categories
+```
+
+One-Hot Encoding creates a new feature for every unique category.
+
+For `Product_ID`, this means 50,000 additional columns.
+
+This is called the **high-cardinality problem**.
+
+High cardinality means a categorical feature contains a large number of distinct categories.
+
+### **Why is this a problem?**
+
+1. The feature matrix becomes very large.
+2. Memory consumption increases.
+3. Training can become slower.
+4. Many columns may contain very few nonzero observations.
+5. Some categories may occur only a handful of times.
+
+### **What are the alternatives?**
+
+Depending on the task and model, consider:
+
+- Grouping rare categories into an `"Other"` category.
+- Feature hashing.
+- Target encoding with proper leakage protection.
+- Learned embeddings in neural networks.
+- Models with native categorical-feature support.
+
+Don't blindly One-Hot Encode every column.
+
+# **10. One-Hot Encoding vs Label Encoding vs Ordinal Encoding**
+
+Let's compare the three techniques.
+
+Suppose the feature contains:
+
+```
+Size:
+Small
+Medium
+Large
+```
+
+| Encoding         | Small | Medium | Large |
+| ---------------- | ----- | ------ | ----- |
+| Label encoding   | 0     | 1      | 2     |
+| Ordinal encoding | 0     | 1      | 2     |
+| One-hot column 1 | 1     | 0      | 0     |
+| One-hot column 2 | 0     | 1      | 0     |
+| One-hot column 3 | 0     | 0      | 1     |
+
+The difference between Label Encoding and Ordinal Encoding is primarily their intended meaning and how you control category order. Both can produce integer codes.
+
+| Characteristic             | LabelEncoder            | OrdinalEncoder                        | OneHotEncoder                         |
+| -------------------------- | ----------------------- | ------------------------------------- | ------------------------------------- |
+| Primary purpose            | Target labels           | Feature categories                    | Feature categories                    |
+| Output                     | Integer labels          | Integer codes                         | Binary features                       |
+| Represents order           | Not necessarily         | Can preserve specified order          | No                                    |
+| Number of columns          | One target              | Usually same number as input features | One per category, subject to dropping |
+| Suitable for nominal input | Usually not recommended | Possible, but can impose ordering     | Yes                                   |
+| High cardinality           | Compact                 | Compact                               | Can create many columns               |
+
+# **11. One-Hot Encoding and Machine Learning algorithms**
+
+Why does the encoding technique matter?
+
+Because different algorithms process numerical features differently.
+
+| Algorithm           | How One-Hot Encoding helps                                                                                     |
+| ------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Linear Regression   | Allows separate coefficients for categories                                                                    |
+| Logistic Regression | Models category-specific contributions                                                                         |
+| KNN                 | Represents categorical differences without arbitrary ordinal distances                                         |
+| SVM                 | Supplies numerical features for its decision boundary                                                          |
+| Neural Networks     | Provides binary inputs for learned representations                                                             |
+| K-Means             | Allows categorical features to be represented numerically, though ordinary Euclidean distance may not be ideal |
+| Decision Trees      | Can split on binary category indicators                                                                        |
+
+One-Hot Encoding does not guarantee that a model will perform better. Its suitability depends on the algorithm, category cardinality and dataset.
+
+# **12. Complete practical implementation using a Machine Learning pipeline**
+
+Let's create a realistic customer purchase prediction preprocessing system.
+
+### **Dataset**
+
+```
+import pandas as pddf = pd.DataFrame({    "Age": [22, 25, 30, 35, 40, 28, 32, 45],    "City": [        "Hyderabad",        "Chennai",        "Bangalore",        "Hyderabad",        "Mumbai",        "Chennai",        "Bangalore",        "Mumbai"    ],    "Payment": [        "UPI",        "Cash",        "Card",        "UPI",        "Card",        "Cash",        "UPI",        "Card"    ],    "Purchased": [        1, 0, 1, 1, 0, 0, 1, 1    ]})
+```
+
+### **Step 1: Separate features and target**
+
+```
+X = df.drop(columns=["Purchased"])y = df["Purchased"]
+```
+
+### **Step 2: Split the dataset**
+
+```
+from sklearn.model_selection import train_test_splitX_train, X_test, y_train, y_test = train_test_split(    X,    y,    test_size=0.25,    random_state=42,    stratify=y)
+```
+
+### **Step 3: Identify numerical and categorical columns**
+
+```
+numerical_features = ["Age"]categorical_features = ["City", "Payment"]
+```
+
+### **Step 4: Create a categorical preprocessing pipeline**
+
+```
+from sklearn.pipeline import Pipelinefrom sklearn.impute import SimpleImputerfrom sklearn.preprocessing import OneHotEncodercategorical_pipeline = Pipeline([    (        "imputer",        SimpleImputer(strategy="most_frequent")    ),    (        "encoder",        OneHotEncoder(handle_unknown="ignore")    )])
+```
+
+### **Step 5: Create numerical preprocessing**
+
+```
+numerical_pipeline = Pipeline([    (        "imputer",        SimpleImputer(strategy="median")    )])
+```
+
+### **Step 6: Combine both pipelines**
+
+```
+from sklearn.compose import ColumnTransformerpreprocessor = ColumnTransformer([    (        "numerical",        numerical_pipeline,        numerical_features    ),    (        "categorical",        categorical_pipeline,        categorical_features    )])
+```
+
+### **Step 7: Create the complete ML pipeline**
+
+```
+from sklearn.ensemble import RandomForestClassifiermodel = Pipeline([    ("preprocessor", preprocessor),    (        "classifier",        RandomForestClassifier(random_state=42)    )])
+```
+
+### **Step 8: Train the model**
+
+```
+model.fit(X_train, y_train)
+```
+
+### **Step 9: Predict**
+
+```
+predictions = model.predict(X_test)print(predictions)
+```
+
+### **Step 10: Evaluate**
+
+```
+from sklearn.metrics import accuracy_scoreaccuracy = accuracy_score(    y_test,    predictions)print("Accuracy:", accuracy)
+```
+
+### **What happens internally?**
+
+**Original customer dataset**
+
+**ColumnTransformer**
+
+**Age**
+
+Median imputation
+
+**City, Payment**
+
+Mode imputation + One-Hot Encoding
+
+**Numerical feature matrix**
+
+**Random Forest classifier**
+
+**Purchase prediction**
+
+The pipeline learns category mappings from training data and reuses them when transforming test data or new customer records.
+
+This is a much safer and more maintainable approach than manually encoding the training and testing datasets separately.
+
+# **13. Advantages and disadvantages**
+
+## **Advantages**
+
+1. Avoids imposing an arbitrary numerical ranking on nominal categories.
+2. Easy to implement.
+3. Compatible with many ML algorithms.
+4. Makes category representations interpretable.
+5. Works well for low- and moderate-cardinality categorical features.
+6. Supports consistent transformation of new records when the encoder is properly fitted and reused.
+
+## **Disadvantages**
+
+1. Can increase the number of features significantly.
+2. Can consume substantial memory with high-cardinality columns.
+3. May create sparse matrices.
+4. Can introduce redundant columns in linear models with an intercept.
+5. Does not preserve ordinal relationships.
+6. Unseen categories require explicit handling.
+
+# **14. Common mistakes developers make**
+
+| Mistake                                                               | Correct approach                                                         |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Applying One-Hot Encoding to every column                             | Select categorical features deliberately                                 |
+| Using `LabelEncoder` instead of One-Hot Encoding for nominal features | Choose an encoder based on the feature's meaning and model               |
+| Fitting separate encoders on training and test data                   | Fit on training, transform test                                          |
+| Ignoring unseen categories                                            | Configure `handle_unknown`                                               |
+| Creating thousands of unnecessary columns                             | Check category cardinality                                               |
+| Forgetting feature names                                              | Use `get_feature_names_out()`                                            |
+| Assuming all-zero output means a known category                       | It can indicate an unknown category when using `handle_unknown="ignore"` |
+| Always dropping the first category                                    | Drop only when appropriate for the model and interpretation              |
+
+# **15. Practical assignment: E-commerce customer purchase prediction**
+
+ML developer challenge
+
+## **Problem statement**
+
+An e-commerce company wants to predict whether customers will purchase a product based on their age, city, device type and payment preference.
+
+The dataset contains categorical information that must be converted into numerical features.
+
+Your task is to implement One-Hot Encoding, investigate its output and build a complete ML preprocessing pipeline.
+
+### **Dataset**
+
+```
+import pandas as pddata = {    "Customer_ID": [        101, 102, 103, 104, 105,        106, 107, 108, 109, 110,        111, 112, 113, 114, 115    ],    "Age": [        22, 25, 30, 35, 40,        28, 32, 45, 27, 38,        29, 50, 34, 26, 42    ],    "City": [        "Hyderabad", "Chennai", "Bangalore",        "Hyderabad", "Mumbai", "Chennai",        "Bangalore", "Mumbai", "Hyderabad",        "Chennai", "Mumbai", "Bangalore",        "Hyderabad", "Chennai", "Mumbai"    ],    "Device": [        "Mobile", "Desktop", "Tablet",        "Mobile", "Desktop", "Tablet",        "Mobile", "Desktop", "Mobile",        "Tablet", "Desktop", "Mobile",        "Tablet", "Desktop", "Mobile"    ],    "Payment": [        "UPI", "Card", "Cash", "UPI", "Card",        "Cash", "UPI", "Card", "Cash", "UPI",        "Card", "Cash", "UPI", "Card", "Cash"    ],    "Purchased": [        1, 0, 1, 1, 0,        0, 1, 0, 1, 1,        0, 1, 0, 1, 1    ]}df = pd.DataFrame(data)print(df)
+```
+
+## **Tasks**
+
+**Part A — Data understanding**
+
+1. Identify categorical and numerical columns.
+2. Identify unique categories in every categorical feature.
+3. Calculate how many new columns One-Hot Encoding will generate.
+4. Explain why City, Device and Payment are nominal features.
+
+**Part B — Pandas implementation**
+
+1. Apply `pd.get_dummies()`.
+2. Encode City, Device and Payment.
+3. Display the complete encoded dataset.
+4. Compare the original and encoded dataset shapes.
+
+**Part C — Scikit-learn implementation**
+
+1. Implement `OneHotEncoder`.
+2. Inspect `categories_`.
+3. Display feature names using `get_feature_names_out()`.
+4. Apply inverse transformation.
+
+**Part D — Advanced implementation**
+
+1. Implement `handle_unknown="ignore"`.
+2. Introduce an unseen city such as Pune.
+3. Observe the encoded output.
+4. Experiment with `drop="first"`.
+5. Explain the dummy variable trap.
+
+**Part E — ML pipeline**
+
+1. Split the dataset into training and testing data.
+2. Apply One-Hot Encoding to categorical features.
+3. Combine preprocessing using `ColumnTransformer`.
+4. Train a Random Forest classifier.
+5. Evaluate predictions using accuracy, precision and recall.
+
+**Part F — Developer challenge**
+
+Imagine the company expands to 5,000 cities.
+
+1. Explain the high-cardinality problem.
+2. Calculate how many additional columns may be generated.
+3. Discuss whether One-Hot Encoding is still appropriate.
+4. Recommend an alternative and justify your choice.
+
+### **Evaluation criteria**
+
+| Component                   | Marks   |
+| --------------------------- | ------- |
+| Dataset understanding       | 10      |
+| Pandas implementation       | 15      |
+| Scikit-learn implementation | 20      |
+| Unknown category handling   | 15      |
+| ML pipeline                 | 20      |
+| Model evaluation            | 10      |
+| Developer analysis          | 10      |
+| **Total**                   | **100** |
+
+# **16. Final revision**
+
+Remember these core concepts:
+
+- One-Hot Encoding converts categorical values into separate binary columns.
+- Each category gets its own column.
+- `1` indicates the matching category.
+- `0` indicates a non-matching category.
+- It is commonly used for nominal categorical features.
+- `OneHotEncoder` is Scikit-learn's implementation.
+- `pd.get_dummies()` is Pandas' implementation.
+- `handle_unknown="ignore"` helps handle unseen categories.
+- `sparse_output` controls sparse versus dense output.
+- `drop="first"` removes one category and can help avoid perfect multicollinearity in certain linear models.
+- High-cardinality features can produce too many columns.
+- Always fit the encoder on training data and reuse it for test and production data.
+
+**The most important understanding:** One-Hot Encoding does not simply replace words with numbers. It changes the structure of the feature dataset by representing every nominal category as an independent binary feature.
+
+That is what makes it different from Label Encoding.
