@@ -1,0 +1,641 @@
+# **Data Visualization in Machine Learning**
+
+## **1. What is Data Visualization?**
+
+**Data Visualization** is the process of representing data in a graphical or visual format so that humans can understand information, patterns, relationships, trends and unusual observations more easily.
+
+Instead of examining thousands of rows and columns, we use graphs, charts, plots and dashboards to understand what is happening inside a dataset.
+
+For example, imagine an e-commerce company has collected information about 10,000 customers.
+
+Its dataset contains:
+
+- Customer age
+- Monthly salary
+- City
+- Number of purchases
+- Amount spent
+- Purchase status
+
+Looking at the raw dataset may not immediately reveal useful information.
+
+But visualizing it can help us discover:
+
+- Which age group purchases more?
+- Which city generates the highest revenue?
+- Does salary have a relationship with spending?
+- Are there unusual purchase amounts?
+- Is the dataset imbalanced?
+
+These observations help an ML developer understand data before selecting, training and evaluating a model.
+
+[Exploratory Data Analysis (EDA)](https://images.openai.com/static-rsc-4/FImB8s8lq5JIhRQ_FDitgi9JGP5w8Gd13Q6aXxDZ1_RyHGhx2z4xl15iKmGhH0QqReW7nWOyUUZ6fGi8kY7R1dklQ9gFBwNlcjXFJwVYdWVCreu77MNQPoMfQAVaBIezFry-gdUa3QUdryLJmrUo63N1MNGnTPwjC7HPfAy_Rks?purpose=inline)
+
+[Building an Interactive EDA Dashboard with Plotly | by Pradum Shukla | Accredian | Medium](https://images.openai.com/static-rsc-4/kGKMvDNgoAdseO0ZeQ-8H_ppk0B4ESlTa213zrm0p0Kui4w-740XBM6zaRy90L5AxCknEajJmWm83rNedxanyXIfwtnrddscwT6Phkfmys8-tQM_iq2OV9DD-t7oXKWk506e0BFWxmK9VEr8lIELC6Efuo6bSwp3Hq6gD2gyd-0?purpose=inline)
+
+[Student Performance Analytics | Devpost](https://images.openai.com/static-rsc-4/0AazR-AorcgNatMkYXXbwqNTo1ck1nviV7QQZbz-Dt493jgGtidB6HnS2Y7n_veA8G1CITKrBFsXXNge6GOrjKKrcf6F8LVtqjE1i2RVLSEGDjsm5WelvROAPUdXv4VpxthBWYhbKiZyzHqgwl-uNVucLp3V_WRyjU1tBQeZ-GQ?purpose=inline)
+
+15
+
+## **2. Why is data visualization important in ML?**
+
+Data visualization is not just about making attractive graphs. It is an important analytical activity in the ML development lifecycle.
+
+### **A. Understanding data distribution**
+
+Suppose you have customer ages ranging from 18 to 80.
+
+A histogram can show whether most customers are young, middle-aged or older.
+
+### **B. Identifying outliers**
+
+Suppose most customers spend between ₹500 and ₹5,000, but one customer has a recorded spending amount of ₹500,000.
+
+A box plot can help identify this unusual observation for investigation.
+
+### **C. Finding relationships**
+
+A scatter plot can help you examine whether salary and purchase amount are associated.
+
+### **D. Identifying missing or imbalanced data**
+
+A bar chart can show whether your classification dataset contains many more non-purchasing customers than purchasing customers.
+
+### **E. Understanding model performance**
+
+After training a model, visualizations can help you inspect:
+
+- Training and validation loss.
+- Actual vs predicted values.
+- Confusion matrices.
+- ROC curves.
+- Feature importance.
+
+### **F. Communicating findings**
+
+A data scientist must explain findings to developers, business teams and decision-makers. Visualizations make complex findings easier to communicate.
+
+## **3. Main types of data visualization**
+
+Different charts answer different questions. Choosing the right chart is an important skill.
+
+### **3.1 Line chart**
+
+[Mastering Data Visualization with Python: An End-to-End Guide | by Nayeem Islam | Medium](https://images.openai.com/static-rsc-4/NSrKND9joRcCkH94SpQ5wlW7czCRUMBgOqWPrzts5wskj9lX5aIMzZvhUyPz3qGQVnmlHcW1qoePVGCgNDq1P4vFho5OiJbyAaD2YcyqxwO7uGQuj5AkRS44Jf0RFUwxR14HoCG5w958lnCd096oRshN73TI_rlpXBCk-C9Ns9w?purpose=inline)
+
+[medium.com](https://medium.com/%40nomannayeem/mastering-data-visualization-with-python-an-end-to-end-guide-84334b28087c?utm_source=chatgpt.com)
+
+**Definition:** A line chart represents data points connected by lines to show changes or trends, commonly over time.
+
+**When to use:**
+
+- Monthly sales analysis.
+- Daily website visitors.
+- Stock-price trends.
+- Model training loss across epochs.
+
+Example:
+
+```
+import matplotlib.pyplot as pltmonths = ["Jan", "Feb", "Mar", "Apr", "May"]sales = [10000, 15000, 12000, 20000, 25000]plt.plot(months, sales, marker="o")plt.title("Monthly Sales")plt.xlabel("Month")plt.ylabel("Sales")plt.grid(True)plt.show()
+```
+
+**Interpretation:** If the line generally moves upward, sales are increasing over the observed period.
+
+### **3.2 Bar chart**
+
+[Ecommerce Data Analysis for Sales Strategy Using Python | Towards AI](https://images.openai.com/static-rsc-4/yNJ0y2f-y6nc3fZLpnahAmkUGWdVPkNCZ_peYA11reoujjhBmvZMGTMJtrIw72xRwfcFt1c4d3WzAMKF_BnZGbeU2GFqIVQ5ID2UDxhxNkDuC6vcGYEOno2X4rZliZUQygxqpu9zwUAGPXqNUPES4seVHoudLBaYwjn6jQS54Pg?purpose=inline)
+
+[towardsai.net](https://towardsai.net/p/l/ecommerce-data-analysis-for-sales-strategy-using-python?utm_source=chatgpt.com)
+
+**Definition:** A bar chart compares numerical values across different categories.
+
+**When to use:**
+
+- Sales by city.
+- Number of customers by product category.
+- Purchases by payment method.
+- Number of records in each class.
+
+```
+import matplotlib.pyplot as pltcities = ["Hyderabad", "Chennai", "Bangalore"]sales = [50000, 40000, 65000]plt.bar(cities, sales)plt.title("Sales by City")plt.xlabel("City")plt.ylabel("Sales")plt.show()
+```
+
+**Interpretation:** Bangalore has the highest sales among these three cities.
+
+### **3.3 Histogram**
+
+[Data Analytics: Understanding Different Types of Charts and Graphs 📊✨](https://images.openai.com/static-rsc-4/_MkHqr7BQun4MxPsMPu3k9nWrkvIDY6Ii1hP7smhyN1KIP9san35WQqkxPQdZp7aXXJYJmlFeWfQAYajfr_durogSxd8SBVeJQ5sc58Nm8D1OmBr35ES0tTgqAFqmebmkaKcEJTJH3F8257M7za3VudKywgwVYJQ8zBcwO039z0?purpose=inline)
+
+[linkedin.com](https://www.linkedin.com/pulse/data-analytics-understanding-different-types-charts-graphs-tyagi-wgczc?utm_source=chatgpt.com)
+
+**Definition:** A histogram displays the frequency distribution of numerical data by dividing values into intervals called bins.
+
+For example, customer ages may be grouped into intervals:
+
+- 18–25
+- 26–35
+- 36–45
+- 46–55
+
+```
+import matplotlib.pyplot as pltages = [22, 25, 30, 35, 40, 28, 32, 45, 50, 27]plt.hist(ages, bins=5, edgecolor="black")plt.title("Customer Age Distribution")plt.xlabel("Age")plt.ylabel("Frequency")plt.show()
+```
+
+**Important:** A histogram is different from a bar chart.
+
+- Histogram: numerical values grouped into intervals; bars usually touch.
+- Bar chart: categories compared; bars usually have gaps.
+
+### **3.4 Scatter plot**
+
+[Why We Shop That Way? Tracing the Logic Behind Every Shopping Behavior. | by Oka W | Medium](https://images.openai.com/static-rsc-4/49g9VOhHpDNpucJCi_5EZsf7-tITm5JZZtHLVUaMoIojAR5r_A1hKS7pdnpzxhh51bjb6FrkNMOlwstX3dA_Zryi6MdeLDUAZu9rZ39gWEPBu3VeBsTCLe1wdX9gLHCaNnoMMdKq7AQGAEI-6ySH8vzbXj3A9BDmpwubHCvcDrw?purpose=inline)
+
+[medium.com](https://medium.com/%40witantraoka/why-we-shop-that-way-tracing-the-logic-behind-every-shopping-behavior-f88740cf2e92?utm_source=chatgpt.com)
+
+**Definition:** A scatter plot displays the relationship between two numerical variables using individual points.
+
+```
+import matplotlib.pyplot as pltsalary = [20000, 30000, 40000, 50000, 60000]spending = [1000, 2000, 2500, 4000, 5000]plt.scatter(salary, spending)plt.title("Salary vs Spending")plt.xlabel("Salary")plt.ylabel("Spending")plt.show()
+```
+
+**Interpretation:** If the points generally move upward from left to right, this suggests a positive association.
+
+It does not establish causation.
+
+### **3.5 Box plot**
+
+[Chapter 2: The Middle and the Mess — A Little Bit of Everything in Biostatistics for Health Science Students](https://images.openai.com/static-rsc-4/OUce9PnoLYaB4sJ8wuK0QkiKKkxwq41Hu_rmehZdZoEMsiwz4XmlTrRBSQ_8_8EZZkNLY2RKXF2JZAY_7aSvVtTt0RGgXbDCo3f4XNzVGlu6pc-ARWZr6zdQOnshg5obqFP3aTQ8aaG2h8XPeQ_K1L-c7Avhrmwxy8Mk09lkbNU?purpose=inline)
+
+[paytonyau.github.io](https://paytonyau.github.io/biostats-book/chapters/02_middle.html?utm_source=chatgpt.com)
+
+**Definition:** A box plot summarizes numerical data using quartiles, median and whiskers, and can indicate potential outliers.
+
+It shows:
+
+- Minimum within the whisker range.
+- First quartile (Q1).
+- Median (Q2).
+- Third quartile (Q3).
+- Maximum within the whisker range.
+- Potential outliers as separate points.
+
+```
+import matplotlib.pyplot as pltsalary = [20000, 25000, 30000, 35000, 40000,          45000, 50000, 55000, 60000, 200000]plt.boxplot(salary)plt.title("Salary Distribution")plt.ylabel("Salary")plt.show()
+```
+
+**ML application:** Helps identify unusual values that may affect model training. An outlier should be investigated, not automatically deleted.
+
+### **3.6 Pie chart**
+
+[Best Practices for Secure Payment Methods in Food Delivery](https://images.openai.com/static-rsc-4/bbs2YrZcnywmzohFyZtlXcMCaaNvFIkz1bo7_N-dVtxmTCOwqgnzGK42KJrSA1F03sCRvLSVhPsOTZyVeBkw6EbfIFx0gfJANrYV9XVUx_y8CUAIGwFSiCDz3zjxAxuo2mRBTeIrNlwDtJnyyL1xP8HxfPMam-oKC4TNrMN1GDI?purpose=inline)
+
+[examples.tely.ai](https://examples.tely.ai/fintech-payments/best-practices-for-secure-payment-methods-in-food-delivery/?utm_source=chatgpt.com)
+
+**Definition:** A pie chart represents how categories contribute to a whole.
+
+```
+import matplotlib.pyplot as pltmethods = ["UPI", "Card", "Cash"]customers = [50, 30, 20]plt.pie(    customers,    labels=methods,    autopct="%1.1f%%")plt.title("Payment Method Distribution")plt.show()
+```
+
+**Interpretation:** UPI represents 50% of the observations.
+
+Use pie charts for a small number of categories when proportions are the main focus. Bar charts are often easier for precise comparisons.
+
+### **3.7 Heatmap**
+
+[From Data to Prediction: Machine Learning Explained with the Titanic Dataset | by Kowshik Saravanan | Medium](https://images.openai.com/static-rsc-4/7bAOAHV8yqy_mB0zIRhG8FztzaMfpmP3o9Wj0cpqJXdxksmA7c90KIJxBlQ-SdU7mH6wqQT-bKcbf6snEv1Uw32XNo9O0XTiJgvYaoJiNgmRyc49u8U5uTD-mEFeKxJBmqU8vqTq3DIwT1-KRsrVl3FSylvNi21xNBWYpEejOyc?purpose=inline)
+
+[medium.com](https://medium.com/%40kowshiksaravanan/from-data-to-prediction-machine-learning-explained-with-the-titanic-dataset-1161238ab4cd?utm_source=chatgpt.com)
+
+**Definition:** A heatmap uses colors to represent numerical values in a matrix.
+
+One common ML application is visualizing correlations between numerical features.
+
+```
+import pandas as pdimport seaborn as snsimport matplotlib.pyplot as pltdata = {    "Age": [22, 25, 30, 35, 40],    "Salary": [20000, 30000, 40000, 50000, 60000],    "Purchases": [2, 4, 5, 7, 9]}df = pd.DataFrame(data)correlation = df.corr()sns.heatmap(    correlation,    annot=True,    cmap="coolwarm")plt.title("Feature Correlation")plt.show()
+```
+
+**Interpretation:** The numbers show pairwise correlation coefficients. Colors help identify stronger positive or negative linear associations.
+
+### **3.8 Pair plot**
+
+[seaborn.pairplot — seaborn 0.11.2 documentation](https://images.openai.com/static-rsc-4/WmzHznCob36QLuh03s5Ckftoo3J3Z-lIj0vPfcN4nOMByQId8uHCC9WQyYqScJH3cF3cbINhf4PYGusjyNT5NJKt3hSYJfPYvcGQLZmFKNgspVMw6FLvEMTdlGAqcl13IVEOGoJStNrfJPlA9LuU-y9tGq0PR2ty6eoJN_S-EE0?purpose=inline)
+
+[seaborn.pydata.org](https://seaborn.pydata.org/archive/0.11/generated/seaborn.pairplot.html?utm_source=chatgpt.com)
+
+**Definition:** A pair plot combines multiple scatter plots and individual variable distributions into one visualization.
+
+```
+import seaborn as snsimport pandas as pddata = {    "Age": [22, 25, 30, 35, 40],    "Salary": [20000, 30000, 40000, 50000, 60000],    "Purchases": [2, 4, 5, 7, 9]}df = pd.DataFrame(data)sns.pairplot(df)plt.show()
+```
+
+It is useful for exploring relationships among several numerical variables.
+
+## **4. More visualization techniques used in ML**
+
+The previous charts cover the most common visualizations. The following techniques are also useful when working with real datasets.
+
+### **4.1 Count plot**
+
+A count plot displays the number of observations in each category.
+
+For example, how many customers purchased and how many did not?
+
+```
+import seaborn as snsimport matplotlib.pyplot as pltdata = {    "Purchased": [1, 0, 1, 1, 0, 0, 1, 0, 1, 1]}sns.countplot(data=data, x="Purchased")plt.title("Purchase Class Distribution")plt.xlabel("Purchased")plt.ylabel("Number of Customers")plt.show()
+```
+
+**ML application:** Checking class imbalance in classification datasets.
+
+For example, if 95% of records belong to class 0 and only 5% belong to class 1, a model may learn to favor the majority class.
+
+### **4.2 KDE plot (Kernel Density Estimation)**
+
+A KDE plot estimates the probability density distribution of a continuous numerical variable using a smooth curve.
+
+[Python by Examples: Visualizing Data with kdeplot in Seaborn | by MB20261 | Medium](https://images.openai.com/static-rsc-4/5Jk4ZegWRLsn5qxEMBqNIHpbxxdfDMEUGbRsh7McUwVsctbQE6k6PoT9c--H5I_8vEvCIW96lmCni2KIjIavi8KqrrVq7TcjiitOVZqI2Ticp8bctPuTQ6V2pZF4Hy5NVFp4BG0b0hiDnlZaFp6hSXNeB2xb3DRxm2fBJmY5BfM?purpose=inline)
+
+[medium.com](https://medium.com/%40mb20261/python-by-examples-visualizing-data-with-kdeplot-in-seaborn-4ccf166999ed?utm_source=chatgpt.com)
+
+```
+import seaborn as snsimport matplotlib.pyplot as pltages = [22, 25, 30, 35, 40, 28, 32, 45, 50, 27]sns.kdeplot(x=ages, fill=True)plt.title("Age Density Distribution")plt.xlabel("Age")plt.show()
+```
+
+**How it works:** KDE places a smooth kernel around each observation and combines these kernels to estimate the overall density.
+
+Unlike a histogram, the result is a continuous curve rather than bars.
+
+It is useful for comparing distributions, but its appearance depends on the bandwidth parameter. Excessive smoothing can hide important patterns.
+
+### **4.3 Violin plot**
+
+A violin plot combines characteristics of a box plot and a KDE distribution.
+
+[Box plot vs. violin plot comparison — Matplotlib 3.11.1 documentation](https://images.openai.com/static-rsc-4/ydsQ5d6B07L5rxqdsq3H6bgdBcPkwSH0BpXGNDF1dcKzkD85iIqfORDPw0JGKwqiY7qH6bQWaVaXOWjSA4kFJrEbwninEfqz_NvQY6ryvCZsD6-_6FcnQakuCqYAdCO9J3aQKsa5fsyKGdf41Cu3-yJ7HRXi2rQb5rOntPHSyPo?purpose=inline)
+
+[matplotlib.org](https://matplotlib.org/stable/gallery/statistics/boxplot_vs_violin.html?utm_source=chatgpt.com)
+
+```
+import seaborn as snsimport matplotlib.pyplot as pltdata = {    "City": ["Hyderabad"] * 5 + ["Chennai"] * 5,    "Salary": [20000, 25000, 30000, 35000, 40000,               30000, 35000, 40000, 45000, 50000]}df = pd.DataFrame(data)sns.violinplot(data=df, x="City", y="Salary")plt.title("Salary Distribution by City")plt.show()
+```
+
+The width of the violin indicates the estimated density of observations at different values.
+
+**ML application:** Comparing feature distributions across different classes.
+
+### **4.4 Area chart**
+
+An area chart is a line chart with the area beneath the line filled.
+
+[Area Graph | Create Area Charts with Python - Plotivy](https://images.openai.com/static-rsc-4/2eKMR96AMQBkovVAMRiBB7VVPpZJpOLllDnaRYERicLdmhFIjNYbv6WewpeDjHCuV-qAg9KXlEeMpJkPuKDP17dWtAoUmrIJCmywyHz_6pH0ic_LCNVpEYFdXhbqe-InpkTwQebf9tsc4HTzkUBhbYY-SziD8EjJdTywgUBxF8M?purpose=inline)
+
+[plotivy.app](https://plotivy.app/charts/area-graph?utm_source=chatgpt.com)
+
+```
+months = ["Jan", "Feb", "Mar", "Apr", "May"]revenue = [10000, 15000, 12000, 20000, 25000]plt.fill_between(months, revenue, alpha=0.4)plt.plot(months, revenue, marker="o")plt.title("Monthly Revenue")plt.xlabel("Month")plt.ylabel("Revenue")plt.show()
+```
+
+Useful for displaying trends and cumulative quantities over time. Stacked area charts can compare contributions from multiple groups.
+
+### **4.5 Confusion matrix visualization**
+
+This is especially important for classification models.
+
+A confusion matrix compares actual classes with predicted classes.
+
+[A hybrid framework for heart disease prediction using classical and quantum-inspired machine learning techniques | Scientific Reports](https://images.openai.com/static-rsc-4/GaXaNUtk1N_QaDliyVt3Y68SZBs61mSaw9euJGOBrzpoSyajpDa-W1_G19wMbzSmj0QVlZb_UBkI7UZJUAEfv7CK7w3Ei9_L6Ed5aAveTpTjt9grDGLZU3I0Th5KhkCex5Pc7ZCfvGdY9lmUGcukswEcGOptllLYMx9BTD3wXcY?purpose=inline)
+
+[nature.com](https://www.nature.com/articles/s41598-025-09957-1?utm_source=chatgpt.com)
+
+```
+from sklearn.metrics import confusion_matriximport seaborn as snsimport matplotlib.pyplot as pltactual = [1, 0, 1, 1, 0, 0, 1, 0]predicted = [1, 0, 0, 1, 0, 1, 1, 0]cm = confusion_matrix(actual, predicted)sns.heatmap(    cm,    annot=True,    fmt="d",    cmap="Blues")plt.xlabel("Predicted")plt.ylabel("Actual")plt.title("Confusion Matrix")plt.show()
+```
+
+For binary classification, the matrix contains:
+
+|          | Predicted 0    | Predicted 1    |
+| -------- | -------------- | -------------- |
+| Actual 0 | True Negative  | False Positive |
+| Actual 1 | False Negative | True Positive  |
+
+This helps you investigate which types of predictions the model gets wrong.
+
+### **4.6 ROC curve**
+
+An ROC curve visualizes the relationship between:
+
+- True Positive Rate (TPR): proportion of actual positives correctly identified.
+- False Positive Rate (FPR): proportion of actual negatives incorrectly classified as positive.
+
+[ROC And AUC Curves In ML Made Simple & How To Tutorial](https://images.openai.com/static-rsc-4/aYv-UnPdBRbdrRYZ6XdF-gMzDUXGIQCWatgDMWSpbeQT2nusReFmdSa6H3L9igfpZ0pRYwUWALDKhyXTVXJugdjpRcvR5z_S9DV2q3BnNBZca550Jnz8ZQkmVd_psvw6-jOtfJy8SsZCaAKh5sBIdYkke4pv8DGs80RU8SrRYms?purpose=inline)
+
+[spotintelligence.com](https://spotintelligence.com/2024/06/17/roc-auc-curve-in-machine-learning/?utm_source=chatgpt.com)
+
+```
+from sklearn.metrics import roc_curve, roc_auc_scoreimport matplotlib.pyplot as pltactual = [0, 0, 1, 1, 0, 1, 0, 1]probabilities = [0.1, 0.3, 0.8, 0.9, 0.4, 0.7, 0.2, 0.6]fpr, tpr, thresholds = roc_curve(actual, probabilities)auc = roc_auc_score(actual, probabilities)plt.plot(fpr, tpr, label=f"AUC = {auc:.2f}")plt.plot([0, 1], [0, 1], linestyle="--")plt.xlabel("False Positive Rate")plt.ylabel("True Positive Rate")plt.title("ROC Curve")plt.legend()plt.show()
+```
+
+The ROC curve is generated by varying the classification threshold. AUC summarizes the model's ability to rank positive examples above negative ones.
+
+**Important:** ROC-AUC can be misleading in highly imbalanced datasets. Precision-recall curves are often more informative in that situation.
+
+## **5. Important Python libraries for data visualization**
+
+Python has several libraries for creating visualizations. Each has different strengths.
+
+[File:Created with Matplotlib-logo.svg - Wikimedia Commons](https://images.openai.com/static-rsc-4/f7SYK49XGCQ5xOP2XJG7ss0N4Us_RnlxM2dBGcQEuKTY_4Pm83gm74cpOhPbtqIQO93Ocfi2Q8Uhkyu8IVVHQNtTxwfszBvg18F_PnOJsptJXfbGg4ANR_YNEJ1E4DY17Nff6ZDhtslLTKGRbkzCDpkCqYdshAf0Xs1ssHqNA8o?purpose=inline)
+
+**1. Matplotlib**
+
+A foundational plotting library that gives detailed control over figures, axes, labels, lines, colors and layouts.
+
+Best for: Custom charts, scientific plots and model-performance graphs.
+
+[SkillJobs Learning](https://images.openai.com/static-rsc-4/fEs9l-hbdGreK_vsR2NhAyWpp9D3yi7NXwFgpkMCd__uqP2EWMCisgcdxEghD5jXAf0YCKnaj3bayHcdmZL62q9I5l7Hac8lWUEDfkmw-wz9AURwY536PfAbPg6-ZPfUQYeANR1HQMuTvC4HsOMI-6iJXlG4s8pK3njSfFYhAnY?purpose=inline)
+
+**2. Seaborn**
+
+A statistical visualization library built on Matplotlib. Provides convenient functions for distributions, categorical comparisons, heatmaps and pair plots.
+
+Best for: Exploratory Data Analysis.
+
+[Style Components — Panel v1.8.7](https://images.openai.com/static-rsc-4/74ID-ltwoO7GcuJ2irk1TpdeYr3ZP3gd5FyvYoQBZggnlX_DwcrbaLBvQhU109sunovE1X42t7yFioQK1xUEvxwIiSDVG1lqEWIli2Y-bx7uAgqtW9OqhtIhkjBShWyz-ycM2AbhWGn1nJ05Ab2uPhYJ_KKV7sDGong2zGLY2VI?purpose=inline)
+
+**3. Plotly**
+
+Creates interactive charts with zooming, hovering, filtering and other interactions.
+
+Best for: Interactive dashboards and analytical applications.
+
+[Altair Logo PNG Vector (EPS) Free Download](https://images.openai.com/static-rsc-4/Iz6jrGO3D7vfBeDvsWjYPfIy6qBnF15UAfK3eId6-fL_5sJcozUHScZd6vWx-REuF1Tjv4EjmdtEsImFWAX41uaTARpxuZYwoECru1zxd5QPR1yGw7g7l5HlF8HSbo6r7iOZ1p9_ahHk_aQRGklHjVCEcW9SsXkh5MRS4uC_0bI?purpose=inline)
+
+**4. Altair**
+
+A declarative visualization library where you describe the relationship between data fields and visual properties.
+
+Best for: Concise statistical and interactive visualizations.
+
+### **Comparison**
+
+| Library    | Main strength        | Typical use        |
+| ---------- | -------------------- | ------------------ |
+| Matplotlib | Fine-grained control | Custom plots       |
+| Seaborn    | Statistical plots    | EDA                |
+| Plotly     | Interactivity        | Dashboards         |
+| Altair     | Declarative grammar  | Exploratory charts |
+
+## **6. How data visualization works internally**
+
+Understanding what happens internally will help you use these libraries more effectively.
+
+Consider this code:
+
+```
+plt.scatter(salary, spending)plt.xlabel("Salary")plt.ylabel("Spending")plt.title("Salary vs Spending")plt.show()
+```
+
+The general execution process is:
+
+**Input data**
+
+Salary and spending arrays
+
+**Visualization function**
+
+scatter() receives the values and plot settings
+
+**Figure and Axes objects**
+
+Matplotlib organizes the chart and its coordinate system
+
+**Rendering engine**
+
+Converts graphical objects into pixels or vector output
+
+**Final visualization**
+
+Displayed chart or saved image
+
+### **Important internal terms**
+
+- **Figure:** The complete drawing area or canvas containing one or more plots.
+- **Axes:** The area where data is plotted, including coordinate axes, ticks and labels. An Axes object is not the same as an individual axis.
+- **Axis:** The actual X-axis or Y-axis.
+- **Artist:** A graphical object such as a line, text, marker or rectangle.
+- **Backend:** The component responsible for rendering and displaying or saving the visualization.
+- **Renderer:** Converts the graphical objects into a final output representation.
+
+Matplotlib uses a hierarchy of objects. Seaborn typically creates and configures Matplotlib plots behind the scenes.
+
+## **7. Data visualization in the Machine Learning lifecycle**
+
+Visualization is useful at different stages, not just during initial EDA.
+
+| ML stage              | What to visualize                   | Why                                 |
+| --------------------- | ----------------------------------- | ----------------------------------- |
+| Dataset inspection    | Histograms, count plots             | Understand distributions            |
+| Data cleaning         | Box plots, missing-value charts     | Investigate quality problems        |
+| Feature analysis      | Scatter plots, heatmaps             | Explore relationships               |
+| Training              | Training and validation loss        | Monitor learning                    |
+| Model evaluation      | Confusion matrix, ROC curve         | Evaluate predictions                |
+| Regression evaluation | Actual vs predicted, residual plots | Understand prediction errors        |
+| Model interpretation  | Feature importance plots            | Understand influential model inputs |
+| Monitoring            | Data distribution over time         | Detect changes after deployment     |
+
+### **Example: Visualizing model training**
+
+During neural network training, we often record training loss and validation loss after each epoch.
+
+[A Practical Introduction to Keras Callbacks in TensorFlow 2 | by YeeJay | TDS Archive | Medium](https://images.openai.com/static-rsc-4/KZN7u0B1kXvVQIpx3WFoLdOOpHDDVRh9TwTJ2UH_PgOtvfz63GnYsxyJBFczGIEAKm-7KorWIU-DRfsPFcxOENaFPrg8OcN1fteZljoooywpdALyZtS7thUY4JooPtaNVaOhCnchlrEYla4b6foBzOGV_8EHvORZ6FZOldn1kjM?purpose=inline)
+
+[medium.com](https://medium.com/data-science/a-practical-introduction-to-keras-callbacks-in-tensorflow-2-705d0c584966?utm_source=chatgpt.com)
+
+- If both losses decrease, the model is generally learning.
+- If training loss decreases but validation loss increases, this can indicate overfitting.
+- If both losses remain high, the model may be underfitting or training may need adjustment.
+
+Visualization makes these problems easier to notice.
+
+## **8. Best practices for data visualization**
+
+When creating professional visualizations, follow these practices:
+
+1. **Choose the correct chart:** Use a histogram for distributions, scatter plots for numerical relationships and bar charts for categorical comparisons.
+2. **Use meaningful titles:** The title should explain what the chart represents.
+3. **Label axes:** Always explain what the X-axis and Y-axis represent, including units where applicable.
+4. **Avoid unnecessary decoration:** Too many colors, effects and labels can make charts difficult to understand.
+5. **Use appropriate scales:** A misleading axis range can exaggerate or hide differences.
+6. **Handle missing values carefully:** Make clear whether missing observations were excluded from a plot.
+7. **Consider sample size:** A plot based on very few observations may give a misleading impression.
+8. **Don't confuse association with causation:** A visible relationship does not establish cause and effect.
+9. **Consider class imbalance:** Show class counts or proportions when analyzing classification targets.
+10. **Make charts reproducible:** Use consistent labels, units and plotting code.
+
+## **9. Common mistakes developers make**
+
+| Mistake                                        | Why it is problematic                                   |
+| ---------------------------------------------- | ------------------------------------------------------- |
+| Using a pie chart for 20 categories            | Difficult to compare small slices                       |
+| Using a histogram for categorical data         | Histogram bins represent numerical intervals            |
+| Ignoring outliers                              | May hide important data-quality problems                |
+| Using correlation as proof of causation        | Correlation does not establish causality                |
+| Comparing different scales without explanation | Can produce misleading interpretations                  |
+| Plotting every feature in a huge pair plot     | Can create clutter and become computationally expensive |
+| Ignoring class imbalance                       | Can hide poor minority-class performance                |
+| Using test labels to guide feature selection   | Causes data leakage                                     |
+
+## **10. Practical exercise — E-commerce Data Visualization Project**
+
+100-mark assignment
+
+**Project:** Customer Behavior and Sales Visualization Dashboard
+
+**Problem statement:**
+
+An e-commerce company has collected customer transaction information. Management wants a visual report to understand customer behavior, purchasing patterns and sales performance.
+
+You are responsible for analyzing and visualizing this dataset.
+
+### **Dataset requirements**
+
+Create or obtain a dataset with at least 200 records containing:
+
+| Column             | Description                |
+| ------------------ | -------------------------- |
+| Customer_ID        | Unique customer ID         |
+| Age                | Customer age               |
+| Gender             | Customer gender            |
+| City               | Customer city              |
+| Salary             | Monthly salary             |
+| Product_Category   | Purchased product category |
+| Payment_Method     | Payment method             |
+| Amount_Spent       | Transaction amount         |
+| Previous_Purchases | Previous purchase count    |
+| Purchased          | Purchase status (0/1)      |
+
+### **Task 1: Basic visualizations — 20 marks**
+
+Create:
+
+- Age distribution histogram.
+- Salary distribution histogram.
+- Sales by city bar chart.
+- Payment method pie chart.
+- Monthly sales line chart (add a transaction date column).
+
+### **Task 2: Relationship analysis — 20 marks**
+
+Create:
+
+- Salary vs Amount_Spent scatter plot.
+- Age vs Previous_Purchases scatter plot.
+- City vs Amount_Spent box plot.
+- Product_Category vs Amount_Spent bar plot.
+
+### **Task 3: Advanced visualizations — 25 marks**
+
+Create:
+
+- Correlation heatmap.
+- Pair plot for numerical columns.
+- Violin plot for spending across cities.
+- Count plot for Purchased.
+- KDE plot for Amount_Spent.
+
+### **Task 4: ML model visualizations — 20 marks**
+
+Train a simple purchase classification model and visualize:
+
+- Confusion matrix.
+- ROC curve.
+- Feature importance if supported by your chosen model.
+
+Keep the test data separate from training when building the model.
+
+### **Task 5: Business interpretation — 15 marks**
+
+Write at least five meaningful observations.
+
+For example:
+
+- Which city has the highest average spending?
+- Which product category generates the most revenue?
+- Is spending associated with salary?
+- Is the purchase target imbalanced?
+- Which features appear useful for predicting purchases?
+
+### **Evaluation**
+
+| Criteria                        | Marks   |
+| ------------------------------- | ------- |
+| Basic charts                    | 20      |
+| Relationship visualizations     | 20      |
+| Advanced visualizations         | 25      |
+| ML performance visualizations   | 20      |
+| Interpretation and presentation | 15      |
+| **Total**                       | **100** |
+
+## **11. Quick knowledge check**
+
+**Test your understanding**
+
+5/5 answered
+
+**1. Which chart is most suitable for understanding the distribution of customer ages?**
+
+Histogram
+
+Pie chart
+
+Line chart
+
+Correct — Answer: Histogram
+
+**2. Which chart helps investigate the relationship between salary and spending?**
+
+Bar chart
+
+Scatter plot
+
+Pie chart
+
+Correct — Answer: Scatter plot
+
+**3. Which visualization is commonly used to display a correlation matrix?**
+
+Histogram
+
+Heatmap
+
+Area chart
+
+Correct — Answer: Heatmap
+
+**4. Which visualization helps identify potential outliers?**
+
+Box plot
+
+Pie chart
+
+Line chart
+
+Correct — Answer: Box plot
+
+**5. Which chart is useful for visualizing actual versus predicted classification results?**
+
+Confusion matrix
+
+Histogram
+
+Area chart
+
+Correct — Answer: Confusion matrix
+
+**Score: 5/5**
+
+Retry quiz
+
+**Final takeaway:** Data visualization converts raw data into meaningful graphical information. In ML development, it helps you understand datasets, investigate data problems, discover relationships, monitor model training and communicate model performance.
+
+The goal is not simply to create charts. The goal is to extract reliable insights from data and make better technical decisions.
