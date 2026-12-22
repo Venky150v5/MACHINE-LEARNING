@@ -1,0 +1,1100 @@
+# **Classification in Machine Learning**
+
+## **1. What is classification?**
+
+**Classification is a supervised Machine Learning technique in which a model learns from labeled training data and predicts which predefined category or class a new observation belongs to.**
+
+In simple words, classification is used when we want a machine to predict a **category rather than a numerical quantity**.
+
+For example:
+
+- Email → Spam or Not Spam.
+- Transaction → Fraudulent or Genuine.
+- Medical report → Disease or No Disease.
+- Customer → Will Purchase or Will Not Purchase.
+- Image → Cat, Dog or Bird.
+
+The output of a classification model is called a **class label**.
+
+### **Real-world example**
+
+Imagine an online shopping company wants to predict whether a customer will purchase a product.
+
+It has historical customer information:
+
+| Age | Salary | Previous Purchases | Purchased |
+| --- | ------ | ------------------ | --------- |
+| 22  | 20,000 | 2                  | No        |
+| 25  | 30,000 | 4                  | Yes       |
+| 30  | 45,000 | 6                  | Yes       |
+| 35  | 25,000 | 1                  | No        |
+| 40  | 60,000 | 9                  | Yes       |
+
+The company provides Age, Salary and Previous Purchases to the ML model.
+
+The model learns patterns from the historical records and predicts the purchase category for a new customer.
+
+**Classification workflow**
+
+**Historical labeled dataset**
+
+Features + known class labels
+
+**Classification algorithm**
+
+Learns patterns from examples
+
+**Trained classification model**
+
+**New customer's features**
+
+Prediction
+
+**Purchase / No Purchase**
+
+## **2. Why is classification called supervised learning?**
+
+Classification belongs to **Supervised Machine Learning** because the model is trained using labeled data.
+
+A labeled dataset contains:
+
+- Input features (X).
+- Correct output labels (y).
+
+For example:
+
+| Age | Salary | Purchased |
+| --- | ------ | --------- |
+| 22  | 20,000 | 0         |
+| 25  | 30,000 | 1         |
+| 30  | 45,000 | 1         |
+| 35  | 25,000 | 0         |
+
+Here:
+
+**Features (X):**
+
+```
+X = df[["Age", "Salary"]]
+```
+
+**Target (y):**
+
+```
+y = df["Purchased"]
+```
+
+The model uses X and y during training to learn a mapping:
+
+\\[ f(X)\rightarrow y \\]
+
+After training, it receives new X values and predicts their class.
+
+**Important terminology:**
+
+| Term          | Meaning                           |
+| ------------- | --------------------------------- |
+| Feature       | Input variable                    |
+| Target        | Variable we want to predict       |
+| Class         | A possible output category        |
+| Class label   | Encoded representation of a class |
+| Classifier    | Classification algorithm/model    |
+| Training data | Data used to learn                |
+| Prediction    | Model's estimated class           |
+| Probability   | Estimated likelihood of a class   |
+
+## **3. Types of classification**
+
+Classification problems are commonly divided according to the number and structure of their target classes.
+
+### **3.1 Binary classification**
+
+Two classes
+
+Binary classification is used when the target variable has exactly two possible classes.
+
+Examples:
+
+- Spam / Not Spam.
+- Fraud / Genuine.
+- Purchased / Not Purchased.
+- Positive / Negative medical test.
+- Approved / Rejected.
+
+Example dataset:
+
+| Transaction ID | Amount | Fraud |
+| -------------- | ------ | ----- |
+| 101            | 5,000  | 0     |
+| 102            | 90,000 | 1     |
+| 103            | 2,000  | 0     |
+| 104            | 75,000 | 1     |
+
+Here:
+
+- `0` = Genuine.
+- `1` = Fraudulent.
+
+The model predicts one of these two classes.
+
+### **3.2 Multiclass classification**
+
+Three or more mutually exclusive classes
+
+Multiclass classification is used when an observation must be assigned to one class among three or more possible classes.
+
+Examples:
+
+- Animal image → Cat, Dog or Bird.
+- News article → Sports, Politics, Technology or Business.
+- Fruit image → Apple, Banana or Orange.
+- Customer support ticket → Billing, Technical or Delivery.
+
+Example:
+
+| Image ID | Predicted category |
+| -------- | ------------------ |
+| 1        | Cat                |
+| 2        | Dog                |
+| 3        | Bird               |
+| 4        | Cat                |
+
+A model generally produces a score or probability for each class and selects a class according to its decision rule.
+
+### **3.3 Multilabel classification**
+
+Multilabel classification is used when one observation can belong to multiple classes simultaneously.
+
+Example: An image may contain:
+
+- Person
+- Car
+- Tree
+- Dog
+
+All four labels can apply to the same image.
+
+Another example: A customer review may contain both positive and negative sentiment labels, depending on the task's annotation scheme.
+
+Example:
+
+| Image   | Person | Car | Tree |
+| ------- | ------ | --- | ---- |
+| Image A | 1      | 1   | 0    |
+| Image B | 1      | 0   | 1    |
+| Image C | 0      | 1   | 1    |
+
+Each class is predicted independently or using a model that learns relationships between labels.
+
+### **Comparison**
+
+| Type       | Number of possible classes | Can an observation have multiple labels? |
+| ---------- | -------------------------- | ---------------------------------------- |
+| Binary     | 2                          | No                                       |
+| Multiclass | 3 or more                  | No, normally one class                   |
+| Multilabel | Multiple                   | Yes                                      |
+
+**Do not confuse multiclass and multilabel.**
+
+- Multiclass: One image is either a cat, dog or bird.
+- Multilabel: One image can contain a cat, a dog and a bird together.
+
+## **4. How classification works internally**
+
+Let's understand how a classification model learns.
+
+Imagine we want to predict whether a customer will purchase a product.
+
+### **Step 1: Collect labeled data**
+
+```
+Age  Salary  Purchased22   20000   025   30000   130   45000   135   25000   040   60000   1
+```
+
+The historical dataset contains the correct purchase labels.
+
+### **Step 2: Preprocess the data**
+
+Before training, we may need to:
+
+- Handle missing values.
+- Encode categorical variables.
+- Scale numerical features when appropriate.
+- Remove or investigate invalid observations.
+- Separate features and target.
+
+### **Step 3: Split the dataset**
+
+Divide the dataset into training and testing sets.
+
+- Training data: Used to learn patterns.
+- Testing data: Used to evaluate predictions on unseen records.
+
+### **Step 4: Select a classification algorithm**
+
+Examples include:
+
+- Logistic Regression.
+- Decision Tree.
+- Random Forest.
+- K-Nearest Neighbors.
+- Support Vector Machine.
+- Naive Bayes.
+
+### **Step 5: Train the model**
+
+The algorithm learns a relationship between input features and output classes.
+
+### **Step 6: Predict**
+
+For a new customer, the model produces a predicted class, often based on estimated class probabilities or decision scores.
+
+### **Step 7: Evaluate**
+
+Compare predicted labels against actual labels using suitable classification metrics.
+
+## **5. Important classification algorithms**
+
+Different classification algorithms learn patterns in different ways. Understanding their internal working is important because choosing an algorithm depends on the dataset and problem.
+
+### **5.1 Logistic Regression**
+
+**Logistic Regression is a supervised classification algorithm that estimates the probability that an observation belongs to a particular class.**
+
+Despite the word "regression" in its name, it is commonly used for classification.
+
+It is particularly useful for binary classification.
+
+**Example:** Predict whether a customer will purchase a product.
+
+#### **How does it work internally?**
+
+First, the model calculates a weighted sum of input features:
+
+\\[ z=w_1x_1+w_2x_2+\cdots+w_nx_n+b \\]
+
+Where:
+
+- \\(x\\) = Input features.
+- \\(w\\) = Learned weights.
+- \\(b\\) = Bias.
+- \\(z\\) = Linear score.
+
+Next, it passes this score through the sigmoid function:
+
+\\[ \sigma(z)=\frac{1}{1+e^{-z}} \\]
+
+The sigmoid function converts the score into a value between 0 and 1.
+
+[Logistic Regression Explained: ML Coding for Interviews | by Dr. R. Li | Nailing the AI ML Interview | Medium](https://images.openai.com/static-rsc-4/vTQqTOnSagekeBgFiMaDTy-movPNzrf1ZRs1jC9Llstq07aJaZSvZEPjFKOe4HRa-zgokbUkiqWHTDIy2XVkYb8OPidq0Nc8aaX4kzUmcyg8q__4kJezSIj0nSOu70ooteROTNQ1w0UwcZBR38sR4oIAri9MU2pCUlcHesvWoiw?purpose=inline)
+
+[medium.com](https://medium.com/nailing-the-ai-ml-interview/selection-of-the-loss-functions-for-logistic-regression-ed2077f7075e?utm_source=chatgpt.com)
+
+For example:
+
+| Sigmoid output | Interpretation                       |
+| -------------- | ------------------------------------ |
+| 0.10           | 10% estimated probability of class 1 |
+| 0.40           | 40% estimated probability of class 1 |
+| 0.70           | 70% estimated probability of class 1 |
+| 0.95           | 95% estimated probability of class 1 |
+
+If the decision threshold is 0.5:
+
+- Probability ≥ 0.5 → Class 1.
+- Probability less than 0.5 → Class 0.
+
+The threshold can be changed depending on the application's requirements.
+
+#### **Python implementation**
+
+```
+from sklearn.linear_model import LogisticRegressionmodel = LogisticRegression()model.fit(X_train, y_train)predictions = model.predict(X_test)print(predictions)
+```
+
+To obtain probabilities:
+
+```
+probabilities = model.predict_proba(X_test)print(probabilities)
+```
+
+**Advantages:**
+
+- Easy to understand.
+- Fast to train on many datasets.
+- Produces class probabilities.
+- Useful as a baseline model.
+
+**Limitations:**
+
+- A basic model learns a linear decision boundary in the input feature space.
+- May not capture complex nonlinear patterns without suitable feature engineering.
+- Can be affected by multicollinearity and unscaled features, especially when regularization is used.
+
+### **5.2 Decision Tree Classifier**
+
+A Decision Tree is a classification algorithm that makes predictions by repeatedly dividing the dataset into smaller groups based on feature conditions.
+
+It works like a flowchart of questions.
+
+**Example:**
+
+A shopping platform wants to decide whether a customer will purchase a product.
+
+[DECISION TREE. A decision tree is a supervised… | by Prachi Soni | Dec, 2025 | Medium](https://images.openai.com/static-rsc-4/QkyLQKKpIxUuwN6JPb0c4HdBL3DWxpWYkQwmCxVNYzruat3qzAcDT0FG4A03g5a3CjhEGdEIUtvAGMd1FMP8xd43IqnNe09X9pFY22Q7Y-_pUkXitagAYFao6Bf61Pc127GLqOprd1xZoB9gAK8GUpW2ciPv7zdLn1vPrBmkznY?purpose=inline)
+
+[medium.com](https://medium.com/%40prachikrsoni27/decision-tree-effb3a6d96d3?utm_source=chatgpt.com)
+
+A simplified tree might ask:
+
+1. Is previous purchase count greater than 3?
+2. If yes, is salary above a particular value?
+3. Based on the answers, predict Purchase or No Purchase.
+
+#### **How does it work internally?**
+
+The algorithm searches for feature splits that make the resulting groups more pure.
+
+One common splitting measure is **Gini impurity**:
+
+\\[ Gini=1-\sum\_{i=1}^{k}p_i^2 \\]
+
+Where:
+
+- \\(k\\) = Number of classes.
+- \\(p_i\\) = Proportion of observations belonging to class i.
+
+Example:
+
+Suppose a group has:
+
+- 5 Yes observations.
+- 5 No observations.
+
+Then:
+
+\\[ Gini=1-(0.5^2+0.5^2)=0.5 \\]
+
+If all observations belong to the same class:
+
+\\[ Gini=1-1^2=0 \\]
+
+A Gini impurity of zero means the group is completely pure.
+
+The tree searches for splits that reduce impurity. Information gain using entropy is another common splitting criterion.
+
+#### **Python implementation**
+
+```
+from sklearn.tree import DecisionTreeClassifiermodel = DecisionTreeClassifier(    criterion="gini",    max_depth=3,    random_state=42)model.fit(X_train, y_train)predictions = model.predict(X_test)
+```
+
+Visualizing the trained tree:
+
+```
+from sklearn.tree import plot_treeimport matplotlib.pyplot as pltplt.figure(figsize=(12, 7))plot_tree(    model,    filled=True,    feature_names=X.columns,    class_names=["No", "Yes"])plt.show()
+```
+
+**Advantages:**
+
+- Easy to interpret.
+- Handles nonlinear decision boundaries.
+- Can work with numerical and appropriately encoded categorical features.
+- Does not generally require feature scaling.
+
+**Limitations:**
+
+- Can overfit training data.
+- Small changes in data may produce a different tree.
+- A single tree may have lower predictive performance than an ensemble.
+
+### **5.3 Random Forest Classifier**
+
+Random Forest is an ensemble classification algorithm that combines predictions from multiple Decision Trees.
+
+**Ensemble learning** means combining multiple models to obtain a stronger or more reliable prediction.
+
+[Random Forests in Machine Learning | Random Forests for Data Science](https://images.openai.com/static-rsc-4/f1zVYYD5cjPlpun31wj2y3YtFj8zcwfmb4cWhPkmZNekjU5h2sd9xDIZxten5pXbwGSl6LB4kmTxziDjxNPJ34jIuIzfpI5HcREiRPOs0G6Z6aAGMCaKeG4ElcydWuhVUAFm-7DlV-maxF46LKAXC3HVu21DTBb-pLgeP9z0ucE?purpose=inline)
+
+[analyticsvidhya.com](https://www.analyticsvidhya.com/blog/2020/12/lets-open-the-black-box-of-random-forests/?utm_source=chatgpt.com)
+
+#### **How does it work internally?**
+
+Imagine we train 100 decision trees.
+
+1. Random Forest creates different bootstrap samples from the training dataset.
+2. Each tree is trained on a sample.
+3. At each split, a random subset of features is considered.
+4. Every tree predicts a class.
+5. The forest combines the predictions using majority voting for classification.
+
+Example:
+
+| Tree   | Prediction  |
+| ------ | ----------- |
+| Tree 1 | Purchase    |
+| Tree 2 | No Purchase |
+| Tree 3 | Purchase    |
+| Tree 4 | Purchase    |
+| Tree 5 | No Purchase |
+
+Majority prediction = Purchase.
+
+For probability predictions, the forest generally averages the individual trees' class probability estimates.
+
+#### **Python implementation**
+
+```
+from sklearn.ensemble import RandomForestClassifiermodel = RandomForestClassifier(    n_estimators=100,    max_depth=5,    random_state=42)model.fit(X_train, y_train)predictions = model.predict(X_test)
+```
+
+**Advantages:**
+
+- Often performs well on tabular data.
+- Handles nonlinear relationships.
+- Reduces the variance of individual decision trees.
+- Usually requires little feature scaling.
+
+**Limitations:**
+
+- More computationally expensive than a single tree.
+- Less interpretable than a small Decision Tree.
+- Large forests can consume considerable memory.
+
+### **5.4 K-Nearest Neighbors (KNN)**
+
+KNN is a classification algorithm that predicts the class of a new observation based on the classes of its nearest training observations.
+
+It is called a **distance-based algorithm**.
+
+[K-Nearest Neighbors (KNN): A Simple Yet Powerful Machine Learning Algorithm | by Balu Anil Kumar | Feb, 2026 | Medium](https://images.openai.com/static-rsc-4/WBq3W4JX7X-wizdNs6PyfAsmJXhNZWKUZOxGhIQ5khuD7mUVmb8aAYpnhSmQYlkggk5Xt4gfUCPnmEXVbZ-d9DY0ZFg3K8Tb-MoET04AHYpP3F1-3wcENMEiOzu9uBmKWFFw9TdIJin0pGMOFXJ5D-XXboPiyeWIG0rZ2mAoMlw?purpose=inline)
+
+[medium.com](https://medium.com/%40baluanilkumar777/k-nearest-neighbors-knn-a-simple-yet-powerful-machine-learning-algorithm-d5043ca512b6?utm_source=chatgpt.com)
+
+#### **How does it work internally?**
+
+Suppose we want to classify a new customer.
+
+1. Store the labeled training observations.
+2. Calculate the distance between the new customer and existing customers.
+3. Find the K nearest observations.
+4. Count their class labels.
+5. Predict the majority class.
+
+One common distance formula is Euclidean distance:
+
+\\[ d(X,Y)=\sqrt{\sum\_{i=1}^{n}(x_i-y_i)^2} \\]
+
+Suppose K = 5:
+
+| Nearest customer | Class       |
+| ---------------- | ----------- |
+| Customer 1       | Purchase    |
+| Customer 2       | Purchase    |
+| Customer 3       | No Purchase |
+| Customer 4       | Purchase    |
+| Customer 5       | No Purchase |
+
+Three out of five neighbors belong to Purchase.
+
+Predicted class = Purchase.
+
+#### **Python implementation**
+
+```
+from sklearn.neighbors import KNeighborsClassifierfrom sklearn.preprocessing import StandardScalerfrom sklearn.pipeline import make_pipelinemodel = make_pipeline(    StandardScaler(),    KNeighborsClassifier(n_neighbors=5))model.fit(X_train, y_train)predictions = model.predict(X_test)
+```
+
+**Advantages:**
+
+- Simple to understand.
+- Can learn nonlinear class boundaries.
+- No conventional model-fitting optimization is required.
+
+**Limitations:**
+
+- Prediction can be slow on large datasets.
+- Sensitive to feature scales.
+- Sensitive to irrelevant features and the selected value of K.
+- Performance may degrade with many dimensions.
+
+### **5.5 Support Vector Machine (SVM)**
+
+SVM is a classification algorithm that tries to find a decision boundary separating different classes with the largest possible margin.
+
+[Evaluating Statistical Machine Learning Algorithms for Classifying Dominant Algae in Juam Lake and Tamjin Lake, Republic of Korea | MDPI](https://images.openai.com/static-rsc-4/u8zScLrZbqO-T-uWUINvEQSycexdfep-57ThLBfSik1RtoGVFuETgESvYUMu6Wt4GpqmD_Gypo5SY7PI5Zogypyi66sac1tP4Zs6jAfZE8iiiomh57U64stfdmEhA25XxUKRT4pk8tUNRItEBAqNWJeSLImmxXWdQ-70nkgvh6I?purpose=inline)
+
+[mdpi.com](https://www.mdpi.com/2073-4441/15/9/1738?utm_source=chatgpt.com)
+
+#### **How does it work internally?**
+
+Imagine two groups of observations:
+
+- Purchase.
+- No Purchase.
+
+The algorithm searches for a separating boundary called a **hyperplane**.
+
+It tries to maximize the margin, which is the distance between the boundary and the closest observations from each class.
+
+These closest observations are called **support vectors**.
+
+For nonlinear data, SVM can use kernel functions to represent more complex decision boundaries.
+
+Common kernels:
+
+- Linear.
+- Polynomial.
+- RBF (Radial Basis Function).
+- Sigmoid.
+
+#### **Python implementation**
+
+```
+from sklearn.svm import SVCfrom sklearn.pipeline import make_pipelinefrom sklearn.preprocessing import StandardScalermodel = make_pipeline(    StandardScaler(),    SVC(kernel="rbf"))model.fit(X_train, y_train)predictions = model.predict(X_test)
+```
+
+**Advantages:**
+
+- Can handle linear and nonlinear classification.
+- Effective in many high-dimensional feature spaces.
+- Uses a margin-based learning principle.
+
+**Limitations:**
+
+- Can be computationally expensive on large datasets.
+- Requires appropriate scaling.
+- Parameter and kernel selection can be challenging.
+- Probability estimates require additional configuration in scikit-learn's `SVC`.
+
+### **5.6 Naive Bayes Classifier**
+
+Naive Bayes is a probabilistic classification algorithm based on Bayes' theorem.
+
+It assumes that features are conditionally independent given the class.
+
+This independence assumption is called *naive* because real-world features are often related.
+
+#### **Bayes' theorem**
+
+\\[ P(C|X)=\frac{P(X|C)P(C)}{P(X)} \\]
+
+Where:
+
+- \\(P(C|X)\\) = Probability of class C given observed features.
+- \\(P(X|C)\\) = Probability of observing features X given class C.
+- \\(P(C)\\) = Prior probability of class C.
+- \\(P(X)\\) = Overall probability of observing X.
+
+Example: Email spam classification.
+
+The model learns how frequently words appear in spam and non-spam emails. It then estimates which class is more probable for a new email.
+
+#### **Python implementation**
+
+```
+from sklearn.naive_bayes import GaussianNBmodel = GaussianNB()model.fit(X_train, y_train)predictions = model.predict(X_test)
+```
+
+Different Naive Bayes variants are useful for different data types:
+
+| Variant       | Common use                                      |
+| ------------- | ----------------------------------------------- |
+| GaussianNB    | Continuous numerical features                   |
+| MultinomialNB | Word counts and nonnegative count features      |
+| BernoulliNB   | Binary features                                 |
+| ComplementNB  | Certain imbalanced text-classification problems |
+
+**Advantages:**
+
+- Fast.
+- Useful for text classification.
+- Works well in some high-dimensional problems.
+- Requires relatively little training data for certain tasks.
+
+**Limitations:**
+
+- Independence assumption may be unrealistic.
+- Probability estimates may be poorly calibrated.
+- Performance depends on the suitability of the variant and data.
+
+## **6. Comparison of classification algorithms**
+
+| Algorithm           | Main learning mechanism           | Feature scaling usually needed? |
+| ------------------- | --------------------------------- | ------------------------------- |
+| Logistic Regression | Weighted linear decision function | Recommended                     |
+| Decision Tree       | Recursive feature-based splitting | No                              |
+| Random Forest       | Ensemble of decision trees        | No                              |
+| KNN                 | Distance to nearby observations   | Yes                             |
+| SVM                 | Maximum-margin decision boundary  | Yes                             |
+| Naive Bayes         | Bayes' theorem                    | Depends on variant              |
+
+There is no universally best classification algorithm. Developers compare suitable algorithms using validation data and metrics relevant to the business problem.
+
+## **7. Complete classification implementation using Scikit-learn**
+
+Now let's build a working binary classification model.
+
+**Problem:** Predict whether a customer will purchase a product using age, salary and previous purchases.
+
+We will use Logistic Regression.
+
+### **Step 1: Import libraries**
+
+```
+import pandas as pdfrom sklearn.model_selection import train_test_splitfrom sklearn.preprocessing import StandardScalerfrom sklearn.linear_model import LogisticRegressionfrom sklearn.pipeline import make_pipelinefrom sklearn.metrics import accuracy_scorefrom sklearn.metrics import classification_reportfrom sklearn.metrics import confusion_matrix
+```
+
+### **Step 2: Create a sample dataset**
+
+```
+data = {    "Age": [        22, 25, 30, 35, 40, 45, 28, 32,        23, 27, 38, 42, 29, 33, 36, 24,        31, 44, 26, 39    ],    "Salary": [        20000, 30000, 45000, 25000, 60000,        70000, 35000, 48000, 22000, 28000,        55000, 65000, 40000, 50000, 58000,        24000, 43000, 72000, 31000, 62000    ],    "Previous_Purchases": [        2, 4, 6, 1, 9, 10, 5, 7, 2, 3,        8, 9, 5, 7, 8, 2, 6, 10, 4, 9    ],    "Purchased": [        0, 1, 1, 0, 1, 1, 1, 1, 0, 0,        1, 1, 1, 1, 1, 0, 1, 1, 0, 1    ]}df = pd.DataFrame(data)print(df.head())
+```
+
+### **Step 3: Separate features and target**
+
+```
+X = df[[    "Age",    "Salary",    "Previous_Purchases"]]y = df["Purchased"]
+```
+
+### **Step 4: Split the dataset**
+
+```
+X_train, X_test, y_train, y_test = train_test_split(    X,    y,    test_size=0.2,    random_state=42,    stratify=y)
+```
+
+This creates training and testing datasets while approximately preserving the target class proportions.
+
+### **Step 5: Create and train the model**
+
+```
+model = make_pipeline(    StandardScaler(),    LogisticRegression())model.fit(X_train, y_train)
+```
+
+The pipeline automatically:
+
+1. Learns scaling parameters from training data.
+2. Scales training data.
+3. Trains Logistic Regression.
+4. Applies the same learned scaling parameters to future inputs.
+
+### **Step 6: Make predictions**
+
+```
+predictions = model.predict(X_test)print("Predictions:", predictions)print("Actual:", y_test.values)
+```
+
+### **Step 7: Evaluate the model**
+
+```
+accuracy = accuracy_score(y_test, predictions)print("Accuracy:", accuracy)print(    classification_report(        y_test,        predictions,        zero_division=0    ))print(confusion_matrix(y_test, predictions))
+```
+
+### **Step 8: Predict for a new customer**
+
+```
+new_customer = pd.DataFrame({    "Age": [29],    "Salary": [40000],    "Previous_Purchases": [5]})result = model.predict(new_customer)if result[0] == 1:    print("Customer is predicted to purchase")else:    print("Customer is predicted not to purchase")
+```
+
+Complete classification workflow
+
+This is a basic working example. Because the dataset is very small and illustrative, its measured performance should not be treated as evidence of real-world predictive accuracy.
+
+## **8. Evaluation metrics for classification**
+
+Training a classification model is not enough. We must evaluate whether its predictions are reliable.
+
+Suppose a medical classification model predicts whether a patient has a disease.
+
+We compare the model's predictions with actual outcomes.
+
+### **8.1 Confusion matrix**
+
+A confusion matrix is a table that compares actual class labels against predicted class labels.
+
+For binary classification:
+
+**Binary confusion matrix**
+
+**Predicted Negative**
+
+**Predicted Positive**
+
+**Actual Negative**
+
+# **TN**
+
+Correct negative
+
+# **FP**
+
+False alarm
+
+**Actual Positive**
+
+# **FN**
+
+Missed positive
+
+# **TP**
+
+Correct positive
+
+Understand the four terms:
+
+- **True Positive (TP):** Model predicts positive, and actual class is positive.
+- **True Negative (TN):** Model predicts negative, and actual class is negative.
+- **False Positive (FP):** Model predicts positive, but actual class is negative.
+- **False Negative (FN):** Model predicts negative, but actual class is positive.
+
+Example: In fraud detection, a false positive means a genuine transaction is incorrectly flagged as fraudulent. A false negative means a fraudulent transaction is incorrectly accepted as genuine.
+
+### **8.2 Accuracy**
+
+Accuracy measures the proportion of all predictions that are correct.
+
+\\[ Accuracy=\frac{TP+TN}{TP+TN+FP+FN} \\]
+
+Example:
+
+- TP = 40
+- TN = 50
+- FP = 5
+- FN = 5
+
+\\[ Accuracy=\frac{40+50}{100}=0.90 \\]
+
+Accuracy = 90%
+
+**Limitation:** Accuracy can be misleading for imbalanced datasets.
+
+Imagine 1,000 transactions:
+
+- 990 genuine.
+- 10 fraudulent.
+
+A model that predicts every transaction as genuine achieves 99% accuracy but detects zero fraudulent transactions.
+
+### **8.3 Precision**
+
+Precision measures how many predicted positive observations are actually positive.
+
+\\[ Precision=\frac{TP}{TP+FP} \\]
+
+Example:
+
+A model identifies 100 transactions as fraudulent, but only 80 are actually fraudulent.
+
+\\[ Precision=\frac{80}{100}=0.80 \\]
+
+Precision = 80%.
+
+**When is precision important?**
+
+When false positives are costly.
+
+Examples:
+
+- Fraud detection where genuine transactions should not be blocked unnecessarily.
+- Spam filtering where important emails should not be incorrectly classified as spam.
+
+### **8.4 Recall**
+
+Recall measures how many actual positive observations the model correctly identifies.
+
+\\[ Recall=\frac{TP}{TP+FN} \\]
+
+Example:
+
+There are 100 actual fraudulent transactions, and the model detects 90.
+
+\\[ Recall=\frac{90}{100}=0.90 \\]
+
+Recall = 90%.
+
+**When is recall important?**
+
+When missing positive cases is particularly costly.
+
+Examples:
+
+- Disease screening.
+- Fraud detection.
+- Security threat detection.
+
+### **8.5 F1-score**
+
+F1-score is the harmonic mean of precision and recall.
+
+\\[ F1=2\times\frac{Precision\times Recall}{Precision+Recall} \\]
+
+It balances precision and recall, but does not directly account for true negatives.
+
+### **8.6 Specificity**
+
+Specificity measures how well the model identifies actual negative observations.
+
+\\[ Specificity=\frac{TN}{TN+FP} \\]
+
+It is useful when correctly recognizing negative cases matters.
+
+### **Metric comparison**
+
+| Metric      | What it measures                     |
+| ----------- | ------------------------------------ |
+| Accuracy    | Overall correctness                  |
+| Precision   | Correctness of positive predictions  |
+| Recall      | Detection of actual positive cases   |
+| F1-score    | Balance between precision and recall |
+| Specificity | Detection of actual negative cases   |
+
+### **Python implementation**
+
+```
+from sklearn.metrics import (    accuracy_score,    precision_score,    recall_score,    f1_score,    confusion_matrix)actual = [1, 0, 1, 1, 0, 0, 1, 0, 1, 0]predicted = [1, 0, 0, 1, 0, 1, 1, 0, 1, 0]print("Accuracy:", accuracy_score(actual, predicted))print("Precision:", precision_score(actual, predicted))print("Recall:", recall_score(actual, predicted))print("F1 Score:", f1_score(actual, predicted))print("Confusion Matrix:")print(confusion_matrix(actual, predicted))
+```
+
+## **9. Classification threshold**
+
+A classification model may generate probabilities rather than directly producing a class label.
+
+For example:
+
+```
+probabilities = model.predict_proba(X_test)print(probabilities)
+```
+
+Output might look like:
+
+```
+[[0.80, 0.20],
+ [0.25, 0.75],
+ [0.60, 0.40],
+ [0.10, 0.90]]
+```
+
+Each row contains probabilities for the two classes, in the order stored in the model's `classes_` attribute.
+
+With a binary model, a common default decision threshold is 0.5.
+
+| Probability of positive class | Prediction at threshold 0.5 |
+| ----------------------------- | --------------------------- |
+| 0.20                          | 0                           |
+| 0.40                          | 0                           |
+| 0.60                          | 1                           |
+| 0.90                          | 1                           |
+
+You can change the threshold:
+
+```
+positive_probabilities = model.predict_proba(X_test)[:, 1]predictions = (positive_probabilities >= 0.30).astype(int)
+```
+
+Here the threshold is 0.30 instead of 0.50.
+
+A lower threshold generally increases recall but may also increase false positives. The exact effect depends on the model and dataset.
+
+**Developer-level understanding:** The model's probability estimation and the final classification decision are separate operations. Choosing a threshold should be based on the costs of different errors and validated using suitable data.
+
+## **10. ROC curve and AUC**
+
+The ROC curve evaluates how a binary classifier behaves across different classification thresholds.
+
+It plots:
+
+- True Positive Rate (Recall) on the Y-axis.
+- False Positive Rate on the X-axis.
+
+\\[ FPR=\frac{FP}{FP+TN} \\]
+
+AUC stands for Area Under the ROC Curve.
+
+Its value ranges from 0 to 1.
+
+| AUC | General interpretation        |
+| --- | ----------------------------- |
+| 1.0 | Perfect ranking               |
+| 0.9 | Excellent discrimination      |
+| 0.8 | Good discrimination           |
+| 0.7 | Moderate discrimination       |
+| 0.5 | No better than random ranking |
+
+These are informal interpretation guidelines.
+
+AUC measures ranking ability, not whether predicted probabilities are well calibrated.
+
+For highly imbalanced datasets, also examine the Precision-Recall curve and Average Precision.
+
+## **11. Overfitting and underfitting in classification**
+
+These are two major problems in classification model development.
+
+### **Overfitting**
+
+Overfitting happens when a model learns the training data too specifically, including noise and accidental patterns, and performs poorly on unseen data.
+
+Example:
+
+| Dataset  | Accuracy |
+| -------- | -------- |
+| Training | 99%      |
+| Testing  | 65%      |
+
+This large difference suggests possible overfitting.
+
+Possible solutions:
+
+- Reduce Decision Tree depth.
+- Use regularization.
+- Increase training data.
+- Use cross-validation.
+- Remove data leakage and investigate noisy features.
+
+### **Underfitting**
+
+Underfitting occurs when a model is too simple to learn the important patterns in the data.
+
+Example:
+
+| Dataset  | Accuracy |
+| -------- | -------- |
+| Training | 60%      |
+| Testing  | 58%      |
+
+Possible solutions:
+
+- Use a more suitable model.
+- Add meaningful features.
+- Reduce excessive regularization.
+- Improve feature representation.
+
+## **12. Common classification mistakes**
+
+1. Using accuracy as the only metric for imbalanced datasets.
+2. Training the model with target information accidentally included in the features.
+3. Scaling the complete dataset before splitting it, causing data leakage.
+4. Using a regression algorithm when the required output is a category without an appropriate classification formulation.
+5. Ignoring missing values.
+6. Choosing an algorithm without comparing its performance.
+7. Using the test dataset repeatedly to tune the model.
+8. Confusing predicted probabilities with predicted labels.
+9. Treating multiclass and multilabel problems as identical.
+10. Assuming that a high training score means the model will work well in production.
+
+## **13. Practical assignment — Customer Purchase Classification System**
+
+Industry-oriented project · 100 marks
+
+**Project name:** Intelligent Customer Purchase Prediction System
+
+### **Problem statement**
+
+An e-commerce company wants to predict whether a customer will purchase a product based on their customer information and shopping history.
+
+You are working as an ML developer. Your responsibility is to develop, train and evaluate a classification model.
+
+### **Dataset requirements**
+
+Create a CSV file named `customer_purchase.csv` with at least 500 records.
+
+| Column             | Description               |
+| ------------------ | ------------------------- |
+| Customer_ID        | Unique customer ID        |
+| Age                | Customer age              |
+| Salary             | Monthly salary            |
+| Previous_Purchases | Previous purchase count   |
+| Website_Visits     | Number of website visits  |
+| Time_On_Website    | Time spent on website     |
+| Device             | Mobile, Desktop or Tablet |
+| City               | Customer city             |
+| Purchased          | Target: 0 or 1            |
+
+### **Task 1 — Data preparation (15 marks)**
+
+1. Load the dataset using Pandas.
+2. Inspect rows, columns and data types.
+3. Identify missing values and duplicates.
+4. Encode categorical variables.
+5. Separate features and target.
+6. Split into training and testing datasets.
+
+### **Task 2 — Train classification algorithms (25 marks)**
+
+Build at least four models:
+
+- Logistic Regression.
+- Decision Tree.
+- Random Forest.
+- K-Nearest Neighbors.
+
+Train each model and record its performance.
+
+Use appropriate preprocessing pipelines, including scaling where necessary.
+
+### **Task 3 — Model evaluation (25 marks)**
+
+Calculate:
+
+- Accuracy.
+- Precision.
+- Recall.
+- F1-score.
+- Confusion matrix.
+- ROC-AUC for suitable binary classifiers.
+
+Create visualizations to compare the models.
+
+### **Task 4 — Model comparison (15 marks)**
+
+Prepare a comparison table:
+
+| Model               | Accuracy | Precision | Recall | F1-score |
+| ------------------- | -------- | --------- | ------ | -------- |
+| Logistic Regression |          |           |        |          |
+| Decision Tree       |          |           |        |          |
+| Random Forest       |          |           |        |          |
+| KNN                 |          |           |        |          |
+
+Explain which model performs best and why. Do not choose based on accuracy alone.
+
+### **Task 5 — Prediction system (10 marks)**
+
+Create a Python function that accepts new customer details and predicts:
+
+- Purchase or No Purchase.
+- Predicted probability, if supported by the model.
+
+### **Task 6 — Technical explanation (10 marks)**
+
+Explain:
+
+1. Why classification is supervised learning.
+2. Why Logistic Regression is used for classification.
+3. Difference between binary and multiclass classification.
+4. Difference between precision and recall.
+5. Why Random Forest combines multiple trees.
+6. What happens when a model overfits.
+
+**Important:** Use a held-out test set for final evaluation. Use training data and cross-validation for model selection and tuning. Never let the test set influence training or preprocessing.
+
+## **14. Final revision**
+
+| Concept                   | Remember                            |
+| ------------------------- | ----------------------------------- |
+| Classification            | Predicts categories                 |
+| Binary classification     | Two classes                         |
+| Multiclass classification | One among multiple classes          |
+| Multilabel classification | Multiple labels can apply           |
+| Logistic Regression       | Probability-based linear classifier |
+| Decision Tree             | Rule-based splitting                |
+| Random Forest             | Multiple decision trees             |
+| KNN                       | Nearest-neighbor voting             |
+| SVM                       | Maximum-margin classification       |
+| Naive Bayes               | Probabilistic classification        |
+| Accuracy                  | Overall correctness                 |
+| Precision                 | Correct positive predictions        |
+| Recall                    | Actual positives detected           |
+| F1-score                  | Balance of precision and recall     |
+| Confusion matrix          | Actual vs predicted classes         |
+
+**The most important concept:** Classification is not simply assigning labels. It is the process of learning decision boundaries or class probabilities from labeled examples and using that learned knowledge to classify unseen observations.
