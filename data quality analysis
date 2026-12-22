@@ -1,0 +1,885 @@
+# **Data Quality Analysis in EDA (Exploratory Data Analysis)**
+
+Data Quality Analysis is one of the most important stages of Exploratory Data Analysis (EDA).
+
+Before training a Machine Learning model, we must verify whether the dataset is accurate, complete, consistent, valid and suitable for the problem.
+
+Imagine an e-commerce company gives you a dataset containing 50,000 customer records. You want to build a model that predicts whether a customer will purchase a product.
+
+But while examining the dataset, you discover:
+
+- Some customers have missing ages.
+- Some customer records appear multiple times.
+- Some ages are recorded as `-5`.
+- Some salaries are recorded as text instead of numbers.
+- Some cities appear as `Hyderabad`, `HYDERABAD` and `hyderabad`.
+- Some customers have unrealistic salary values.
+- Some purchase dates are recorded in different formats.
+
+If you train a model without investigating these problems, the model may learn from unreliable data.
+
+**Data Quality Analysis is the process of identifying, measuring, investigating and addressing problems in a dataset so that it can be used reliably for analysis and Machine Learning.**
+
+## **1. Why is data quality analysis necessary?**
+
+Consider this dataset:
+
+| Customer_ID | Age | Salary | City      | Purchased |
+| ----------- | --- | ------ | --------- | --------- |
+| 101         | 25  | 30000  | Hyderabad | 1         |
+| 102         | 30  | 45000  | Chennai   | 0         |
+| 103         | NaN | 50000  | Bangalore | 1         |
+| 104         | -10 | 35000  | Hyderabad | 0         |
+| 105         | 28  | 40000  | Hyderabad | 1         |
+| 105         | 28  | 40000  | Hyderabad | 1         |
+| 107         | 200 | 60000  | Chennai   | 0         |
+| 108         | 35  | abc    | Bangalore | 1         |
+
+What problems can you identify?
+
+1. Customer 103 has a missing age.
+2. Customer 104 has an invalid age of -10.
+3. Customer 105 appears twice.
+4. Customer 107 has an unusually high age of 200.
+5. Customer 108 has an invalid salary value `abc`.
+
+These are different types of data quality problems. We should not handle all of them in the same way.
+
+### **What happens if we ignore these issues?**
+
+| Data quality problem    | Possible consequence                                    |
+| ----------------------- | ------------------------------------------------------- |
+| Missing values          | Errors or biased model training                         |
+| Duplicate records       | Some observations receive excessive weight              |
+| Invalid values          | Model learns from impossible information                |
+| Inconsistent categories | One real category becomes multiple categories           |
+| Incorrect data types    | Calculations and preprocessing may fail                 |
+| Outliers                | Statistics and some algorithms may be strongly affected |
+| Incorrect labels        | Model learns incorrect input-output relationships       |
+
+Good data quality does not automatically guarantee a good model, but poor data quality can seriously damage model performance.
+
+## **2. Dimensions of data quality**
+
+In professional data engineering and ML development, data quality is examined through several dimensions.
+
+Understand these carefully because they help you organize data validation.
+
+### **A. Completeness**
+
+Completeness checks whether the required information is present.
+
+Example:
+
+| Customer | Age | Salary |
+| -------- | --- | ------ |
+| A        | 25  | 30000  |
+| B        | NaN | 40000  |
+| C        | 35  | NaN    |
+| D        | 40  | 50000  |
+
+Here, Age and Salary contain missing values.
+
+Questions to investigate:
+
+- How many values are missing?
+- Which columns have missing values?
+- What percentage of a column is missing?
+- Are some entire records incomplete?
+- Is the missing information important for the problem?
+
+Python:
+
+```
+# Missing values in each columnprint(df.isnull().sum())# Missing percentageprint(df.isnull().mean() * 100)# Total missing valuesprint(df.isnull().sum().sum())
+```
+
+### **B. Accuracy**
+
+Accuracy checks whether values correctly represent the real-world information they are supposed to represent.
+
+Example:
+
+A customer's actual age is 25, but the dataset contains 52.
+
+The value exists, has the correct data type and is within a possible age range, but it is incorrect.
+
+Other examples:
+
+- Actual salary: ₹40,000; recorded salary: ₹400,000 due to a typing mistake.
+- Actual city: Chennai; recorded city: Hyderabad.
+- Actual purchase status: 1; recorded status: 0.
+
+**Important:** Accuracy often requires comparison with a trusted source or business rules. We cannot identify every incorrect value simply by looking at the dataset.
+
+### **C. Consistency**
+
+Consistency checks whether the same information is represented uniformly across the dataset.
+
+Example:
+
+```
+Hyderabad
+hyderabad
+HYDERABAD
+Hyd
+```
+
+These values might all refer to the same city, but the computer may treat them as four different categories.
+
+Python:
+
+```
+print(df["City"].unique())
+```
+
+Possible correction:
+
+```
+df["City"] = (    df["City"]    .str.strip()    .str.title())
+```
+
+This can standardize capitalization and remove leading/trailing spaces.
+
+However, `str.title()` alone will not convert abbreviations such as `Hyd` into `Hyderabad`. That requires a defined mapping or reference standard.
+
+### **D. Validity**
+
+Validity checks whether values follow defined rules, formats, ranges and constraints.
+
+Examples:
+
+| Field           | Validity rule                                   |
+| --------------- | ----------------------------------------------- |
+| Age             | Must be within the defined acceptable age range |
+| Salary          | Must be non-negative                            |
+| Email           | Must follow an accepted email format            |
+| Purchase status | Must be 0 or 1                                  |
+| Order quantity  | Must be a positive integer                      |
+| Purchase date   | Must be a valid date                            |
+
+Python example:
+
+```
+# Invalid agesinvalid_age = df[    (df["Age"] < 0) |    (df["Age"] > 120)]print(invalid_age)
+```
+
+For a binary purchase column:
+
+```
+invalid_purchase = df[    ~df["Purchased"].isin([0, 1])]print(invalid_purchase)
+```
+
+The allowed age range is a business rule, not a universal rule for every dataset.
+
+### **E. Uniqueness**
+
+Uniqueness checks whether records that should be unique actually are unique.
+
+For example, Customer_ID should uniquely identify a customer.
+
+| Customer_ID | Name  |
+| ----------- | ----- |
+| 101         | Ravi  |
+| 102         | Kumar |
+| 103         | Anil  |
+| 103         | Anil  |
+
+Customer ID 103 is repeated.
+
+Python:
+
+```
+print(df["Customer_ID"].duplicated().sum())
+```
+
+To display duplicated records:
+
+```
+print(    df[df["Customer_ID"].duplicated(keep=False)])
+```
+
+To remove exact duplicate rows:
+
+```
+df = df.drop_duplicates()
+```
+
+To remove duplicate customer IDs while keeping the first record:
+
+```
+df = df.drop_duplicates(    subset=["Customer_ID"],    keep="first")
+```
+
+**Important:** Duplicate IDs do not always mean that records are exact duplicates. A customer can legitimately have multiple orders. Always understand what a row represents before deleting anything.
+
+### **F. Timeliness**
+
+Timeliness checks whether the information is sufficiently current for the intended task.
+
+Example:
+
+An e-commerce company wants to predict current customer behavior, but the dataset contains customer activity from five years ago.
+
+Even if the records were correct when collected, they may no longer represent current customer behavior.
+
+Other examples:
+
+- Outdated product prices.
+- Old inventory information.
+- Expired customer contact information.
+- Delayed sensor readings.
+
+Timeliness is especially important for forecasting, financial systems, recommendation engines and real-time applications.
+
+### **Summary of data quality dimensions**
+
+| Dimension    | Main question                          |
+| ------------ | -------------------------------------- |
+| Completeness | Is required information present?       |
+| Accuracy     | Is information correct?                |
+| Consistency  | Is information represented uniformly?  |
+| Validity     | Does information follow defined rules? |
+| Uniqueness   | Are records unique where required?     |
+| Timeliness   | Is information sufficiently current?   |
+
+## **3. Types of data quality problems in a dataset**
+
+Now let's understand the practical problems you will commonly encounter when working with real-world ML datasets.
+
+### **A. Missing values**
+
+Missing values occur when information is unavailable or was not recorded.
+
+Example:
+
+```
+data = {    "Age": [25, 30, None, 40],    "Salary": [30000, None, 45000, 50000]}
+```
+
+Detection:
+
+```
+df.isnull().sum()
+```
+
+Possible approaches:
+
+- Remove selected rows or columns when justified.
+- Replace missing numerical values using mean or median.
+- Replace missing categorical values using mode or a meaningful category.
+- Use advanced imputation techniques where appropriate.
+- Investigate why information is missing.
+
+The choice depends on the missingness pattern, the feature's meaning and the ML objective.
+
+### **B. Duplicate records**
+
+Duplicates occur when the same record is stored more than once.
+
+Example:
+
+| ID  | Age | Salary |
+| --- | --- | ------ |
+| 101 | 25  | 30000  |
+| 102 | 30  | 40000  |
+| 101 | 25  | 30000  |
+
+Detection:
+
+```
+df.duplicated().sum()
+```
+
+Display:
+
+```
+df[df.duplicated(keep=False)]
+```
+
+Removal:
+
+```
+df.drop_duplicates(inplace=True)
+```
+
+There are two useful concepts:
+
+- **Exact duplicates:** Entire rows are identical.
+- **Key-based duplicates:** A selected identifier or combination of fields is repeated.
+
+Do not automatically delete key-based duplicates without understanding the data model.
+
+### **C. Outliers and unusual values**
+
+An outlier is an observation that differs substantially from the majority of observations.
+
+Example:
+
+```
+Salary = 25000
+Salary = 30000
+Salary = 35000
+Salary = 40000
+Salary = 5000000
+```
+
+The last salary is much larger than the others.
+
+It might be:
+
+- A genuine high salary.
+- A typing mistake.
+- A unit conversion error.
+- A data collection error.
+
+One common way to identify potential outliers is the IQR method.
+
+```
+Q1 = df["Salary"].quantile(0.25)Q3 = df["Salary"].quantile(0.75)IQR = Q3 - Q1lower = Q1 - 1.5 * IQRupper = Q3 + 1.5 * IQRoutliers = df[    (df["Salary"] < lower) |    (df["Salary"] > upper)]print(outliers)
+```
+
+Potential treatments include:
+
+- Correcting confirmed errors.
+- Retaining legitimate extreme values.
+- Capping values when justified.
+- Transforming highly skewed features.
+- Using robust statistical techniques.
+
+Never remove an observation only because it is statistically unusual.
+
+### **D. Incorrect data types**
+
+A column may contain values represented using an unsuitable data type.
+
+Example:
+
+| Age |
+| --- |
+| 25  |
+| 30  |
+| 35  |
+| 40  |
+
+If Age is stored as a string (`object`) rather than a numeric type, numerical operations may not work correctly.
+
+Check:
+
+```
+print(df.dtypes)
+```
+
+Convert:
+
+```
+df["Age"] = pd.to_numeric(    df["Age"],    errors="coerce")
+```
+
+What does `errors="coerce"` do?
+
+Values that cannot be converted become missing values (`NaN`).
+
+You must investigate these newly created missing values rather than silently ignoring them.
+
+For dates:
+
+```
+df["Order_Date"] = pd.to_datetime(    df["Order_Date"],    errors="coerce")
+```
+
+iframe
+
+### **E. Inconsistent categorical values**
+
+Example:
+
+```
+Male
+male
+MALE
+M
+```
+
+These may represent the same category.
+
+A mapping can standardize known variations:
+
+```
+mapping = {    "male": "Male",    "m": "Male",    "female": "Female",    "f": "Female"}df["Gender"] = (    df["Gender"]    .str.strip()    .str.lower()    .map(mapping)    .fillna("Unknown"))
+```
+
+Be careful: mapping unknown values to `"Unknown"` can hide data problems. In production, you should also report and investigate unexpected categories.
+
+### **F. Incorrect labels**
+
+This is particularly dangerous in supervised Machine Learning.
+
+Suppose you are building a purchase prediction model.
+
+| Customer | Age | Salary | Purchased |
+| -------- | --- | ------ | --------- |
+| A        | 25  | 30000  | 1         |
+| B        | 30  | 40000  | 0         |
+| C        | 35  | 45000  | 1         |
+
+If customer B actually purchased but the label is recorded as 0, the model receives incorrect training information.
+
+This is called **label noise**.
+
+Possible consequences:
+
+- Reduced prediction accuracy.
+- Conflicting training examples.
+- Incorrect decision boundaries.
+- Difficulty learning the actual relationship between features and target.
+
+Label validation may require transaction records, business systems or human review.
+
+## **4. How to perform data quality analysis step by step**
+
+Now let's understand the actual workflow an ML developer follows when receiving a new dataset.
+
+1. **Understand the dataset**
+
+   Identify columns, data types, number of records and meaning of each field.
+2. **Check missing values**
+
+   Find missing counts, percentages and missing-value patterns.
+3. **Check duplicates**
+
+   Identify exact duplicate rows and repeated identifiers.
+4. **Validate values**
+
+   Check ranges, formats, allowed categories and business rules.
+5. **Check consistency**
+
+   Find inconsistent spellings, capitalization, units and representations.
+6. **Investigate unusual observations**
+
+   Identify potential outliers and suspicious values.
+7. **Check labels and relationships**
+
+   Verify target labels and investigate suspicious feature-target combinations.
+8. **Prepare a quality report**
+
+   Document problems, their impact, decisions and corrections.
+
+Let's implement this workflow.
+
+## **5. Complete Python implementation of data quality analysis**
+
+We will create a deliberately imperfect e-commerce dataset containing different data quality issues.
+
+### **Step 1: Create the dataset**
+
+```
+import pandas as pdimport numpy as npdata = {    "Customer_ID": [        101, 102, 103, 104, 105,        105, 107, 108, 109, 110    ],    "Age": [        25, 30, np.nan, -10, 28,        28, 200, 35, 42, 29    ],    "Salary": [        30000, 45000, 50000, 35000, 40000,        40000, 60000, "abc", 55000, 38000    ],    "City": [        "Hyderabad", "Chennai", "Bangalore",        "hyderabad", "Hyderabad", "Hyderabad",        "Chennai", "Bangalore", "Hyd", "Chennai"    ],    "Purchased": [        1, 0, 1, 0, 1,        1, 0, 1, 2, 1    ]}df = pd.DataFrame(data)print(df)
+```
+
+Our dataset intentionally contains:
+
+- Missing Age.
+- Invalid negative Age.
+- Suspiciously high Age.
+- Invalid Salary text.
+- Duplicate records.
+- Inconsistent city names.
+- Invalid purchase label.
+
+### **Step 2: Understand the dataset structure**
+
+```
+# First five recordsprint(df.head())# Number of rows and columnsprint(df.shape)# Column namesprint(df.columns)# Data types and non-null countsdf.info()# Numerical and categorical statisticsprint(df.describe(include="all"))
+```
+
+What should you look for?
+
+- Are the expected columns present?
+- Are the data types appropriate?
+- Are there unexpected columns?
+- Are there columns with very few non-null values?
+- Are numerical fields actually stored as numbers?
+
+### **Step 3: Check missing values**
+
+```
+# Missing value countmissing_count = df.isnull().sum()# Missing value percentagemissing_percentage = (    df.isnull().mean() * 100)quality_missing = pd.DataFrame({    "Missing_Count": missing_count,    "Missing_Percentage": missing_percentage})print(quality_missing)
+```
+
+This creates a report for every column.
+
+For example, if 2 out of 10 records have missing ages:
+
+\\[ MissingPercentage=\frac{2}{10}\times100=20\\% \\]
+
+### **Step 4: Check duplicates**
+
+```
+# Exact duplicate rowsprint("Exact duplicates:", df.duplicated().sum())# Display duplicate rowsprint(df[df.duplicated(keep=False)])# Duplicate customer IDsprint(    "Duplicate IDs:",    df["Customer_ID"].duplicated().sum())
+```
+
+Here, you should investigate Customer_ID 105.
+
+Remember that duplicate IDs and duplicate rows are different checks.
+
+### **Step 5: Check data types and invalid conversions**
+
+```
+df["Salary"] = pd.to_numeric(    df["Salary"],    errors="coerce")print(df.dtypes)print("Missing salaries:")print(df[df["Salary"].isnull()])
+```
+
+The value `"abc"` cannot be converted to a number, so it becomes `NaN`.
+
+This is a data quality issue that was not necessarily visible from the original missing-value check.
+
+### **Step 6: Validate numerical ranges**
+
+```
+# Age validationinvalid_age = df[    (df["Age"] < 0) |    (df["Age"] > 120)]print("Invalid ages:")print(invalid_age)# Salary validationinvalid_salary = df[    df["Salary"] < 0]print("Invalid salaries:")print(invalid_salary)# Purchased validationinvalid_purchase = df[    ~df["Purchased"].isin([0, 1])]print("Invalid purchase labels:")print(invalid_purchase)
+```
+
+This uses domain-specific rules.
+
+For example, if your purchase column is binary, only 0 and 1 are permitted.
+
+### **Step 7: Check categorical consistency**
+
+```
+print("Original city values:")print(df["City"].unique())# Basic standardizationdf["City"] = (    df["City"]    .str.strip()    .str.lower())# Explicit mappingcity_mapping = {    "hyderabad": "Hyderabad",    "hyd": "Hyderabad",    "chennai": "Chennai",    "bangalore": "Bangalore"}df["City"] = df["City"].map(city_mapping)print("Standardized city values:")print(df["City"].unique())
+```
+
+Now the variations `hyderabad` and `Hyd` are mapped to one standardized category.
+
+### **Step 8: Check potential outliers**
+
+```
+Q1 = df["Salary"].quantile(0.25)Q3 = df["Salary"].quantile(0.75)IQR = Q3 - Q1lower_limit = Q1 - 1.5 * IQRupper_limit = Q3 + 1.5 * IQRoutliers = df[    (df["Salary"] < lower_limit) |    (df["Salary"] > upper_limit)]print("Potential salary outliers:")print(outliers)
+```
+
+This is an investigation step, not an automatic deletion step.
+
+### **Step 9: Create a final quality report**
+
+You can create a simple automated report like this:
+
+```
+import pandas as pddef data_quality_report(data):    report = pd.DataFrame(index=data.columns)    report["Data_Type"] = data.dtypes.astype(str)    report["Missing_Count"] = data.isnull().sum()    report["Missing_Percentage"] = (        data.isnull().mean() * 100    ).round(2)    report["Unique_Values"] = data.nunique()    report["Duplicate_Count"] = [        data[col].duplicated().sum()        for col in data.columns    ]    return reportreport = data_quality_report(df)print(report)
+```
+
+This report gives you an initial overview of every column.
+
+One important limitation: this basic report does not automatically detect incorrect labels, invalid ranges, inconsistent units or inaccurate real-world values. Those require additional rules and domain knowledge.
+
+## **6. Data cleaning vs data quality analysis**
+
+These two concepts are related but different.
+
+**Data quality analysis** identifies and investigates problems.
+
+**Data cleaning** applies suitable corrections or treatments to those problems.
+
+For example:
+
+| Problem identified through analysis | Possible cleaning action                 |
+| ----------------------------------- | ---------------------------------------- |
+| Missing Age                         | Impute or investigate missing records    |
+| Duplicate transaction               | Remove confirmed duplicate               |
+| Age = -10                           | Correct from source or mark invalid      |
+| Salary = "abc"                      | Investigate and convert valid values     |
+| Hyderabad / hyderabad               | Standardize category representation      |
+| Invalid target label                | Verify against trusted source            |
+| Extreme salary                      | Investigate and retain, correct or treat |
+
+### **Important: Do not clean data blindly**
+
+Imagine the dataset contains a salary of ₹10,00,000.
+
+It is much higher than most salaries in your dataset.
+
+Should you delete it?
+
+Not necessarily. It might be a genuine high-income customer.
+
+A professional ML developer asks:
+
+1. Is the value possible?
+2. Is the value correctly recorded?
+3. Is it consistent with the business context?
+4. Does it represent an unusual but legitimate observation?
+5. How could treating it affect the model?
+
+The goal is not to make every dataset look perfect. The goal is to make the dataset trustworthy and suitable for its intended purpose.
+
+## **7. Advanced concept: Data quality rules**
+
+In professional applications, developers often create explicit validation rules instead of manually inspecting every record.
+
+For example, an e-commerce system may define these rules:
+
+| Field       | Validation rule                               |
+| ----------- | --------------------------------------------- |
+| Customer_ID | Cannot be missing                             |
+| Age         | Between 18 and 100 for this business use case |
+| Salary      | Cannot be negative                            |
+| Purchased   | Only 0 or 1                                   |
+| City        | Must match an approved city list              |
+| Order_Date  | Cannot be an invalid date                     |
+| Order_ID    | Must be unique for each order                 |
+
+These are examples of business-defined rules, not universal requirements.
+
+Python implementation:
+
+```
+rules = {    "Age": lambda x: x.between(18, 100),    "Salary": lambda x: x >= 0,    "Purchased": lambda x: x.isin([0, 1])}for column, rule in rules.items():    invalid_rows = df[~rule(df[column])]    print(f"\nInvalid records in {column}:")    print(invalid_rows)
+```
+
+You can also create a reusable validation function:
+
+```
+def validate_column(data, column, condition):    invalid = data[~condition(data[column])]    print(f"{column}: {len(invalid)} invalid records")    return invalid
+```
+
+Example:
+
+```
+invalid_age = validate_column(    df,    "Age",    lambda x: x.between(18, 100))
+```
+
+### **Why is this important?**
+
+In a production ML pipeline, new data may arrive every day.
+
+You cannot manually inspect thousands of records every time.
+
+Automated quality checks can detect problems before the data reaches the model.
+
+For example:
+
+**New customer data arrives**
+
+**Automated validation rules**
+
+Missing values, types, ranges, uniqueness
+
+**Valid data**
+
+Continue to preprocessing
+
+**Invalid data**
+
+Flag, quarantine or investigate
+
+This is an important concept in reliable ML systems.
+
+## **8. Avoiding data leakage during data quality analysis**
+
+One subtle but important issue: some quality checks use information from the entire dataset, while others must be performed carefully within the training workflow.
+
+For example:
+
+- Checking whether a value is a valid date is generally a data validation task.
+- Checking whether a customer ID is missing is generally a data validation task.
+- Learning an imputation median for model features must happen using training data only.
+- Learning scaling statistics must happen using training data only.
+- Target-dependent feature selection must not use test labels.
+
+Consider this incorrect workflow:
+
+```
+# Incorrect for model preprocessingdf["Salary"] = df["Salary"].fillna(    df["Salary"].median())X_train, X_test, y_train, y_test = train_test_split(    X, y,    test_size=0.2,    random_state=42)
+```
+
+The median was calculated using all records, including the future test set.
+
+A safer approach is to put imputation and scaling inside a Scikit-learn pipeline, which learns preprocessing statistics from the training portion during fitting.
+
+The distinction is:
+
+- **Data validation:** Check that records follow known rules.
+- **Model preprocessing:** Learn transformations from training data only.
+
+This distinction helps prevent leakage while maintaining reliable data validation.
+
+# **9. Practical assignment — E-commerce Data Quality Audit**
+
+Industry-oriented challenge · 100 marks
+
+**Problem statement**
+
+An e-commerce company has provided a customer dataset containing 5,000 records. The company wants to build a purchase prediction model, but the dataset has not undergone quality checks.
+
+Your responsibility is to perform a complete data quality audit before model development.
+
+### **Dataset requirements**
+
+Create `customer_quality.csv` with at least 100 records containing:
+
+| Column       | Description              |
+| ------------ | ------------------------ |
+| Customer_ID  | Customer identifier      |
+| Age          | Customer age             |
+| Salary       | Annual salary            |
+| City         | Customer city            |
+| Gender       | Customer gender          |
+| Purchases    | Number of purchases      |
+| Amount_Spent | Total spending           |
+| Purchased    | Purchase indicator (0/1) |
+
+Intentionally include:
+
+- Missing values in multiple columns.
+- Duplicate customer records.
+- Inconsistent city spellings.
+- Invalid age values.
+- Negative salary values.
+- A few extreme spending values.
+- Incorrect data types.
+- Invalid purchase labels.
+
+### **Your tasks**
+
+**Task 1 — Initial audit**
+
+- Load the dataset.
+- Check shape, columns and data types.
+- Identify missing values.
+- Identify exact duplicate rows.
+- Identify repeated Customer_ID values.
+
+**Task 2 — Validity checks**
+
+- Validate Age.
+- Validate Salary.
+- Validate Purchased.
+- Check allowed categories in City and Gender.
+- Identify values that cannot be converted into their intended data types.
+
+**Task 3 — Consistency checks**
+
+- Standardize city names.
+- Remove unnecessary spaces.
+- Investigate inconsistent gender values.
+- Check date and number formats if you include additional columns.
+
+**Task 4 — Outlier investigation**
+
+- Use the IQR method.
+- Identify potential outliers.
+- Visualize them with box plots.
+- Explain whether each unusual value should be retained, corrected or treated.
+
+**Task 5 — Build an automated quality report**
+
+Create a report with:
+
+| Metric             | Required |
+| ------------------ | -------- |
+| Total records      | Yes      |
+| Missing values     | Yes      |
+| Missing percentage | Yes      |
+| Duplicate records  | Yes      |
+| Unique values      | Yes      |
+| Data types         | Yes      |
+| Invalid values     | Yes      |
+| Potential outliers | Yes      |
+
+**Task 6 — Cleaning and documentation**
+
+- Apply justified cleaning operations.
+- Preserve the original dataset separately.
+- Create a cleaned dataset.
+- Document every modification.
+- Explain why you made each decision.
+
+### **Evaluation criteria**
+
+| Assessment                 | Marks   |
+| -------------------------- | ------- |
+| Dataset inspection         | 10      |
+| Missing-value analysis     | 15      |
+| Duplicate analysis         | 10      |
+| Validity and consistency   | 20      |
+| Outlier investigation      | 15      |
+| Automated quality report   | 15      |
+| Cleaning and documentation | 15      |
+| **Total**                  | **100** |
+
+## **10. Quick knowledge check**
+
+**Data quality quiz**
+
+0/6 answered
+
+**1. Which data quality dimension checks whether required information is present?**
+
+Accuracy
+
+Completeness
+
+Uniqueness
+
+Timeliness
+
+**2. What does df.duplicated() help identify?**
+
+Missing values
+
+Outliers
+
+Duplicate rows
+
+Invalid dates
+
+**3. A customer's age is -10. Which quality dimension does this primarily violate?**
+
+Validity
+
+Timeliness
+
+Completeness
+
+Uniqueness
+
+**4. What is label noise?**
+
+Missing feature values
+
+Incorrect target labels
+
+Duplicate columns
+
+Unusual feature scales
+
+**5. What is the main purpose of data quality analysis?**
+
+Increase dataset size
+
+Guarantee 100% model accuracy
+
+Identify and investigate data problems
+
+Automatically delete outliers
+
+**6. What should you do when you find an unusually high salary?**
+
+Always delete it
+
+Always replace it with the mean
+
+Investigate whether it is genuine or erroneous
+
+Convert it to a category
+
+Submit answers
+
+## **Final takeaway**
+
+Remember this distinction:
+
+- **Descriptive statistics** tells you what your data looks like numerically.
+- **Data quality analysis** tells you whether your data is reliable and suitable for its intended use.
+- **Data cleaning** applies justified corrections or treatments to the identified problems.
+
+As an ML developer, don't rush to train a model as soon as you receive a dataset. First establish whether the data can be trusted.
