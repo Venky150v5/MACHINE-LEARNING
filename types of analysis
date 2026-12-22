@@ -1,0 +1,590 @@
+# **Univariate, Bivariate and Multivariate Analysis in EDA**
+
+These are three fundamental types of **Exploratory Data Analysis (EDA)**. They help an ML developer understand a dataset by examining one variable, relationships between two variables, and relationships among multiple variables.
+
+Before building a Machine Learning model, you need to understand:
+
+- What does each individual column contain?
+- How are two columns related?
+- How do multiple columns work together to influence the target?
+
+Let's understand all three in depth using an e-commerce customer dataset.
+
+## **1. First, understand what a variable is**
+
+A **variable** is a characteristic or property that can take different values for different observations.
+
+Suppose we have this dataset:
+
+| Customer | Age | Salary | City      | Purchases |
+| -------- | --- | ------ | --------- | --------- |
+| A        | 22  | 20,000 | Hyderabad | 2         |
+| B        | 25  | 30,000 | Chennai   | 4         |
+| C        | 30  | 45,000 | Bangalore | 6         |
+| D        | 35  | 50,000 | Hyderabad | 7         |
+| E        | 40  | 60,000 | Chennai   | 9         |
+
+Here:
+
+- Age is a variable.
+- Salary is a variable.
+- City is a variable.
+- Purchases is a variable.
+
+Each row represents an observation, and each column represents a variable.
+
+## **2. Univariate analysis**
+
+One variable
+
+**Definition:** Univariate analysis is the process of examining and understanding one variable at a time.
+
+The word comes from:
+
+- Uni = One
+- Variate = Variable
+
+Its main purpose is to understand the distribution, frequency, central tendency, spread and unusual values of an individual feature.
+
+For example, if we analyze only the `Age` column, we are performing univariate analysis.
+
+### **2.1 What do we examine?**
+
+**A. Central tendency**
+
+Understand the typical or central value.
+
+- Mean: average age.
+- Median: middle age after sorting.
+- Mode: most frequently occurring age.
+
+**B. Dispersion**
+
+Understand how widely values are spread.
+
+- Range
+- Variance
+- Standard deviation
+- Interquartile range (IQR)
+
+**C. Distribution**
+
+Understand how values are distributed.
+
+- Normal distribution
+- Right-skewed distribution
+- Left-skewed distribution
+
+**D. Frequency**
+
+For categorical variables, understand how often each category appears.
+
+For example, how many customers belong to Hyderabad, Chennai and Bangalore?
+
+### **2.2 Visualizations used in univariate analysis**
+
+[Data Storytelling: Displaying Categorical Data | QuantHub](https://images.openai.com/static-rsc-4/p34zxvd7m1U8Ry1-w9z3b7gn_SNl3cDoeq0_Y8B9AsesG0fhBPyPQw8JcGERgQLnzQFgSUKacK6tyC5GNrPfTPZKCAxP5VMCLcAzmFmfPycqa-bLjFBPTdwO7UgqSsiud5h5TZtZQCNwKEGIehMdMNhzJWdJ4T-OT6U-J7nCEmM?purpose=inline)
+
+**Histogram**
+
+Used for numerical variables. Shows how frequently values occur within intervals or bins.
+
+[How to Choose the Right Visualization for Your Data — Data Analysis | by Abdallah Ashraf | Medium](https://images.openai.com/static-rsc-4/QR1jVBoKJP_zBQJou1TBWAVU4J9xzE722qmQvP3XEiuB0t5h2pPnvfsV3XM9Ic_mOhQnRjmE9cvzvR47JCFkkB1xtavPeNIxsghUncIskUdfJIWaJ9zFCWxHKElXjr8pfWgjXVbgHp2HE-D-P47ORKfo_q9mCLVTlPtEAgwdN1E?purpose=inline)
+
+**Box plot**
+
+Displays median, quartiles, spread and potential outliers.
+
+[Mode Exam Prep | Practice Questions & Video Solutions](https://images.openai.com/static-rsc-4/nzbHrxcekLIjl4bApgIXcOzX_Jka5zvhpnpFYMOf2UGom29hXsLxTicv1crEaKhiB_IN6ot0pX8LZUNYg5IOGuCG58XN_wGFMF2N9Lvs-OxEBMKwhgBYwJCpm77Y6v_KEDvR-8qZrG0Iy0crLtLVWb7fJvj7xu05BlzmgifCZn0?purpose=inline)
+
+**Bar chart**
+
+Used for categorical variables to display category frequencies.
+
+### **2.3 Python implementation**
+
+```
+import pandas as pdimport matplotlib.pyplot as pltimport seaborn as snsdata = {    "Age": [22, 25, 30, 35, 40, 25, 30, 28, 45, 32]}df = pd.DataFrame(data)# Statistical analysisprint(df["Age"].describe())print("Mean:", df["Age"].mean())print("Median:", df["Age"].median())print("Mode:", df["Age"].mode()[0])print("Standard deviation:", df["Age"].std())# Histogramsns.histplot(df["Age"], bins=5, kde=True)plt.title("Age Distribution")plt.show()# Box plotsns.boxplot(x=df["Age"])plt.title("Age Box Plot")plt.show()
+```
+
+### **2.4 How does an ML developer use it?**
+
+Suppose you are building a customer purchase prediction model.
+
+You analyze the `Age` variable and discover:
+
+- Most customers are between 20 and 40.
+- A few customers have an age of 150.
+- Some age values are missing.
+- The age distribution is strongly right-skewed.
+
+These observations help you investigate suspicious values and decide whether preprocessing is required.
+
+**Important:** Univariate analysis does not tell you whether age influences purchases. It only tells you about the age variable itself.
+
+## **3. Bivariate analysis**
+
+Two variables
+
+**Definition:** Bivariate analysis is the process of examining two variables together to understand whether a relationship, association or difference exists between them.
+
+The word comes from:
+
+- Bi = Two
+- Variate = Variable
+
+For example:
+
+- Age and Salary
+- Salary and Purchases
+- City and Purchases
+- Age and Purchase Amount
+
+Suppose we want to understand:
+
+**Does customer salary have a relationship with the number of purchases?**
+
+We analyze two variables:
+
+- Independent variable: Salary
+- Dependent variable: Purchases
+
+These names describe the roles in our analysis; they do not prove that salary causes purchases.
+
+### **3.1 Types of bivariate analysis**
+
+The method depends on the types of variables being compared.
+
+**A. Numerical vs Numerical**
+
+Example: Salary vs Purchases.
+
+Common techniques:
+
+- Scatter plot
+- Correlation
+- Covariance
+- Regression analysis
+
+[Data 2 Linear Regression | Devpost](https://images.openai.com/static-rsc-4/0MuX6WjAl6TGv1CZCDTeGRF-uH9h7hZ_1KmNbGvEEJVjEe5cREt87bV2-6wMSylzaJUIQ9e3W8K2R690D6WdTN6slDeOBdE-JW_oKjRCdBnYUHSX87b1cQ3PhMw3TxMwhs1yDkTYc15QtE5WWe1idmRSRaZfQlcQFqacm2Eo1tY?purpose=inline)
+
+[devpost.com](https://devpost.com/software/data-2-linear-regression?utm_source=chatgpt.com)
+
+A scatter plot places one numerical variable on the X-axis and another on the Y-axis. Each dot represents one observation.
+
+Possible relationships:
+
+- Positive: as one increases, the other tends to increase.
+- Negative: as one increases, the other tends to decrease.
+- No clear relationship: no obvious pattern.
+
+Correlation coefficient:
+
+\\[ r=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y} \\]
+
+Its value ranges from -1 to +1.
+
+| Correlation | Interpretation                       |
+| ----------- | ------------------------------------ |
+| +1          | Perfect positive linear relationship |
+| 0           | No linear relationship               |
+| -1          | Perfect negative linear relationship |
+
+A correlation close to zero does not necessarily mean there is no relationship; it may be nonlinear.
+
+**B. Categorical vs Numerical**
+
+Example: City vs Salary.
+
+We want to know whether salary distributions differ across cities.
+
+Common techniques:
+
+- Box plot
+- Violin plot
+- Grouped descriptive statistics
+- Bar plot of group means
+
+[Exploratory Data Analysis (EDA) with hypothesis testing for beginners — Part II (With code and example) | by Gagan Shetty | Medium](https://images.openai.com/static-rsc-4/LRCEncbjYgTQB5NaDJouNAqXsrblWd7hVmKnHez2y3hEbQdPIY-e07-qwt97CE9k6DMwL5w-e25XaUbgED-aBm7prDLbKQeAR5wRC9DrXXG8W3csg1nVDtK5BvprUChHd_aVedRcYdSp7vxW29gJItVzKYBqjKooSCFo1cgNF8U?purpose=inline)
+
+[gaganshetty.medium.com](https://gaganshetty.medium.com/exploratory-data-analysis-eda-with-hypothesis-testing-for-beginners-part-ii-with-code-and-967032e44990?utm_source=chatgpt.com)
+
+**C. Categorical vs Categorical**
+
+Example: City vs Payment Method.
+
+We want to understand which payment methods are common in each city.
+
+Common techniques:
+
+- Cross-tabulation
+- Grouped bar chart
+- Stacked bar chart
+- Chi-square test of independence
+
+[Green Taxi Data Analysis in New York City | by Fathur Rizky Maulana | Medium](https://images.openai.com/static-rsc-4/Yq7V0oICvSgf3W8ZhsFZMcms2p77yoM5U9c1l-e2F9hwfUQT4N5UqOvV3_bZawewUY9uOGDfhXdVEUq2W9i56ZNSH4biWAp5uXZXCrqzQr97mNZGN7TF3b2X_NFPS5BSFyb5foWJXz3po6X1EfBQ__rhcQNqcnqSQSbEF1H5p8g?purpose=inline)
+
+[medium.com](https://medium.com/%40fathurizkym/analysis-of-the-nyc-green-taxi-data-e37640534730?utm_source=chatgpt.com)
+
+### **3.2 Python implementation**
+
+Let's analyze Salary and Purchases.
+
+```
+import pandas as pdimport seaborn as snsimport matplotlib.pyplot as pltdata = {    "Salary": [20000, 30000, 45000, 50000, 60000,               25000, 35000, 55000, 65000, 70000],    "Purchases": [2, 4, 6, 7, 9, 3, 5, 8, 9, 10]}df = pd.DataFrame(data)# Correlationprint(df["Salary"].corr(df["Purchases"]))# Scatter plotsns.scatterplot(data=df, x="Salary", y="Purchases")plt.title("Salary vs Purchases")plt.show()# Regression trend linesns.regplot(data=df, x="Salary", y="Purchases")plt.title("Salary and Purchase Relationship")plt.show()
+```
+
+Categorical vs numerical:
+
+```
+data = {    "City": ["Hyderabad", "Chennai", "Bangalore",             "Hyderabad", "Chennai", "Bangalore"],    "Salary": [20000, 30000, 45000, 25000, 35000, 50000]}df = pd.DataFrame(data)print(df.groupby("City")["Salary"].describe())sns.boxplot(data=df, x="City", y="Salary")plt.show()
+```
+
+Categorical vs categorical:
+
+```
+data = {    "City": ["Hyderabad", "Chennai", "Hyderabad",             "Bangalore", "Chennai", "Bangalore"],    "Payment": ["UPI", "Card", "Cash", "UPI", "Cash", "Card"]}df = pd.DataFrame(data)table = pd.crosstab(df["City"], df["Payment"])print(table)sns.heatmap(table, annot=True, fmt="d", cmap="Blues")plt.show()
+```
+
+### **3.3 How does an ML developer use it?**
+
+Suppose you are predicting whether a customer will purchase a product.
+
+You examine:
+
+- Salary vs Purchased
+- Age vs Purchased
+- City vs Purchased
+
+You may discover that customers with higher salaries tend to purchase more frequently.
+
+This can help you understand whether a feature might be useful for prediction.
+
+**Important:** Correlation does not prove causation. A relationship between two variables does not establish that one causes the other. Other variables may influence both.
+
+## **4. Multivariate analysis**
+
+Three or more variables
+
+**Definition:** Multivariate analysis is the process of examining three or more variables together to understand their combined relationships, patterns and influence.
+
+The word comes from:
+
+- Multi = Many
+- Variate = Variables
+
+For example, suppose we want to understand customer purchases using:
+
+- Age
+- Salary
+- City
+- Purchases
+
+We are now examining multiple variables together.
+
+### **4.1 Why is multivariate analysis important?**
+
+Real-world ML problems rarely depend on just one or two features.
+
+Consider this question:
+
+**Can we predict whether a customer will purchase a product using age, salary, city and previous purchase history together?**
+
+One feature alone may not explain the behavior.
+
+For example:
+
+- A customer may have a high salary but make few purchases.
+- Another customer may have a lower salary but make frequent purchases.
+- Age and city may also be associated with purchasing behavior.
+
+Examining variables together can reveal patterns that are not obvious when examining each feature separately.
+
+### **4.2 Techniques used in multivariate analysis**
+
+**A. Correlation matrix**
+
+A correlation matrix calculates pairwise correlations between multiple numerical variables.
+
+[What I learned analyzing the famous Titanic dataset](https://images.openai.com/static-rsc-4/mwgXzd2NUBcaS2UR5zLCrefesSXFQ_-u9cj0B3ZMDbeafOHp8FQ6uIzlmPWgO8hwzGK9htnIXdisplcuH5GRVBASUOCTr7MLdPmyIejZrd4IT_E6028SrG2HEjAloLEu9Zk6we3arlWGyabvXKYKdeBnu17QZp6d4PXy5t62V9Y?purpose=inline)
+
+[linkedin.com](https://www.linkedin.com/pulse/what-i-learned-analyzing-famous-titanic-dateset-murilo-gustineli?utm_source=chatgpt.com)
+
+```
+import pandas as pdimport seaborn as snsimport matplotlib.pyplot as pltdata = {    "Age": [22, 25, 30, 35, 40, 45],    "Salary": [20000, 30000, 45000, 50000, 60000, 70000],    "Purchases": [2, 4, 6, 7, 9, 10],    "Amount": [1000, 2000, 3000, 3500, 5000, 6000]}df = pd.DataFrame(data)correlation = df.corr()print(correlation)sns.heatmap(correlation, annot=True, cmap="coolwarm")plt.title("Correlation Matrix")plt.show()
+```
+
+Each cell shows the correlation between a pair of numerical variables. A correlation matrix is useful in multivariate EDA, but it still represents pairwise linear relationships, not every possible interaction among variables.
+
+**B. Pair plot**
+
+A pair plot displays pairwise relationships between several numerical variables.
+
+[Pairs plot (pairwise plot) in seaborn with the pairplot function | PYTHON CHARTS](https://images.openai.com/static-rsc-4/cZOBko7HvbcpmrDe5T7JCLBRewS4W8nqb-tjp4_sAPKo80ihkrloUGXzrAg76qL7cT-Ecz0qEdYCI6Qdzmoa9WZrq1tezYAw5aTYMBD8M9ju3DITjDGLNkObksHnaUIMadALVcLu4eCxDbdER5_hhjoivVnznz44h4wUkkXkBG8?purpose=inline)
+
+[python-charts.com](https://python-charts.com/correlation/pairs-plot-seaborn/?utm_source=chatgpt.com)
+
+```
+sns.pairplot(df)plt.show()
+```
+
+It helps identify:
+
+- Relationships between numerical features.
+- Potential clusters.
+- Outliers.
+- Distribution patterns.
+
+**C. Multiple regression**
+
+Multiple regression uses several input features to predict one numerical target.
+
+For example, predicting purchase amount using age, salary and number of previous purchases.
+
+\\[ Y=\beta_0+\beta_1X_1+\beta_2X_2+\beta_3X_3+\epsilon \\]
+
+Where:
+
+- \\(Y\\) = predicted purchase amount.
+- \\(X_1\\) = Age.
+- \\(X_2\\) = Salary.
+- \\(X_3\\) = Previous purchases.
+- \\(\beta_0\\) = Intercept.
+- \\(\beta_1,\beta_2,\beta_3\\) = Learned coefficients.
+- \\(\epsilon\\) = Error term.
+
+**D. Principal Component Analysis (PCA)**
+
+PCA is a dimensionality reduction technique. It transforms many potentially correlated numerical features into a smaller number of new features called principal components, while retaining as much variance as possible.
+
+For example, a dataset with 20 numerical features may be represented using fewer principal components for exploration or modeling.
+
+**E. Grouped and conditional analysis**
+
+You can examine multiple variables by grouping or conditioning.
+
+For example:
+
+- Average purchases by city and membership type.
+- Salary distribution by city and gender.
+- Purchase rate by age group and device type.
+
+### **4.3 Python implementation**
+
+```
+import pandas as pdimport seaborn as snsimport matplotlib.pyplot as pltdata = {    "Age": [22, 25, 30, 35, 40, 45, 28, 32],    "Salary": [20000, 30000, 45000, 50000,               60000, 70000, 35000, 48000],    "Purchases": [2, 4, 6, 7, 9, 10, 5, 7],    "Amount": [1000, 2000, 3000, 3500,               5000, 6000, 2500, 4000]}df = pd.DataFrame(data)# Multiple-variable descriptive analysisprint(df.describe())# Correlation matrixsns.heatmap(df.corr(), annot=True, cmap="coolwarm")plt.show()# Pairwise visualizationsns.pairplot(df)plt.show()# Grouped analysisprint(    df.groupby(pd.cut(df["Age"], bins=3))      [["Salary", "Purchases", "Amount"]]      .mean())
+```
+
+### **4.4 How does an ML developer use it?**
+
+Suppose you are building a purchase prediction model.
+
+Your dataset has:
+
+| Age | Salary | City      | Previous purchases | Purchased |
+| --- | ------ | --------- | ------------------ | --------- |
+| 22  | 20,000 | Hyderabad | 2                  | 0         |
+| 25  | 30,000 | Chennai   | 4                  | 1         |
+| 30  | 45,000 | Bangalore | 6                  | 1         |
+| 35  | 50,000 | Hyderabad | 7                  | 1         |
+| 40  | 60,000 | Chennai   | 9                  | 1         |
+
+You examine the features together to understand patterns associated with the target `Purchased`.
+
+You might discover:
+
+- Previous purchase count is strongly associated with purchasing again.
+- Salary and age have some relationship.
+- City may have different purchase patterns.
+- Some features may contain redundant information.
+
+These observations can guide feature engineering and model selection. However, actual predictive usefulness must be tested on unseen data.
+
+## **5. Difference between all three**
+
+| Comparison         | Univariate                       | Bivariate                                     | Multivariate                                   |
+| ------------------ | -------------------------------- | --------------------------------------------- | ---------------------------------------------- |
+| Variables analyzed | 1                                | 2                                             | 3 or more                                      |
+| Main objective     | Understand individual variable   | Understand relationship between two variables | Understand combined patterns                   |
+| Example            | Age                              | Age vs Salary                                 | Age, Salary, City vs Purchases                 |
+| Common plots       | Histogram, box plot, bar chart   | Scatter, grouped bar, box plot                | Heatmap, pair plot                             |
+| Common techniques  | Mean, median, standard deviation | Correlation, cross-tabulation                 | Multiple regression, PCA, multivariate methods |
+| ML purpose         | Understand individual features   | Explore feature relationships                 | Understand complex feature interactions        |
+
+**An important technical distinction:** In strict statistical terminology, multivariate analysis often refers to methods that analyze multiple dependent variables simultaneously. In everyday EDA and many ML workflows, the term is also commonly used for exploring three or more variables together. Both usages are encountered in technical material.
+
+## **6. Complete practical exercise — E-commerce customer behavior analysis**
+
+Your practical assignment
+
+**Problem statement:**
+
+An e-commerce company wants to understand its customer behavior before developing a Machine Learning model to predict whether a customer will purchase a product.
+
+You are working as a Junior Data Scientist. Your responsibility is to perform univariate, bivariate and multivariate analysis and prepare an EDA report.
+
+### **Dataset requirements**
+
+Create a dataset containing at least 100 customer records with these columns:
+
+| Column             | Description                      | Type           |
+| ------------------ | -------------------------------- | -------------- |
+| Customer_ID        | Unique customer identifier       | Categorical/ID |
+| Age                | Customer age                     | Numerical      |
+| Salary             | Monthly salary                   | Numerical      |
+| City               | Customer location                | Categorical    |
+| Previous_Purchases | Number of previous purchases     | Numerical      |
+| Amount_Spent       | Total amount spent               | Numerical      |
+| Device             | Mobile, Desktop, Tablet          | Categorical    |
+| Purchased          | Whether customer purchased (0/1) | Target         |
+
+### **Task 1 — Univariate analysis**
+
+Analyze each individual column.
+
+Requirements:
+
+1. Calculate mean, median and mode for numerical columns.
+2. Calculate standard deviation, minimum and maximum.
+3. Identify missing values.
+4. Calculate frequency distributions for City and Device.
+5. Plot histograms for Age, Salary and Amount_Spent.
+6. Create box plots and investigate potential outliers.
+
+**Expected output:** A report explaining the distribution and quality of each individual feature.
+
+### **Task 2 — Bivariate analysis**
+
+Analyze these relationships:
+
+1. Age vs Amount_Spent.
+2. Salary vs Previous_Purchases.
+3. City vs Amount_Spent.
+4. Device vs Purchased.
+5. Previous_Purchases vs Purchased.
+
+Requirements:
+
+- Use scatter plots where appropriate.
+- Calculate correlation for numerical pairs.
+- Use box plots for categorical vs numerical comparisons.
+- Use cross-tabulation for categorical vs categorical comparisons.
+- Explain the patterns you observe.
+
+**Expected output:** A report describing relationships between pairs of variables.
+
+### **Task 3 — Multivariate analysis**
+
+Now analyze multiple variables together.
+
+Requirements:
+
+1. Generate a correlation matrix.
+2. Create a correlation heatmap.
+3. Generate a pair plot for numerical features.
+4. Compare purchase behavior across City and Device.
+5. Analyze Age, Salary and Previous_Purchases together in relation to Purchased.
+6. Identify potentially redundant or strongly associated features.
+
+**Expected output:** A report explaining combined patterns and possible predictive features.
+
+### **Task 4 — Final EDA report**
+
+Prepare a report containing:
+
+- Dataset overview.
+- Univariate analysis findings.
+- Bivariate analysis findings.
+- Multivariate analysis findings.
+- Data quality observations.
+- Five important insights discovered.
+- Three recommendations for building a future purchase prediction model.
+
+### **Evaluation criteria**
+
+| Component                       | Marks   |
+| ------------------------------- | ------- |
+| Dataset creation and inspection | 10      |
+| Univariate analysis             | 25      |
+| Bivariate analysis              | 25      |
+| Multivariate analysis           | 25      |
+| Interpretation and final report | 15      |
+| **Total**                       | **100** |
+
+## **7. Test your understanding**
+
+**Knowledge check**
+
+5/5 answered
+
+**1. You calculate the average salary of all customers. Which analysis is this?**
+
+Univariate
+
+Bivariate
+
+Multivariate
+
+**Correct — Correct answer: Univariate**
+
+Only one variable, Salary, is being analyzed.
+
+**2. You investigate whether age and salary are related.**
+
+Univariate
+
+Bivariate
+
+Multivariate
+
+**Correct — Correct answer: Bivariate**
+
+Two variables are being examined together.
+
+**3. You analyze age, salary, city and purchases together.**
+
+Univariate
+
+Bivariate
+
+Multivariate
+
+**Correct — Correct answer: Multivariate**
+
+Three or more variables are involved.
+
+**4. Which visualization is commonly used to investigate two numerical variables?**
+
+Histogram
+
+Scatter plot
+
+Pie chart
+
+**Correct — Correct answer: Scatter plot**
+
+A scatter plot displays the relationship between two numerical variables.
+
+**5. A correlation of -0.9 generally indicates:**
+
+Strong negative linear association
+
+Strong positive linear association
+
+No linear association
+
+**Correct — Correct answer: Strong negative linear association**
+
+A value near -1 indicates a strong negative linear relationship.
+
+**Your score: 5/5**
+
+Try again
+
+**Remember these three fundamental questions:**
+
+- Univariate: What does this one variable look like?
+- Bivariate: What relationship exists between these two variables?
+- Multivariate: What patterns emerge when we examine multiple variables together?
+
+These three analyses form an important foundation for understanding data before developing an ML model.
